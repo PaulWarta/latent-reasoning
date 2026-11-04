@@ -1,0 +1,9 @@
+# Checkpoints und grosse Artefakte nicht ins Repo
+*.pt
+*.bin
+*.safetensors
+checkpoints/
+wandb/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
