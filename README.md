@@ -5,9 +5,7 @@ Vortrag am 15.12.2026. Fokus: Coconut (Hao et al.), dazu Reasoning by Superposit
 | Ordner | Inhalt |
 | --- | --- |
 | `repro_coconut/` | Konfigurationen, Logs und Ergebnisse der Coconut-Reproduktion (GPT-2, ProsQA) |
-| `repro_superposition/` | 2-Layer-Modell, Coconut-BFS, Analysen (Fig. 5/6, Tab. 1), NumPy-Konstruktion |
-| `e1_collapse/` | Erweiterung E1: Continuous Thoughts zur Laufzeit kollabieren/projizieren |
-| `e2_codi_prosqa/` | Erweiterung E2: CODI-Training auf ProsQA + Superpositions-Analyse |
+| `labyrinth/` | Eigenes Experiment: latente Suche ohne Lösungswege (siehe `labyrinth/README.md`) |
 
 Die Original-Repos liegen daneben (`../coconut`, `../reasoning-by-superposition`, `../codi`) und bleiben unverändert;
 eigene Patches werden hier dokumentiert.

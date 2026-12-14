@@ -1,0 +1,24 @@
+# 16x16 direkt trainiert (Reasoning vs. Größe bei langen Wegen, bis ~120 Schritte):
+# wie r8_coconut_v6 (2 Layer, latente Gedanken, Ziel nur am Ende), Curriculum bis 16 Gedanken.
+name: g16_coconut_v6
+modus: coconut
+stufen: [[0, 2000], [1, 3000], [2, 3000], [4, 3000], [8, 3000], [16, 1]]
+schritte: 30000
+lr: 3.0e-4
+n_layer: 2
+n: 16
+n_max: 16
+d_max: 40                # nur für die Z/X-Vergleichsfrage (95 % der Zielentfernungen liegen unter 38)
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false
+batch: 256
+warmup: 500
+weight_decay: 0.01
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 1000
+save_path: laeufe/v6

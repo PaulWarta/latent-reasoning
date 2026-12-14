@@ -1,0 +1,50 @@
+Config: {'name': 'lr1e4_l8', 'modus': 'ohne', 'n': 8, 'd_max': 10, 'train_anzahl': 2000000, 'val_anzahl': 2000, 'daten_seed': 0, 'seed': 0, 'anytime': False, 'stufen': [[0, 2000], [1, 3000], [2, 3000], [4, 3000], [8, 1]], 'schritte': 3000, 'batch': 256, 'lr': 0.0001, 'warmup': 500, 'weight_decay': 0.01, 'n_layer': 8, 'n_head': 8, 'n_embd': 768, 'log_alle': 100, 'eval_alle': 500, 'save_path': 'laeufe/v6/lrtest'}
+Ziele markiert: False, Loss: ganze Menge
+Daten: 2000000 Train, 2000 Val, Anteil erreichbar 0.50
+Parameter: 56.8 M, Gerät mps
+### Schritt 0: 0 Gedanken
+Schritt 100  C=0  Loss 0.6971  Feld-Acc 0.500  exakt 0.000  Gedanken 0.00  0.731 s/Schritt
+Schritt 200  C=0  Loss 0.6946  Feld-Acc 0.502  exakt 0.000  Gedanken 0.00  0.730 s/Schritt
+Schritt 300  C=0  Loss 0.6732  Feld-Acc 0.562  exakt 0.000  Gedanken 0.00  0.730 s/Schritt
+Schritt 400  C=0  Loss 0.6253  Feld-Acc 0.651  exakt 0.000  Gedanken 0.00  0.730 s/Schritt
+Schritt 500  C=0  Loss 0.6143  Feld-Acc 0.661  exakt 0.000  Gedanken 0.00  0.730 s/Schritt
+== Eval Schritt 500 C=0: bal:0.66 exakt:0.00 zx:0.68 un:0.70 e1:1.00 e2:0.98 e3-4:0.90 e5-8:0.72 e9-16:0.44 e17-99:0.31
+Schritt 600  C=0  Loss 0.6035  Feld-Acc 0.671  exakt 0.001  Gedanken 0.00  0.762 s/Schritt
+Schritt 700  C=0  Loss 0.5977  Feld-Acc 0.675  exakt 0.001  Gedanken 0.00  0.730 s/Schritt
+Schritt 800  C=0  Loss 0.5922  Feld-Acc 0.678  exakt 0.001  Gedanken 0.00  0.730 s/Schritt
+Schritt 900  C=0  Loss 0.5874  Feld-Acc 0.681  exakt 0.001  Gedanken 0.00  0.730 s/Schritt
+Schritt 1000  C=0  Loss 0.5788  Feld-Acc 0.688  exakt 0.001  Gedanken 0.00  0.730 s/Schritt
+== Eval Schritt 1000 C=0: bal:0.70 exakt:0.00 zx:0.74 un:0.74 e1:1.00 e2:0.97 e3-4:0.86 e5-8:0.72 e9-16:0.52 e17-99:0.35
+Schritt 1100  C=0  Loss 0.5723  Feld-Acc 0.694  exakt 0.002  Gedanken 0.00  0.759 s/Schritt
+Schritt 1200  C=0  Loss 0.5647  Feld-Acc 0.701  exakt 0.001  Gedanken 0.00  0.730 s/Schritt
+Schritt 1300  C=0  Loss 0.5579  Feld-Acc 0.705  exakt 0.001  Gedanken 0.00  0.730 s/Schritt
+Schritt 1400  C=0  Loss 0.5481  Feld-Acc 0.712  exakt 0.002  Gedanken 0.00  0.730 s/Schritt
+Schritt 1500  C=0  Loss 0.5404  Feld-Acc 0.719  exakt 0.002  Gedanken 0.00  0.730 s/Schritt
+== Eval Schritt 1500 C=0: bal:0.72 exakt:0.00 zx:0.77 un:0.76 e1:1.00 e2:0.95 e3-4:0.85 e5-8:0.75 e9-16:0.59 e17-99:0.41
+Schritt 1600  C=0  Loss 0.5291  Feld-Acc 0.726  exakt 0.002  Gedanken 0.00  0.758 s/Schritt
+Schritt 1700  C=0  Loss 0.5246  Feld-Acc 0.729  exakt 0.003  Gedanken 0.00  0.730 s/Schritt
+Schritt 1800  C=0  Loss 0.5172  Feld-Acc 0.735  exakt 0.003  Gedanken 0.00  0.730 s/Schritt
+Schritt 1900  C=0  Loss 0.5050  Feld-Acc 0.743  exakt 0.004  Gedanken 0.00  0.730 s/Schritt
+Schritt 2000  C=0  Loss 0.4943  Feld-Acc 0.752  exakt 0.004  Gedanken 0.00  0.730 s/Schritt
+== Eval Schritt 2000 C=0: bal:0.76 exakt:0.00 zx:0.81 un:0.77 e1:0.99 e2:0.95 e3-4:0.86 e5-8:0.79 e9-16:0.66 e17-99:0.48
+Schritt 2100  C=0  Loss 0.4848  Feld-Acc 0.757  exakt 0.004  Gedanken 0.00  0.759 s/Schritt
+Schritt 2200  C=0  Loss 0.4733  Feld-Acc 0.764  exakt 0.004  Gedanken 0.00  0.730 s/Schritt
+Schritt 2300  C=0  Loss 0.4675  Feld-Acc 0.768  exakt 0.006  Gedanken 0.00  0.730 s/Schritt
+Schritt 2400  C=0  Loss 0.4604  Feld-Acc 0.773  exakt 0.005  Gedanken 0.00  0.730 s/Schritt
+Schritt 2500  C=0  Loss 0.4427  Feld-Acc 0.785  exakt 0.007  Gedanken 0.00  0.730 s/Schritt
+== Eval Schritt 2500 C=0: bal:0.78 exakt:0.01 zx:0.84 un:0.79 e1:0.99 e2:0.94 e3-4:0.87 e5-8:0.81 e9-16:0.71 e17-99:0.55
+Schritt 2600  C=0  Loss 0.4418  Feld-Acc 0.786  exakt 0.007  Gedanken 0.00  0.759 s/Schritt
+Schritt 2700  C=0  Loss 0.4278  Feld-Acc 0.795  exakt 0.007  Gedanken 0.00  0.732 s/Schritt
+Schritt 2800  C=0  Loss 0.4242  Feld-Acc 0.796  exakt 0.008  Gedanken 0.00  0.730 s/Schritt
+Schritt 2900  C=0  Loss 0.4089  Feld-Acc 0.806  exakt 0.008  Gedanken 0.00  0.731 s/Schritt
+Schritt 3000  C=0  Loss 0.3990  Feld-Acc 0.812  exakt 0.011  Gedanken 0.00  0.730 s/Schritt
+== Eval Schritt 3000 C=0: bal:0.81 exakt:0.01 zx:0.88 un:0.83 e1:0.99 e2:0.93 e3-4:0.87 e5-8:0.83 e9-16:0.76 e17-99:0.63
+Config: {'name': 'lr3e4w2k_l8', 'modus': 'ohne', 'n': 8, 'd_max': 10, 'train_anzahl': 2000000, 'val_anzahl': 2000, 'daten_seed': 0, 'seed': 0, 'anytime': False, 'stufen': [[0, 2000], [1, 3000], [2, 3000], [4, 3000], [8, 1]], 'schritte': 3000, 'batch': 256, 'lr': 0.0003, 'warmup': 2000, 'weight_decay': 0.01, 'n_layer': 8, 'n_head': 8, 'n_embd': 768, 'log_alle': 100, 'eval_alle': 500, 'save_path': 'laeufe/v6/lrtest'}
+Ziele markiert: False, Loss: ganze Menge
+Daten: 2000000 Train, 2000 Val, Anteil erreichbar 0.50
+Parameter: 56.8 M, Gerät mps
+### Schritt 0: 0 Gedanken
+Schritt 100  C=0  Loss 0.6972  Feld-Acc 0.500  exakt 0.000  Gedanken 0.00  0.731 s/Schritt
+Schritt 200  C=0  Loss 0.6945  Feld-Acc 0.502  exakt 0.000  Gedanken 0.00  0.731 s/Schritt
+Schritt 300  C=0  Loss 0.6861  Feld-Acc 0.530  exakt 0.000  Gedanken 0.00  0.730 s/Schritt
+Schritt 400  C=0  Loss 0.6298  Feld-Acc 0.647  exakt 0.000  Gedanken 0.00  0.730 s/Schritt

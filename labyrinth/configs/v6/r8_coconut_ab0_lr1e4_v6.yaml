@@ -1,0 +1,22 @@
+# Kontrolle 13.12.: wie r8_coconut_lr1e4_v6, aber ohne Gedanken-Curriculum (8 Gedanken ab Schritt 0).
+name: r8_coconut_ab0_lr1e4_v6
+modus: coconut
+n: 8
+d_max: 10                # nur für die Z/X-Vergleichsfrage
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false           # true = Loss auch an Q und jedem Gedanken
+stufen: [[8, 1]]          # KEIN Gedanken-Curriculum: 8 Gedanken ab Schritt 0
+schritte: 20000
+batch: 256
+lr: 1.0e-4                # faire Lernrate: Ohne mit 1e-4 (r8_ohne_lr1e4_v6) war viel besser als mit 3e-4
+warmup: 500
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6

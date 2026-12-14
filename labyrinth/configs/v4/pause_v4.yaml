@@ -1,0 +1,39 @@
+# v4: wie v3 + zufällige Feldnamen pro Labyrinth (kein Geometrie-Leck) + zufälliger Positions-Offset
+name: pause_v4_s0
+modus: pause            # coconut | pause | ohne
+gedanken: 8
+loss: zwei              # zwei = Softmax nur über Ziel/Gegen-Ziel | voll = über alle Tokens
+
+groessen:
+  4: {train_anzahl: 100000, d_train_max: 6, d_test_max: 6}
+  6: {train_anzahl: 200000, d_train_max: 8, d_test_max: 10}
+val_anzahl: 2000
+daten_version: 4
+daten_seed: 0
+seed: 0
+
+# Stufen [Größe, größte Entfernung]; nächste Stufe bei Train-Acc >= 0.9 über 500 Schritte,
+# frühestens nach 500, spätestens nach 3000 Schritten. 20 % der Batches aus früheren Stufen.
+curriculum_stufen: [[4, 2], [4, 4], [4, 6], [6, 2], [6, 4], [6, 6], [6, 8]]
+stufe_schwelle: 0.9
+stufe_fenster: 500
+stufe_min_schritte: 500
+stufe_max_schritte: 3000
+alt_anteil: 0.2
+schritte: 30000
+batch: 128
+lr: 3.0e-4
+warmup: 500
+weight_decay: 0.01
+
+n_layer: 2
+n_head: 8
+n_embd: 768
+n_positions: 512        # Positions-Embeddings für 0..511
+pos_offset: true        # jede Trainings-Batch an zufälliger Startposition
+
+log_alle: 50
+eval_alle: 500
+save_path: laeufe/v4
+wandb: true
+wandb_project: labyrinth-latent

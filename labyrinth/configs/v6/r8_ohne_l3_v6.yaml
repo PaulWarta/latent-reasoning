@@ -1,0 +1,22 @@
+# 11.12.: 3 Layer ohne Reasoning (Rechenaufwand x1,5, zwischen 2 Layern + Gedanken und 4 Layern), Lernrate 1e-4
+name: r8_ohne_l3_v6
+modus: ohne
+n: 8
+d_max: 10                # nur für die Z/X-Vergleichsfrage
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false           # true = Loss auch an Q und jedem Gedanken
+stufen: [[0, 2000], [1, 3000], [2, 3000], [4, 3000], [8, 1]]   # [Gedanken, Dauer]; letzte bis Ende
+schritte: 20000
+batch: 256
+lr: 1.0e-4                # 3e-4 blieb bei 8 Layern auf Plateau hängen (Test 9.12.)
+warmup: 500
+weight_decay: 0.01
+n_layer: 3
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6

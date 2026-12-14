@@ -1,0 +1,29 @@
+# Verallgemeinerung B: Selbststopp (Preis 0,01, max. 16) von vb_coconut_v6, weiter nur <= 25 erreichbare Felder.
+# Test auf allen Größen (3-61): Denkt das Modell bei unbekannt großen Mengen von selbst länger?
+name: vb_p16b_coconut_v6
+modus: coconut
+init_von: laeufe/v6/vb_coconut_v6/letzter.pt
+variabel: true
+uhr: true
+ponder: true
+ponder_preis: 0.01
+max_menge: 25
+n: 8
+d_max: 3
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false
+stufen: [[16, 1]]
+schritte: 6000
+batch: 256
+lr: 1.0e-4
+warmup: 200
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6

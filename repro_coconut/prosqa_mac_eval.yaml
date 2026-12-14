@@ -1,0 +1,36 @@
+# Mac-Auswertung: fertigen Coconut-Checkpoint (Dilgren & Wiegreffe 2026) auf dem ProsQA-Testset testen.
+# Kein Training. Vorbild: coconut/args/prosqa_coconut_eval.yaml
+
+project: coconut
+save_path: ../latent-reasoning/repro_coconut/checkpoints
+name: prosqa-coconut-mac-eval
+
+only_eval: True      # nur testen, nicht trainieren
+
+coconut: True
+cot: False
+no_thoughts: False
+no_cot: False
+
+c_thought: 1
+epochs_per_stage: 5
+max_latent_stage: 6
+pad_latent_to_max: True
+
+save_only_improve: False
+uniform_prob: 0.0
+model_id: openai-community/gpt2
+load_model_path: checkpoints/prosqa-coconut/checkpoint_40   # relativ zu coconut/
+seed: 0
+resume: 40           # Stufe = 40 // 5 = 8, gekappt auf max_latent_stage 6 -> 6 Gedanken (wie im Original-Eval)
+bf16: False
+train_path: data/prosqa_train.json
+val_path: data/prosqa_test.json
+reset_optimizer: True
+batch_size_training: 2
+debug: True          # MAC: wandb aus
+max_val_size: 500    # MAC: alle 500 Testfragen
+gradient_accumulation_steps: 1
+num_epochs: 50
+lr: !!float "1e-4"
+weight_decay: 0.01

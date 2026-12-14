@@ -1,0 +1,28 @@
+# v6z Test 2a: knappes Budget. Weite Ziele (S->Z 12..30), nur 3 Gedanken (Basis: Z/X 0,76 bei 3 vs. 0,92 bei 8).
+# Z und X markiert, Loss nur Z/X, Feintuning von r8_coconut_v6. Kontrolle: zb3k (gleich, ohne Markierung).
+# Frage: Nutzt das Modell das Wissen um die Ziele (z. B. Suche auch von Z aus), um mit 3 Gedanken weiter zu kommen?
+name: zb3m_coconut_v6
+modus: coconut
+ziele: true
+ziel_loss: zx
+init_von: laeufe/v6/r8_coconut_v6/letzter.pt
+n: 8
+d_min: 12
+d_max: 30
+train_anzahl: 1000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false
+stufen: [[3, 1]]
+schritte: 5000
+batch: 256
+lr: 1.0e-4
+warmup: 200
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6

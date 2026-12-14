@@ -1,0 +1,2293 @@
+Config: {'name': 'coconut_v3_s0', 'modus': 'coconut', 'gedanken': 8, 'loss': 'zwei', 'groessen': {4: {'train_anzahl': 100000, 'd_train_max': 6, 'd_test_max': 6}, 6: {'train_anzahl': 200000, 'd_train_max': 8, 'd_test_max': 10}}, 'val_anzahl': 2000, 'daten_seed': 0, 'seed': 0, 'curriculum_stufen': [[4, 2], [4, 4], [4, 6], [6, 2], [6, 4], [6, 6], [6, 8]], 'stufe_schwelle': 0.9, 'stufe_fenster': 500, 'stufe_min_schritte': 500, 'stufe_max_schritte': 3000, 'alt_anteil': 0.2, 'schritte': 30000, 'batch': 128, 'lr': 0.0003, 'warmup': 500, 'weight_decay': 0.01, 'n_layer': 2, 'n_head': 8, 'n_embd': 768, 'log_alle': 50, 'eval_alle': 500, 'save_path': 'laeufe', 'wandb': True, 'wandb_project': 'labyrinth-latent'}
+Gerät: mps
+erzeuge maze4_v3_d1-6_N100000_s0 ...
+erzeuge maze4_v3_d1-6_N2000_s123456 ...
+erzeuge maze6_v3_d1-8_N200000_s0 ...
+erzeuge maze6_v3_d1-10_N2000_s123456 ...
+Parameter: 14.4 M
+wandb: Tracking run with wandb version 0.31.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /Users/paulwarta/Documents/Universität/DeepLearningSeminar.nosync/latent-reasoning/labyrinth/wandb/offline-run-20261130_232949-coconut_v3_s0
+wandb: View this run in the terminal with `wandb leet`
+Schritt 50  Stufe 4x4 d<=2  Loss 0.6752  Train-Acc 0.617  0.346 s/Schritt
+Schritt 100  Stufe 4x4 d<=2  Loss 0.6344  Train-Acc 0.659  0.333 s/Schritt
+Schritt 150  Stufe 4x4 d<=2  Loss 0.5873  Train-Acc 0.690  0.333 s/Schritt
+Schritt 200  Stufe 4x4 d<=2  Loss 0.5657  Train-Acc 0.714  0.334 s/Schritt
+Schritt 250  Stufe 4x4 d<=2  Loss 0.5837  Train-Acc 0.690  0.344 s/Schritt
+Schritt 300  Stufe 4x4 d<=2  Loss 0.5614  Train-Acc 0.710  0.344 s/Schritt
+Schritt 350  Stufe 4x4 d<=2  Loss 0.5762  Train-Acc 0.704  0.340 s/Schritt
+Schritt 400  Stufe 4x4 d<=2  Loss 0.5763  Train-Acc 0.695  0.340 s/Schritt
+Schritt 450  Stufe 4x4 d<=2  Loss 0.5650  Train-Acc 0.705  0.340 s/Schritt
+Schritt 500  Stufe 4x4 d<=2  Loss 0.5675  Train-Acc 0.698  0.343 s/Schritt
+== Eval 4x4 Schritt 500: Acc 0.562 | d1:0.66 d2:0.69 d3:0.56 d4:0.47 d5:0.46 d6:0.39
+== Eval 6x6 Schritt 500: Acc 0.534 | d1:0.50 d2:0.54 d3:0.56 d4:0.63 d5:0.55 d6:0.53 d7:0.50 d8:0.47 d9:0.54 d10:0.50
+Schritt 550  Stufe 4x4 d<=2  Loss 0.5781  Train-Acc 0.698  0.459 s/Schritt
+Schritt 600  Stufe 4x4 d<=2  Loss 0.5653  Train-Acc 0.709  0.343 s/Schritt
+Schritt 650  Stufe 4x4 d<=2  Loss 0.5754  Train-Acc 0.701  0.343 s/Schritt
+Schritt 700  Stufe 4x4 d<=2  Loss 0.5771  Train-Acc 0.692  0.340 s/Schritt
+Schritt 750  Stufe 4x4 d<=2  Loss 0.5530  Train-Acc 0.708  0.340 s/Schritt
+Schritt 800  Stufe 4x4 d<=2  Loss 0.5632  Train-Acc 0.711  0.337 s/Schritt
+Schritt 850  Stufe 4x4 d<=2  Loss 0.5551  Train-Acc 0.715  0.340 s/Schritt
+Schritt 900  Stufe 4x4 d<=2  Loss 0.5579  Train-Acc 0.703  0.337 s/Schritt
+Schritt 950  Stufe 4x4 d<=2  Loss 0.5480  Train-Acc 0.716  0.335 s/Schritt
+Schritt 1000  Stufe 4x4 d<=2  Loss 0.5477  Train-Acc 0.712  0.337 s/Schritt
+== Eval 4x4 Schritt 1000: Acc 0.566 | d1:0.65 d2:0.73 d3:0.57 d4:0.45 d5:0.39 d6:0.45
+== Eval 6x6 Schritt 1000: Acc 0.499 | d1:0.48 d2:0.50 d3:0.55 d4:0.52 d5:0.50 d6:0.49 d7:0.43 d8:0.45 d9:0.54 d10:0.51
+Schritt 1050  Stufe 4x4 d<=2  Loss 0.5302  Train-Acc 0.726  0.436 s/Schritt
+Schritt 1100  Stufe 4x4 d<=2  Loss 0.5212  Train-Acc 0.731  0.335 s/Schritt
+Schritt 1150  Stufe 4x4 d<=2  Loss 0.5068  Train-Acc 0.735  0.336 s/Schritt
+Schritt 1200  Stufe 4x4 d<=2  Loss 0.5357  Train-Acc 0.720  0.336 s/Schritt
+Schritt 1250  Stufe 4x4 d<=2  Loss 0.5093  Train-Acc 0.739  0.338 s/Schritt
+Schritt 1300  Stufe 4x4 d<=2  Loss 0.5008  Train-Acc 0.734  0.335 s/Schritt
+Schritt 1350  Stufe 4x4 d<=2  Loss 0.4857  Train-Acc 0.746  0.336 s/Schritt
+Schritt 1400  Stufe 4x4 d<=2  Loss 0.4723  Train-Acc 0.759  0.336 s/Schritt
+Schritt 1450  Stufe 4x4 d<=2  Loss 0.4947  Train-Acc 0.748  0.345 s/Schritt
+Schritt 1500  Stufe 4x4 d<=2  Loss 0.4922  Train-Acc 0.743  0.340 s/Schritt
+== Eval 4x4 Schritt 1500: Acc 0.585 | d1:0.71 d2:0.80 d3:0.56 d4:0.44 d5:0.40 d6:0.43
+== Eval 6x6 Schritt 1500: Acc 0.505 | d1:0.47 d2:0.55 d3:0.56 d4:0.52 d5:0.47 d6:0.52 d7:0.49 d8:0.43 d9:0.52 d10:0.50
+Schritt 1550  Stufe 4x4 d<=2  Loss 0.4498  Train-Acc 0.775  0.442 s/Schritt
+Schritt 1600  Stufe 4x4 d<=2  Loss 0.4506  Train-Acc 0.770  0.341 s/Schritt
+Schritt 1650  Stufe 4x4 d<=2  Loss 0.4471  Train-Acc 0.774  0.340 s/Schritt
+Schritt 1700  Stufe 4x4 d<=2  Loss 0.4340  Train-Acc 0.782  0.342 s/Schritt
+Schritt 1750  Stufe 4x4 d<=2  Loss 0.4483  Train-Acc 0.776  0.352 s/Schritt
+Schritt 1800  Stufe 4x4 d<=2  Loss 0.4228  Train-Acc 0.792  0.339 s/Schritt
+Schritt 1850  Stufe 4x4 d<=2  Loss 0.4251  Train-Acc 0.792  0.345 s/Schritt
+Schritt 1900  Stufe 4x4 d<=2  Loss 0.4322  Train-Acc 0.783  0.343 s/Schritt
+Schritt 1950  Stufe 4x4 d<=2  Loss 0.4267  Train-Acc 0.784  0.340 s/Schritt
+Schritt 2000  Stufe 4x4 d<=2  Loss 0.4319  Train-Acc 0.786  0.334 s/Schritt
+== Eval 4x4 Schritt 2000: Acc 0.599 | d1:0.79 d2:0.79 d3:0.50 d4:0.49 d5:0.43 d6:0.46
+== Eval 6x6 Schritt 2000: Acc 0.520 | d1:0.55 d2:0.52 d3:0.54 d4:0.54 d5:0.51 d6:0.54 d7:0.50 d8:0.48 d9:0.50 d10:0.54
+Schritt 2050  Stufe 4x4 d<=2  Loss 0.4149  Train-Acc 0.795  0.443 s/Schritt
+Schritt 2100  Stufe 4x4 d<=2  Loss 0.4142  Train-Acc 0.797  0.341 s/Schritt
+Schritt 2150  Stufe 4x4 d<=2  Loss 0.4131  Train-Acc 0.799  0.341 s/Schritt
+Schritt 2200  Stufe 4x4 d<=2  Loss 0.3908  Train-Acc 0.813  0.343 s/Schritt
+Schritt 2250  Stufe 4x4 d<=2  Loss 0.3891  Train-Acc 0.812  0.340 s/Schritt
+Schritt 2300  Stufe 4x4 d<=2  Loss 0.4031  Train-Acc 0.802  0.342 s/Schritt
+Schritt 2350  Stufe 4x4 d<=2  Loss 0.3749  Train-Acc 0.818  0.343 s/Schritt
+Schritt 2400  Stufe 4x4 d<=2  Loss 0.3908  Train-Acc 0.810  0.348 s/Schritt
+Schritt 2450  Stufe 4x4 d<=2  Loss 0.3857  Train-Acc 0.815  0.349 s/Schritt
+Schritt 2500  Stufe 4x4 d<=2  Loss 0.3736  Train-Acc 0.820  0.349 s/Schritt
+== Eval 4x4 Schritt 2500: Acc 0.607 | d1:0.77 d2:0.84 d3:0.52 d4:0.50 d5:0.42 d6:0.43
+== Eval 6x6 Schritt 2500: Acc 0.503 | d1:0.46 d2:0.51 d3:0.55 d4:0.49 d5:0.51 d6:0.55 d7:0.45 d8:0.47 d9:0.55 d10:0.48
+Schritt 2550  Stufe 4x4 d<=2  Loss 0.3785  Train-Acc 0.821  0.452 s/Schritt
+Schritt 2600  Stufe 4x4 d<=2  Loss 0.3748  Train-Acc 0.819  0.343 s/Schritt
+Schritt 2650  Stufe 4x4 d<=2  Loss 0.3722  Train-Acc 0.822  0.345 s/Schritt
+Schritt 2700  Stufe 4x4 d<=2  Loss 0.3748  Train-Acc 0.822  0.341 s/Schritt
+Schritt 2750  Stufe 4x4 d<=2  Loss 0.3488  Train-Acc 0.832  0.340 s/Schritt
+Schritt 2800  Stufe 4x4 d<=2  Loss 0.3603  Train-Acc 0.830  0.345 s/Schritt
+Schritt 2850  Stufe 4x4 d<=2  Loss 0.3589  Train-Acc 0.828  0.342 s/Schritt
+Schritt 2900  Stufe 4x4 d<=2  Loss 0.3652  Train-Acc 0.826  0.337 s/Schritt
+Schritt 2950  Stufe 4x4 d<=2  Loss 0.3584  Train-Acc 0.826  0.338 s/Schritt
+### Schritt 3000: nächste Stufe 4x4, d_max 4 (Höchstdauer)
+Schritt 3000  Stufe 4x4 d<=4  Loss 0.3423  Train-Acc 0.843  0.336 s/Schritt
+== Eval 4x4 Schritt 3000: Acc 0.630 | d1:0.79 d2:0.86 d3:0.57 d4:0.50 d5:0.41 d6:0.47
+== Eval 6x6 Schritt 3000: Acc 0.501 | d1:0.52 d2:0.55 d3:0.51 d4:0.54 d5:0.49 d6:0.50 d7:0.44 d8:0.45 d9:0.52 d10:0.51
+Schritt 3050  Stufe 4x4 d<=4  Loss 0.5787  Train-Acc 0.699  0.463 s/Schritt
+Schritt 3100  Stufe 4x4 d<=4  Loss 0.4886  Train-Acc 0.756  0.342 s/Schritt
+Schritt 3150  Stufe 4x4 d<=4  Loss 0.4624  Train-Acc 0.778  0.344 s/Schritt
+Schritt 3200  Stufe 4x4 d<=4  Loss 0.4416  Train-Acc 0.791  0.341 s/Schritt
+Schritt 3250  Stufe 4x4 d<=4  Loss 0.4090  Train-Acc 0.808  0.338 s/Schritt
+Schritt 3300  Stufe 4x4 d<=4  Loss 0.4254  Train-Acc 0.793  0.341 s/Schritt
+Schritt 3350  Stufe 4x4 d<=4  Loss 0.4131  Train-Acc 0.802  0.339 s/Schritt
+Schritt 3400  Stufe 4x4 d<=4  Loss 0.4100  Train-Acc 0.802  0.341 s/Schritt
+Schritt 3450  Stufe 4x4 d<=4  Loss 0.3925  Train-Acc 0.818  0.339 s/Schritt
+Schritt 3500  Stufe 4x4 d<=4  Loss 0.3969  Train-Acc 0.814  0.344 s/Schritt
+== Eval 4x4 Schritt 3500: Acc 0.782 | d1:0.78 d2:0.84 d3:0.79 d4:0.83 d5:0.66 d6:0.62
+== Eval 6x6 Schritt 3500: Acc 0.529 | d1:0.47 d2:0.59 d3:0.58 d4:0.59 d5:0.57 d6:0.54 d7:0.47 d8:0.41 d9:0.51 d10:0.51
+Schritt 3550  Stufe 4x4 d<=4  Loss 0.3856  Train-Acc 0.820  0.533 s/Schritt
+Schritt 3600  Stufe 4x4 d<=4  Loss 0.3726  Train-Acc 0.828  0.340 s/Schritt
+Schritt 3650  Stufe 4x4 d<=4  Loss 0.3822  Train-Acc 0.821  0.342 s/Schritt
+Schritt 3700  Stufe 4x4 d<=4  Loss 0.3754  Train-Acc 0.828  0.343 s/Schritt
+Schritt 3750  Stufe 4x4 d<=4  Loss 0.3750  Train-Acc 0.828  0.340 s/Schritt
+Schritt 3800  Stufe 4x4 d<=4  Loss 0.3700  Train-Acc 0.828  0.340 s/Schritt
+Schritt 3850  Stufe 4x4 d<=4  Loss 0.3655  Train-Acc 0.829  0.340 s/Schritt
+Schritt 3900  Stufe 4x4 d<=4  Loss 0.3705  Train-Acc 0.835  0.348 s/Schritt
+Schritt 3950  Stufe 4x4 d<=4  Loss 0.3540  Train-Acc 0.834  0.340 s/Schritt
+Schritt 4000  Stufe 4x4 d<=4  Loss 0.3390  Train-Acc 0.843  0.338 s/Schritt
+== Eval 4x4 Schritt 4000: Acc 0.796 | d1:0.79 d2:0.85 d3:0.82 d4:0.84 d5:0.64 d6:0.67
+== Eval 6x6 Schritt 4000: Acc 0.515 | d1:0.50 d2:0.56 d3:0.49 d4:0.56 d5:0.55 d6:0.53 d7:0.48 d8:0.46 d9:0.52 d10:0.49
+Schritt 4050  Stufe 4x4 d<=4  Loss 0.3538  Train-Acc 0.838  0.643 s/Schritt
+Schritt 4100  Stufe 4x4 d<=4  Loss 0.3491  Train-Acc 0.839  0.338 s/Schritt
+Schritt 4150  Stufe 4x4 d<=4  Loss 0.3434  Train-Acc 0.844  0.342 s/Schritt
+Schritt 4200  Stufe 4x4 d<=4  Loss 0.3477  Train-Acc 0.840  0.345 s/Schritt
+Schritt 4250  Stufe 4x4 d<=4  Loss 0.3498  Train-Acc 0.843  0.346 s/Schritt
+Schritt 4300  Stufe 4x4 d<=4  Loss 0.3539  Train-Acc 0.836  0.343 s/Schritt
+Schritt 4350  Stufe 4x4 d<=4  Loss 0.3457  Train-Acc 0.843  0.335 s/Schritt
+Schritt 4400  Stufe 4x4 d<=4  Loss 0.3331  Train-Acc 0.848  0.338 s/Schritt
+Schritt 4450  Stufe 4x4 d<=4  Loss 0.3463  Train-Acc 0.840  0.337 s/Schritt
+Schritt 4500  Stufe 4x4 d<=4  Loss 0.3132  Train-Acc 0.857  0.342 s/Schritt
+== Eval 4x4 Schritt 4500: Acc 0.806 | d1:0.80 d2:0.86 d3:0.85 d4:0.84 d5:0.67 d6:0.61
+== Eval 6x6 Schritt 4500: Acc 0.524 | d1:0.46 d2:0.55 d3:0.57 d4:0.57 d5:0.55 d6:0.52 d7:0.52 d8:0.45 d9:0.48 d10:0.54
+Schritt 4550  Stufe 4x4 d<=4  Loss 0.3321  Train-Acc 0.854  0.521 s/Schritt
+Schritt 4600  Stufe 4x4 d<=4  Loss 0.3321  Train-Acc 0.849  0.340 s/Schritt
+Schritt 4650  Stufe 4x4 d<=4  Loss 0.3211  Train-Acc 0.851  0.342 s/Schritt
+Schritt 4700  Stufe 4x4 d<=4  Loss 0.3097  Train-Acc 0.859  0.346 s/Schritt
+Schritt 4750  Stufe 4x4 d<=4  Loss 0.3280  Train-Acc 0.857  0.346 s/Schritt
+Schritt 4800  Stufe 4x4 d<=4  Loss 0.3112  Train-Acc 0.860  0.343 s/Schritt
+Schritt 4850  Stufe 4x4 d<=4  Loss 0.3029  Train-Acc 0.864  0.340 s/Schritt
+Schritt 4900  Stufe 4x4 d<=4  Loss 0.3127  Train-Acc 0.861  0.341 s/Schritt
+Schritt 4950  Stufe 4x4 d<=4  Loss 0.2990  Train-Acc 0.869  0.344 s/Schritt
+Schritt 5000  Stufe 4x4 d<=4  Loss 0.3010  Train-Acc 0.865  0.351 s/Schritt
+== Eval 4x4 Schritt 5000: Acc 0.808 | d1:0.80 d2:0.87 d3:0.84 d4:0.85 d5:0.65 d6:0.68
+== Eval 6x6 Schritt 5000: Acc 0.530 | d1:0.44 d2:0.59 d3:0.57 d4:0.59 d5:0.54 d6:0.56 d7:0.50 d8:0.45 d9:0.51 d10:0.53
+Schritt 5050  Stufe 4x4 d<=4  Loss 0.3260  Train-Acc 0.856  0.585 s/Schritt
+Schritt 5100  Stufe 4x4 d<=4  Loss 0.3020  Train-Acc 0.867  0.345 s/Schritt
+Schritt 5150  Stufe 4x4 d<=4  Loss 0.2985  Train-Acc 0.867  0.340 s/Schritt
+Schritt 5200  Stufe 4x4 d<=4  Loss 0.2911  Train-Acc 0.872  0.343 s/Schritt
+Schritt 5250  Stufe 4x4 d<=4  Loss 0.3039  Train-Acc 0.864  0.344 s/Schritt
+Schritt 5300  Stufe 4x4 d<=4  Loss 0.2996  Train-Acc 0.870  0.342 s/Schritt
+Schritt 5350  Stufe 4x4 d<=4  Loss 0.3065  Train-Acc 0.864  0.339 s/Schritt
+Schritt 5400  Stufe 4x4 d<=4  Loss 0.2960  Train-Acc 0.867  0.338 s/Schritt
+Schritt 5450  Stufe 4x4 d<=4  Loss 0.2867  Train-Acc 0.876  0.344 s/Schritt
+Schritt 5500  Stufe 4x4 d<=4  Loss 0.2900  Train-Acc 0.873  0.341 s/Schritt
+== Eval 4x4 Schritt 5500: Acc 0.841 | d1:0.83 d2:0.89 d3:0.88 d4:0.88 d5:0.72 d6:0.59
+== Eval 6x6 Schritt 5500: Acc 0.533 | d1:0.50 d2:0.60 d3:0.58 d4:0.55 d5:0.53 d6:0.56 d7:0.52 d8:0.47 d9:0.49 d10:0.52
+Schritt 5550  Stufe 4x4 d<=4  Loss 0.2841  Train-Acc 0.874  0.499 s/Schritt
+Schritt 5600  Stufe 4x4 d<=4  Loss 0.2805  Train-Acc 0.875  0.341 s/Schritt
+Schritt 5650  Stufe 4x4 d<=4  Loss 0.2923  Train-Acc 0.876  0.343 s/Schritt
+Schritt 5700  Stufe 4x4 d<=4  Loss 0.2940  Train-Acc 0.868  0.340 s/Schritt
+Schritt 5750  Stufe 4x4 d<=4  Loss 0.2881  Train-Acc 0.878  0.339 s/Schritt
+Schritt 5800  Stufe 4x4 d<=4  Loss 0.2746  Train-Acc 0.879  0.340 s/Schritt
+Schritt 5850  Stufe 4x4 d<=4  Loss 0.2667  Train-Acc 0.884  0.340 s/Schritt
+Schritt 5900  Stufe 4x4 d<=4  Loss 0.2830  Train-Acc 0.875  0.342 s/Schritt
+Schritt 5950  Stufe 4x4 d<=4  Loss 0.2711  Train-Acc 0.884  0.341 s/Schritt
+### Schritt 6000: nächste Stufe 4x4, d_max 6 (Höchstdauer)
+Schritt 6000  Stufe 4x4 d<=6  Loss 0.2718  Train-Acc 0.881  0.341 s/Schritt
+== Eval 4x4 Schritt 6000: Acc 0.840 | d1:0.84 d2:0.90 d3:0.87 d4:0.89 d5:0.67 d6:0.68
+== Eval 6x6 Schritt 6000: Acc 0.525 | d1:0.48 d2:0.56 d3:0.62 d4:0.52 d5:0.57 d6:0.53 d7:0.49 d8:0.45 d9:0.46 d10:0.52
+Schritt 6050  Stufe 4x4 d<=6  Loss 0.3278  Train-Acc 0.862  0.451 s/Schritt
+Schritt 6100  Stufe 4x4 d<=6  Loss 0.3186  Train-Acc 0.866  0.337 s/Schritt
+Schritt 6150  Stufe 4x4 d<=6  Loss 0.3341  Train-Acc 0.855  0.341 s/Schritt
+Schritt 6200  Stufe 4x4 d<=6  Loss 0.3089  Train-Acc 0.867  0.340 s/Schritt
+Schritt 6250  Stufe 4x4 d<=6  Loss 0.3083  Train-Acc 0.868  0.338 s/Schritt
+Schritt 6300  Stufe 4x4 d<=6  Loss 0.3089  Train-Acc 0.870  0.342 s/Schritt
+Schritt 6350  Stufe 4x4 d<=6  Loss 0.3099  Train-Acc 0.862  0.342 s/Schritt
+Schritt 6400  Stufe 4x4 d<=6  Loss 0.2898  Train-Acc 0.879  0.341 s/Schritt
+Schritt 6450  Stufe 4x4 d<=6  Loss 0.2903  Train-Acc 0.875  0.340 s/Schritt
+Schritt 6500  Stufe 4x4 d<=6  Loss 0.3062  Train-Acc 0.867  0.340 s/Schritt
+== Eval 4x4 Schritt 6500: Acc 0.869 | d1:0.84 d2:0.91 d3:0.86 d4:0.89 d5:0.86 d6:0.78
+== Eval 6x6 Schritt 6500: Acc 0.540 | d1:0.46 d2:0.58 d3:0.59 d4:0.58 d5:0.56 d6:0.57 d7:0.55 d8:0.45 d9:0.52 d10:0.49
+Schritt 6550  Stufe 4x4 d<=6  Loss 0.2834  Train-Acc 0.880  0.476 s/Schritt
+Schritt 6600  Stufe 4x4 d<=6  Loss 0.2853  Train-Acc 0.875  0.344 s/Schritt
+Schritt 6650  Stufe 4x4 d<=6  Loss 0.2690  Train-Acc 0.887  0.341 s/Schritt
+Schritt 6700  Stufe 4x4 d<=6  Loss 0.2935  Train-Acc 0.877  0.346 s/Schritt
+Schritt 6750  Stufe 4x4 d<=6  Loss 0.2839  Train-Acc 0.882  0.344 s/Schritt
+Schritt 6800  Stufe 4x4 d<=6  Loss 0.2786  Train-Acc 0.882  0.347 s/Schritt
+Schritt 6850  Stufe 4x4 d<=6  Loss 0.2681  Train-Acc 0.889  0.343 s/Schritt
+Schritt 6900  Stufe 4x4 d<=6  Loss 0.2587  Train-Acc 0.892  0.340 s/Schritt
+Schritt 6950  Stufe 4x4 d<=6  Loss 0.2651  Train-Acc 0.890  0.341 s/Schritt
+Schritt 7000  Stufe 4x4 d<=6  Loss 0.2818  Train-Acc 0.881  0.344 s/Schritt
+== Eval 4x4 Schritt 7000: Acc 0.865 | d1:0.85 d2:0.89 d3:0.88 d4:0.89 d5:0.82 d6:0.77
+== Eval 6x6 Schritt 7000: Acc 0.535 | d1:0.47 d2:0.59 d3:0.55 d4:0.57 d5:0.52 d6:0.59 d7:0.54 d8:0.45 d9:0.51 d10:0.56
+Schritt 7050  Stufe 4x4 d<=6  Loss 0.2693  Train-Acc 0.884  0.519 s/Schritt
+Schritt 7100  Stufe 4x4 d<=6  Loss 0.2513  Train-Acc 0.893  0.337 s/Schritt
+Schritt 7150  Stufe 4x4 d<=6  Loss 0.2659  Train-Acc 0.888  0.337 s/Schritt
+Schritt 7200  Stufe 4x4 d<=6  Loss 0.2556  Train-Acc 0.897  0.339 s/Schritt
+Schritt 7250  Stufe 4x4 d<=6  Loss 0.2562  Train-Acc 0.890  0.343 s/Schritt
+Schritt 7300  Stufe 4x4 d<=6  Loss 0.2596  Train-Acc 0.889  0.340 s/Schritt
+Schritt 7350  Stufe 4x4 d<=6  Loss 0.2623  Train-Acc 0.888  0.340 s/Schritt
+Schritt 7400  Stufe 4x4 d<=6  Loss 0.2638  Train-Acc 0.888  0.346 s/Schritt
+Schritt 7450  Stufe 4x4 d<=6  Loss 0.2518  Train-Acc 0.893  0.341 s/Schritt
+Schritt 7500  Stufe 4x4 d<=6  Loss 0.2550  Train-Acc 0.893  0.340 s/Schritt
+== Eval 4x4 Schritt 7500: Acc 0.883 | d1:0.86 d2:0.92 d3:0.90 d4:0.89 d5:0.82 d6:0.80
+== Eval 6x6 Schritt 7500: Acc 0.532 | d1:0.46 d2:0.53 d3:0.58 d4:0.58 d5:0.53 d6:0.59 d7:0.48 d8:0.47 d9:0.53 d10:0.53
+Schritt 7550  Stufe 4x4 d<=6  Loss 0.2428  Train-Acc 0.898  0.470 s/Schritt
+Schritt 7600  Stufe 4x4 d<=6  Loss 0.2619  Train-Acc 0.887  0.340 s/Schritt
+Schritt 7650  Stufe 4x4 d<=6  Loss 0.2681  Train-Acc 0.888  0.339 s/Schritt
+Schritt 7700  Stufe 4x4 d<=6  Loss 0.2324  Train-Acc 0.906  0.336 s/Schritt
+Schritt 7750  Stufe 4x4 d<=6  Loss 0.2590  Train-Acc 0.890  0.339 s/Schritt
+Schritt 7800  Stufe 4x4 d<=6  Loss 0.2361  Train-Acc 0.902  0.341 s/Schritt
+Schritt 7850  Stufe 4x4 d<=6  Loss 0.2440  Train-Acc 0.897  0.339 s/Schritt
+Schritt 7900  Stufe 4x4 d<=6  Loss 0.2368  Train-Acc 0.900  0.343 s/Schritt
+Schritt 7950  Stufe 4x4 d<=6  Loss 0.2306  Train-Acc 0.903  0.340 s/Schritt
+Schritt 8000  Stufe 4x4 d<=6  Loss 0.2425  Train-Acc 0.898  0.338 s/Schritt
+== Eval 4x4 Schritt 8000: Acc 0.900 | d1:0.91 d2:0.93 d3:0.89 d4:0.92 d5:0.86 d6:0.83
+== Eval 6x6 Schritt 8000: Acc 0.531 | d1:0.51 d2:0.57 d3:0.58 d4:0.57 d5:0.52 d6:0.57 d7:0.52 d8:0.45 d9:0.51 d10:0.48
+Schritt 8050  Stufe 4x4 d<=6  Loss 0.2427  Train-Acc 0.903  0.444 s/Schritt
+Schritt 8100  Stufe 4x4 d<=6  Loss 0.2453  Train-Acc 0.899  0.345 s/Schritt
+Schritt 8150  Stufe 4x4 d<=6  Loss 0.2413  Train-Acc 0.903  0.342 s/Schritt
+Schritt 8200  Stufe 4x4 d<=6  Loss 0.2360  Train-Acc 0.897  0.342 s/Schritt
+Schritt 8250  Stufe 4x4 d<=6  Loss 0.2186  Train-Acc 0.909  0.338 s/Schritt
+Schritt 8300  Stufe 4x4 d<=6  Loss 0.2267  Train-Acc 0.905  0.345 s/Schritt
+Schritt 8350  Stufe 4x4 d<=6  Loss 0.2282  Train-Acc 0.899  0.338 s/Schritt
+### Schritt 8373: nächste Stufe 6x6, d_max 2 (Schwelle erreicht)
+Schritt 8400  Stufe 6x6 d<=2  Loss 0.4439  Train-Acc 0.763  0.449 s/Schritt
+Schritt 8450  Stufe 6x6 d<=2  Loss 0.5867  Train-Acc 0.651  0.525 s/Schritt
+Schritt 8500  Stufe 6x6 d<=2  Loss 0.6340  Train-Acc 0.617  0.546 s/Schritt
+== Eval 4x4 Schritt 8500: Acc 0.904 | d1:0.88 d2:0.92 d3:0.92 d4:0.92 d5:0.89 d6:0.85
+== Eval 6x6 Schritt 8500: Acc 0.589 | d1:0.56 d2:0.65 d3:0.67 d4:0.65 d5:0.61 d6:0.59 d7:0.56 d8:0.54 d9:0.49 d10:0.49
+Schritt 8550  Stufe 6x6 d<=2  Loss 0.5704  Train-Acc 0.662  0.749 s/Schritt
+Schritt 8600  Stufe 6x6 d<=2  Loss 0.5862  Train-Acc 0.660  0.534 s/Schritt
+Schritt 8650  Stufe 6x6 d<=2  Loss 0.5803  Train-Acc 0.652  0.523 s/Schritt
+Schritt 8700  Stufe 6x6 d<=2  Loss 0.6038  Train-Acc 0.649  0.534 s/Schritt
+Schritt 8750  Stufe 6x6 d<=2  Loss 0.5496  Train-Acc 0.682  0.518 s/Schritt
+Schritt 8800  Stufe 6x6 d<=2  Loss 0.6331  Train-Acc 0.618  0.552 s/Schritt
+Schritt 8850  Stufe 6x6 d<=2  Loss 0.5808  Train-Acc 0.662  0.547 s/Schritt
+Schritt 8900  Stufe 6x6 d<=2  Loss 0.5864  Train-Acc 0.660  0.543 s/Schritt
+Schritt 8950  Stufe 6x6 d<=2  Loss 0.5219  Train-Acc 0.696  0.506 s/Schritt
+Schritt 9000  Stufe 6x6 d<=2  Loss 0.5346  Train-Acc 0.694  0.523 s/Schritt
+== Eval 4x4 Schritt 9000: Acc 0.885 | d1:0.88 d2:0.91 d3:0.89 d4:0.91 d5:0.85 d6:0.81
+== Eval 6x6 Schritt 9000: Acc 0.581 | d1:0.54 d2:0.64 d3:0.66 d4:0.69 d5:0.57 d6:0.61 d7:0.52 d8:0.53 d9:0.51 d10:0.49
+Schritt 9050  Stufe 6x6 d<=2  Loss 0.5702  Train-Acc 0.670  1.113 s/Schritt
+Schritt 9100  Stufe 6x6 d<=2  Loss 0.5654  Train-Acc 0.679  0.534 s/Schritt
+Schritt 9150  Stufe 6x6 d<=2  Loss 0.5589  Train-Acc 0.682  0.526 s/Schritt
+Schritt 9200  Stufe 6x6 d<=2  Loss 0.5998  Train-Acc 0.655  0.585 s/Schritt
+Schritt 9250  Stufe 6x6 d<=2  Loss 0.5869  Train-Acc 0.664  0.539 s/Schritt
+Schritt 9300  Stufe 6x6 d<=2  Loss 0.6022  Train-Acc 0.649  0.553 s/Schritt
+Schritt 9350  Stufe 6x6 d<=2  Loss 0.5626  Train-Acc 0.682  0.536 s/Schritt
+Schritt 9400  Stufe 6x6 d<=2  Loss 0.5586  Train-Acc 0.689  0.548 s/Schritt
+Schritt 9450  Stufe 6x6 d<=2  Loss 0.5999  Train-Acc 0.660  0.544 s/Schritt
+Schritt 9500  Stufe 6x6 d<=2  Loss 0.6234  Train-Acc 0.645  0.544 s/Schritt
+== Eval 4x4 Schritt 9500: Acc 0.878 | d1:0.89 d2:0.90 d3:0.88 d4:0.90 d5:0.81 d6:0.82
+== Eval 6x6 Schritt 9500: Acc 0.595 | d1:0.58 d2:0.66 d3:0.67 d4:0.69 d5:0.60 d6:0.61 d7:0.57 d8:0.50 d9:0.48 d10:0.52
+Schritt 9550  Stufe 6x6 d<=2  Loss 0.5449  Train-Acc 0.691  1.417 s/Schritt
+Schritt 9600  Stufe 6x6 d<=2  Loss 0.5752  Train-Acc 0.677  0.540 s/Schritt
+Schritt 9650  Stufe 6x6 d<=2  Loss 0.5568  Train-Acc 0.685  0.569 s/Schritt
+Schritt 9700  Stufe 6x6 d<=2  Loss 0.6028  Train-Acc 0.659  0.618 s/Schritt
+Schritt 9750  Stufe 6x6 d<=2  Loss 0.5361  Train-Acc 0.697  0.539 s/Schritt
+Schritt 9800  Stufe 6x6 d<=2  Loss 0.5860  Train-Acc 0.671  0.547 s/Schritt
+Schritt 9850  Stufe 6x6 d<=2  Loss 0.6003  Train-Acc 0.661  0.581 s/Schritt
+Schritt 9900  Stufe 6x6 d<=2  Loss 0.5398  Train-Acc 0.701  0.583 s/Schritt
+Schritt 9950  Stufe 6x6 d<=2  Loss 0.5756  Train-Acc 0.679  0.546 s/Schritt
+Schritt 10000  Stufe 6x6 d<=2  Loss 0.5495  Train-Acc 0.698  0.553 s/Schritt
+== Eval 4x4 Schritt 10000: Acc 0.854 | d1:0.84 d2:0.88 d3:0.87 d4:0.87 d5:0.80 d6:0.81
+== Eval 6x6 Schritt 10000: Acc 0.570 | d1:0.59 d2:0.61 d3:0.66 d4:0.61 d5:0.59 d6:0.53 d7:0.55 d8:0.53 d9:0.46 d10:0.56
+Schritt 10050  Stufe 6x6 d<=2  Loss 0.5647  Train-Acc 0.682  1.280 s/Schritt
+Schritt 10100  Stufe 6x6 d<=2  Loss 0.5664  Train-Acc 0.678  0.569 s/Schritt
+Schritt 10150  Stufe 6x6 d<=2  Loss 0.5912  Train-Acc 0.671  0.556 s/Schritt
+Schritt 10200  Stufe 6x6 d<=2  Loss 0.5914  Train-Acc 0.671  0.541 s/Schritt
+Schritt 10250  Stufe 6x6 d<=2  Loss 0.5574  Train-Acc 0.696  0.542 s/Schritt
+Schritt 10300  Stufe 6x6 d<=2  Loss 0.6016  Train-Acc 0.666  0.548 s/Schritt
+Schritt 10350  Stufe 6x6 d<=2  Loss 0.5895  Train-Acc 0.673  0.542 s/Schritt
+Schritt 10400  Stufe 6x6 d<=2  Loss 0.5579  Train-Acc 0.691  0.529 s/Schritt
+Schritt 10450  Stufe 6x6 d<=2  Loss 0.5195  Train-Acc 0.720  0.523 s/Schritt
+Schritt 10500  Stufe 6x6 d<=2  Loss 0.5941  Train-Acc 0.667  0.545 s/Schritt
+== Eval 4x4 Schritt 10500: Acc 0.820 | d1:0.80 d2:0.88 d3:0.83 d4:0.85 d5:0.73 d6:0.71
+== Eval 6x6 Schritt 10500: Acc 0.583 | d1:0.56 d2:0.68 d3:0.67 d4:0.61 d5:0.59 d6:0.53 d7:0.59 d8:0.54 d9:0.49 d10:0.51
+Schritt 10550  Stufe 6x6 d<=2  Loss 0.5531  Train-Acc 0.700  1.269 s/Schritt
+Schritt 10600  Stufe 6x6 d<=2  Loss 0.5830  Train-Acc 0.676  0.573 s/Schritt
+Schritt 10650  Stufe 6x6 d<=2  Loss 0.5849  Train-Acc 0.677  0.550 s/Schritt
+Schritt 10700  Stufe 6x6 d<=2  Loss 0.5800  Train-Acc 0.678  0.534 s/Schritt
+Schritt 10750  Stufe 6x6 d<=2  Loss 0.5446  Train-Acc 0.710  0.535 s/Schritt
+Schritt 10800  Stufe 6x6 d<=2  Loss 0.5456  Train-Acc 0.707  0.523 s/Schritt
+Schritt 10850  Stufe 6x6 d<=2  Loss 0.5432  Train-Acc 0.709  0.534 s/Schritt
+Schritt 10900  Stufe 6x6 d<=2  Loss 0.4914  Train-Acc 0.735  0.516 s/Schritt
+Schritt 10950  Stufe 6x6 d<=2  Loss 0.5846  Train-Acc 0.676  0.542 s/Schritt
+Schritt 11000  Stufe 6x6 d<=2  Loss 0.5541  Train-Acc 0.699  0.535 s/Schritt
+== Eval 4x4 Schritt 11000: Acc 0.838 | d1:0.82 d2:0.87 d3:0.88 d4:0.85 d5:0.74 d6:0.73
+== Eval 6x6 Schritt 11000: Acc 0.579 | d1:0.60 d2:0.66 d3:0.66 d4:0.69 d5:0.57 d6:0.56 d7:0.52 d8:0.53 d9:0.41 d10:0.57
+Schritt 11050  Stufe 6x6 d<=2  Loss 0.5739  Train-Acc 0.688  2.309 s/Schritt
+Schritt 11100  Stufe 6x6 d<=2  Loss 0.5748  Train-Acc 0.677  0.539 s/Schritt
+Schritt 11150  Stufe 6x6 d<=2  Loss 0.5567  Train-Acc 0.705  0.540 s/Schritt
+Schritt 11200  Stufe 6x6 d<=2  Loss 0.5801  Train-Acc 0.679  0.539 s/Schritt
+Schritt 11250  Stufe 6x6 d<=2  Loss 0.5463  Train-Acc 0.706  0.545 s/Schritt
+Schritt 11300  Stufe 6x6 d<=2  Loss 0.5469  Train-Acc 0.703  0.523 s/Schritt
+Schritt 11350  Stufe 6x6 d<=2  Loss 0.5590  Train-Acc 0.691  0.532 s/Schritt
+### Schritt 11373: nächste Stufe 6x6, d_max 4 (Höchstdauer)
+Schritt 11400  Stufe 6x6 d<=4  Loss 0.5614  Train-Acc 0.695  0.533 s/Schritt
+Schritt 11450  Stufe 6x6 d<=4  Loss 0.5369  Train-Acc 0.719  0.531 s/Schritt
+Schritt 11500  Stufe 6x6 d<=4  Loss 0.6006  Train-Acc 0.675  0.551 s/Schritt
+== Eval 4x4 Schritt 11500: Acc 0.805 | d1:0.82 d2:0.84 d3:0.80 d4:0.84 d5:0.72 d6:0.73
+== Eval 6x6 Schritt 11500: Acc 0.595 | d1:0.57 d2:0.65 d3:0.69 d4:0.69 d5:0.60 d6:0.60 d7:0.58 d8:0.52 d9:0.44 d10:0.52
+Schritt 11550  Stufe 6x6 d<=4  Loss 0.5930  Train-Acc 0.680  0.942 s/Schritt
+Schritt 11600  Stufe 6x6 d<=4  Loss 0.5851  Train-Acc 0.685  0.540 s/Schritt
+Schritt 11650  Stufe 6x6 d<=4  Loss 0.5575  Train-Acc 0.707  0.527 s/Schritt
+Schritt 11700  Stufe 6x6 d<=4  Loss 0.5810  Train-Acc 0.686  0.547 s/Schritt
+Schritt 11750  Stufe 6x6 d<=4  Loss 0.5882  Train-Acc 0.680  0.540 s/Schritt
+Schritt 11800  Stufe 6x6 d<=4  Loss 0.5647  Train-Acc 0.701  0.531 s/Schritt
+Schritt 11850  Stufe 6x6 d<=4  Loss 0.5619  Train-Acc 0.701  0.531 s/Schritt
+Schritt 11900  Stufe 6x6 d<=4  Loss 0.5856  Train-Acc 0.681  0.543 s/Schritt
+Schritt 11950  Stufe 6x6 d<=4  Loss 0.5533  Train-Acc 0.702  0.525 s/Schritt
+Schritt 12000  Stufe 6x6 d<=4  Loss 0.5650  Train-Acc 0.695  0.526 s/Schritt
+== Eval 4x4 Schritt 12000: Acc 0.874 | d1:0.87 d2:0.90 d3:0.88 d4:0.92 d5:0.79 d6:0.75
+== Eval 6x6 Schritt 12000: Acc 0.620 | d1:0.63 d2:0.66 d3:0.69 d4:0.73 d5:0.68 d6:0.58 d7:0.58 d8:0.56 d9:0.48 d10:0.52
+Schritt 12050  Stufe 6x6 d<=4  Loss 0.5660  Train-Acc 0.696  1.160 s/Schritt
+Schritt 12100  Stufe 6x6 d<=4  Loss 0.5414  Train-Acc 0.713  0.521 s/Schritt
+Schritt 12150  Stufe 6x6 d<=4  Loss 0.5762  Train-Acc 0.684  0.542 s/Schritt
+Schritt 12200  Stufe 6x6 d<=4  Loss 0.5549  Train-Acc 0.699  0.534 s/Schritt
+Schritt 12250  Stufe 6x6 d<=4  Loss 0.5643  Train-Acc 0.691  0.538 s/Schritt
+Schritt 12300  Stufe 6x6 d<=4  Loss 0.5572  Train-Acc 0.699  0.529 s/Schritt
+Schritt 12350  Stufe 6x6 d<=4  Loss 0.5740  Train-Acc 0.682  0.536 s/Schritt
+Schritt 12400  Stufe 6x6 d<=4  Loss 0.5529  Train-Acc 0.703  0.524 s/Schritt
+Schritt 12450  Stufe 6x6 d<=4  Loss 0.5261  Train-Acc 0.721  0.520 s/Schritt
+Schritt 12500  Stufe 6x6 d<=4  Loss 0.5513  Train-Acc 0.713  0.533 s/Schritt
+== Eval 4x4 Schritt 12500: Acc 0.824 | d1:0.81 d2:0.88 d3:0.82 d4:0.87 d5:0.73 d6:0.72
+== Eval 6x6 Schritt 12500: Acc 0.616 | d1:0.68 d2:0.66 d3:0.69 d4:0.72 d5:0.65 d6:0.60 d7:0.55 d8:0.53 d9:0.49 d10:0.53
+Schritt 12550  Stufe 6x6 d<=4  Loss 0.5567  Train-Acc 0.701  1.079 s/Schritt
+Schritt 12600  Stufe 6x6 d<=4  Loss 0.5380  Train-Acc 0.710  0.526 s/Schritt
+Schritt 12650  Stufe 6x6 d<=4  Loss 0.5330  Train-Acc 0.719  0.526 s/Schritt
+Schritt 12700  Stufe 6x6 d<=4  Loss 0.5616  Train-Acc 0.703  0.517 s/Schritt
+Schritt 12750  Stufe 6x6 d<=4  Loss 0.5651  Train-Acc 0.699  0.522 s/Schritt
+Schritt 12800  Stufe 6x6 d<=4  Loss 0.5689  Train-Acc 0.688  0.537 s/Schritt
+Schritt 12850  Stufe 6x6 d<=4  Loss 0.5506  Train-Acc 0.705  0.530 s/Schritt
+Schritt 12900  Stufe 6x6 d<=4  Loss 0.5620  Train-Acc 0.701  0.536 s/Schritt
+Schritt 12950  Stufe 6x6 d<=4  Loss 0.5617  Train-Acc 0.701  0.535 s/Schritt
+Schritt 13000  Stufe 6x6 d<=4  Loss 0.5574  Train-Acc 0.693  0.528 s/Schritt
+== Eval 4x4 Schritt 13000: Acc 0.864 | d1:0.87 d2:0.88 d3:0.88 d4:0.90 d5:0.78 d6:0.77
+== Eval 6x6 Schritt 13000: Acc 0.596 | d1:0.62 d2:0.70 d3:0.68 d4:0.72 d5:0.64 d6:0.57 d7:0.55 d8:0.47 d9:0.45 d10:0.48
+Schritt 13050  Stufe 6x6 d<=4  Loss 0.5548  Train-Acc 0.704  1.071 s/Schritt
+Schritt 13100  Stufe 6x6 d<=4  Loss 0.5581  Train-Acc 0.700  0.535 s/Schritt
+Schritt 13150  Stufe 6x6 d<=4  Loss 0.5705  Train-Acc 0.691  0.531 s/Schritt
+Schritt 13200  Stufe 6x6 d<=4  Loss 0.5180  Train-Acc 0.728  0.518 s/Schritt
+Schritt 13250  Stufe 6x6 d<=4  Loss 0.5661  Train-Acc 0.699  0.539 s/Schritt
+Schritt 13300  Stufe 6x6 d<=4  Loss 0.5524  Train-Acc 0.703  0.534 s/Schritt
+Schritt 13350  Stufe 6x6 d<=4  Loss 0.5697  Train-Acc 0.693  0.542 s/Schritt
+Schritt 13400  Stufe 6x6 d<=4  Loss 0.5495  Train-Acc 0.709  0.530 s/Schritt
+Schritt 13450  Stufe 6x6 d<=4  Loss 0.5585  Train-Acc 0.701  0.534 s/Schritt
+Schritt 13500  Stufe 6x6 d<=4  Loss 0.5623  Train-Acc 0.702  0.537 s/Schritt
+== Eval 4x4 Schritt 13500: Acc 0.872 | d1:0.85 d2:0.91 d3:0.89 d4:0.89 d5:0.79 d6:0.81
+== Eval 6x6 Schritt 13500: Acc 0.600 | d1:0.66 d2:0.68 d3:0.70 d4:0.72 d5:0.64 d6:0.57 d7:0.53 d8:0.53 d9:0.41 d10:0.47
+Schritt 13550  Stufe 6x6 d<=4  Loss 0.5439  Train-Acc 0.710  1.018 s/Schritt
+Schritt 13600  Stufe 6x6 d<=4  Loss 0.5567  Train-Acc 0.705  0.532 s/Schritt
+Schritt 13650  Stufe 6x6 d<=4  Loss 0.5390  Train-Acc 0.710  0.526 s/Schritt
+Schritt 13700  Stufe 6x6 d<=4  Loss 0.5574  Train-Acc 0.699  0.534 s/Schritt
+Schritt 13750  Stufe 6x6 d<=4  Loss 0.5359  Train-Acc 0.714  0.530 s/Schritt
+Schritt 13800  Stufe 6x6 d<=4  Loss 0.5615  Train-Acc 0.693  0.542 s/Schritt
+Schritt 13850  Stufe 6x6 d<=4  Loss 0.5341  Train-Acc 0.718  0.533 s/Schritt
+Schritt 13900  Stufe 6x6 d<=4  Loss 0.5539  Train-Acc 0.701  0.530 s/Schritt
+Schritt 13950  Stufe 6x6 d<=4  Loss 0.5197  Train-Acc 0.729  0.517 s/Schritt
+Schritt 14000  Stufe 6x6 d<=4  Loss 0.5425  Train-Acc 0.717  0.526 s/Schritt
+== Eval 4x4 Schritt 14000: Acc 0.839 | d1:0.83 d2:0.85 d3:0.90 d4:0.85 d5:0.74 d6:0.74
+== Eval 6x6 Schritt 14000: Acc 0.604 | d1:0.61 d2:0.67 d3:0.67 d4:0.71 d5:0.66 d6:0.58 d7:0.59 d8:0.51 d9:0.46 d10:0.48
+Schritt 14050  Stufe 6x6 d<=4  Loss 0.4952  Train-Acc 0.743  1.021 s/Schritt
+Schritt 14100  Stufe 6x6 d<=4  Loss 0.5424  Train-Acc 0.712  0.533 s/Schritt
+Schritt 14150  Stufe 6x6 d<=4  Loss 0.5484  Train-Acc 0.695  0.533 s/Schritt
+Schritt 14200  Stufe 6x6 d<=4  Loss 0.5542  Train-Acc 0.695  0.536 s/Schritt
+Schritt 14250  Stufe 6x6 d<=4  Loss 0.5477  Train-Acc 0.715  0.539 s/Schritt
+Schritt 14300  Stufe 6x6 d<=4  Loss 0.5432  Train-Acc 0.712  0.526 s/Schritt
+Schritt 14350  Stufe 6x6 d<=4  Loss 0.5512  Train-Acc 0.706  0.528 s/Schritt
+### Schritt 14373: nächste Stufe 6x6, d_max 6 (Höchstdauer)
+Schritt 14400  Stufe 6x6 d<=6  Loss 0.5701  Train-Acc 0.695  0.542 s/Schritt
+Schritt 14450  Stufe 6x6 d<=6  Loss 0.5539  Train-Acc 0.700  0.527 s/Schritt
+Schritt 14500  Stufe 6x6 d<=6  Loss 0.5799  Train-Acc 0.682  0.540 s/Schritt
+== Eval 4x4 Schritt 14500: Acc 0.859 | d1:0.82 d2:0.90 d3:0.89 d4:0.88 d5:0.78 d6:0.80
+== Eval 6x6 Schritt 14500: Acc 0.614 | d1:0.63 d2:0.69 d3:0.65 d4:0.72 d5:0.68 d6:0.60 d7:0.61 d8:0.49 d9:0.47 d10:0.52
+Schritt 14550  Stufe 6x6 d<=6  Loss 0.5798  Train-Acc 0.691  2.368 s/Schritt
+Schritt 14600  Stufe 6x6 d<=6  Loss 0.5765  Train-Acc 0.683  0.537 s/Schritt
+Schritt 14650  Stufe 6x6 d<=6  Loss 0.5479  Train-Acc 0.710  0.526 s/Schritt
+Schritt 14700  Stufe 6x6 d<=6  Loss 0.5646  Train-Acc 0.685  0.526 s/Schritt
+Schritt 14750  Stufe 6x6 d<=6  Loss 0.5679  Train-Acc 0.687  0.534 s/Schritt
+Schritt 14800  Stufe 6x6 d<=6  Loss 0.5642  Train-Acc 0.699  0.534 s/Schritt
+Schritt 14850  Stufe 6x6 d<=6  Loss 0.6021  Train-Acc 0.664  0.546 s/Schritt
+Schritt 14900  Stufe 6x6 d<=6  Loss 0.5442  Train-Acc 0.708  0.524 s/Schritt
+Schritt 14950  Stufe 6x6 d<=6  Loss 0.5909  Train-Acc 0.670  0.547 s/Schritt
+Schritt 15000  Stufe 6x6 d<=6  Loss 0.5504  Train-Acc 0.709  0.528 s/Schritt
+== Eval 4x4 Schritt 15000: Acc 0.844 | d1:0.83 d2:0.87 d3:0.86 d4:0.88 d5:0.77 d6:0.79
+== Eval 6x6 Schritt 15000: Acc 0.611 | d1:0.60 d2:0.67 d3:0.67 d4:0.71 d5:0.68 d6:0.59 d7:0.59 d8:0.49 d9:0.45 d10:0.58
+Schritt 15050  Stufe 6x6 d<=6  Loss 0.5626  Train-Acc 0.695  1.206 s/Schritt
+Schritt 15100  Stufe 6x6 d<=6  Loss 0.5695  Train-Acc 0.692  0.537 s/Schritt
+Schritt 15150  Stufe 6x6 d<=6  Loss 0.5735  Train-Acc 0.688  0.539 s/Schritt
+Schritt 15200  Stufe 6x6 d<=6  Loss 0.5828  Train-Acc 0.679  0.542 s/Schritt
+Schritt 15250  Stufe 6x6 d<=6  Loss 0.5713  Train-Acc 0.690  0.539 s/Schritt
+Schritt 15300  Stufe 6x6 d<=6  Loss 0.5740  Train-Acc 0.682  0.537 s/Schritt
+Schritt 15350  Stufe 6x6 d<=6  Loss 0.5735  Train-Acc 0.684  0.542 s/Schritt
+Schritt 15400  Stufe 6x6 d<=6  Loss 0.5362  Train-Acc 0.722  0.519 s/Schritt
+Schritt 15450  Stufe 6x6 d<=6  Loss 0.5411  Train-Acc 0.717  0.528 s/Schritt
+Schritt 15500  Stufe 6x6 d<=6  Loss 0.5787  Train-Acc 0.684  0.539 s/Schritt
+== Eval 4x4 Schritt 15500: Acc 0.844 | d1:0.84 d2:0.88 d3:0.86 d4:0.87 d5:0.77 d6:0.76
+== Eval 6x6 Schritt 15500: Acc 0.628 | d1:0.61 d2:0.68 d3:0.68 d4:0.75 d5:0.71 d6:0.66 d7:0.57 d8:0.51 d9:0.49 d10:0.56
+Schritt 15550  Stufe 6x6 d<=6  Loss 0.5495  Train-Acc 0.708  1.083 s/Schritt
+Schritt 15600  Stufe 6x6 d<=6  Loss 0.5473  Train-Acc 0.706  0.527 s/Schritt
+Schritt 15650  Stufe 6x6 d<=6  Loss 0.5719  Train-Acc 0.685  0.540 s/Schritt
+Schritt 15700  Stufe 6x6 d<=6  Loss 0.5751  Train-Acc 0.691  0.545 s/Schritt
+Schritt 15750  Stufe 6x6 d<=6  Loss 0.5718  Train-Acc 0.693  0.540 s/Schritt
+Schritt 15800  Stufe 6x6 d<=6  Loss 0.5780  Train-Acc 0.689  0.541 s/Schritt
+Schritt 15850  Stufe 6x6 d<=6  Loss 0.5685  Train-Acc 0.693  0.539 s/Schritt
+Schritt 15900  Stufe 6x6 d<=6  Loss 0.5695  Train-Acc 0.695  0.537 s/Schritt
+Schritt 15950  Stufe 6x6 d<=6  Loss 0.5805  Train-Acc 0.693  0.541 s/Schritt
+Schritt 16000  Stufe 6x6 d<=6  Loss 0.5723  Train-Acc 0.697  0.546 s/Schritt
+== Eval 4x4 Schritt 16000: Acc 0.801 | d1:0.77 d2:0.84 d3:0.81 d4:0.86 d5:0.70 d6:0.72
+== Eval 6x6 Schritt 16000: Acc 0.644 | d1:0.63 d2:0.70 d3:0.67 d4:0.74 d5:0.71 d6:0.64 d7:0.65 d8:0.53 d9:0.52 d10:0.58
+Schritt 16050  Stufe 6x6 d<=6  Loss 0.5652  Train-Acc 0.693  1.036 s/Schritt
+Schritt 16100  Stufe 6x6 d<=6  Loss 0.5535  Train-Acc 0.705  0.539 s/Schritt
+Schritt 16150  Stufe 6x6 d<=6  Loss 0.5330  Train-Acc 0.719  0.530 s/Schritt
+Schritt 16200  Stufe 6x6 d<=6  Loss 0.5612  Train-Acc 0.706  0.544 s/Schritt
+Schritt 16250  Stufe 6x6 d<=6  Loss 0.5487  Train-Acc 0.706  0.540 s/Schritt
+Schritt 16300  Stufe 6x6 d<=6  Loss 0.5342  Train-Acc 0.719  0.526 s/Schritt
+Schritt 16350  Stufe 6x6 d<=6  Loss 0.5427  Train-Acc 0.713  0.530 s/Schritt
+Schritt 16400  Stufe 6x6 d<=6  Loss 0.5599  Train-Acc 0.702  0.533 s/Schritt
+Schritt 16450  Stufe 6x6 d<=6  Loss 0.5497  Train-Acc 0.707  0.533 s/Schritt
+Schritt 16500  Stufe 6x6 d<=6  Loss 0.5566  Train-Acc 0.712  0.531 s/Schritt
+== Eval 4x4 Schritt 16500: Acc 0.848 | d1:0.84 d2:0.87 d3:0.86 d4:0.88 d5:0.77 d6:0.81
+== Eval 6x6 Schritt 16500: Acc 0.632 | d1:0.61 d2:0.65 d3:0.71 d4:0.70 d5:0.69 d6:0.65 d7:0.60 d8:0.56 d9:0.51 d10:0.58
+Schritt 16550  Stufe 6x6 d<=6  Loss 0.5626  Train-Acc 0.704  1.086 s/Schritt
+Schritt 16600  Stufe 6x6 d<=6  Loss 0.5571  Train-Acc 0.708  0.537 s/Schritt
+Schritt 16650  Stufe 6x6 d<=6  Loss 0.5403  Train-Acc 0.711  0.539 s/Schritt
+Schritt 16700  Stufe 6x6 d<=6  Loss 0.5592  Train-Acc 0.705  0.538 s/Schritt
+Schritt 16750  Stufe 6x6 d<=6  Loss 0.5383  Train-Acc 0.721  0.530 s/Schritt
+Schritt 16800  Stufe 6x6 d<=6  Loss 0.5323  Train-Acc 0.722  0.525 s/Schritt
+Schritt 16850  Stufe 6x6 d<=6  Loss 0.5535  Train-Acc 0.715  0.541 s/Schritt
+Schritt 16900  Stufe 6x6 d<=6  Loss 0.5436  Train-Acc 0.714  0.528 s/Schritt
+Schritt 16950  Stufe 6x6 d<=6  Loss 0.5534  Train-Acc 0.708  0.539 s/Schritt
+Schritt 17000  Stufe 6x6 d<=6  Loss 0.5680  Train-Acc 0.700  0.540 s/Schritt
+== Eval 4x4 Schritt 17000: Acc 0.840 | d1:0.83 d2:0.85 d3:0.86 d4:0.87 d5:0.76 d6:0.79
+== Eval 6x6 Schritt 17000: Acc 0.659 | d1:0.62 d2:0.72 d3:0.67 d4:0.73 d5:0.74 d6:0.66 d7:0.65 d8:0.59 d9:0.58 d10:0.56
+Schritt 17050  Stufe 6x6 d<=6  Loss 0.5163  Train-Acc 0.734  1.040 s/Schritt
+Schritt 17100  Stufe 6x6 d<=6  Loss 0.5423  Train-Acc 0.718  0.530 s/Schritt
+Schritt 17150  Stufe 6x6 d<=6  Loss 0.5383  Train-Acc 0.721  0.531 s/Schritt
+Schritt 17200  Stufe 6x6 d<=6  Loss 0.5508  Train-Acc 0.711  0.534 s/Schritt
+Schritt 17250  Stufe 6x6 d<=6  Loss 0.5452  Train-Acc 0.711  0.537 s/Schritt
+Schritt 17300  Stufe 6x6 d<=6  Loss 0.5332  Train-Acc 0.722  0.535 s/Schritt
+Schritt 17350  Stufe 6x6 d<=6  Loss 0.5629  Train-Acc 0.702  0.549 s/Schritt
+### Schritt 17373: nächste Stufe 6x6, d_max 8 (Höchstdauer)
+Schritt 17400  Stufe 6x6 d<=8  Loss 0.5736  Train-Acc 0.697  0.543 s/Schritt
+Schritt 17450  Stufe 6x6 d<=8  Loss 0.5667  Train-Acc 0.689  0.541 s/Schritt
+Schritt 17500  Stufe 6x6 d<=8  Loss 0.5639  Train-Acc 0.699  0.541 s/Schritt
+== Eval 4x4 Schritt 17500: Acc 0.865 | d1:0.83 d2:0.91 d3:0.88 d4:0.91 d5:0.78 d6:0.78
+== Eval 6x6 Schritt 17500: Acc 0.653 | d1:0.64 d2:0.67 d3:0.69 d4:0.68 d5:0.72 d6:0.68 d7:0.65 d8:0.59 d9:0.55 d10:0.60
+Schritt 17550  Stufe 6x6 d<=8  Loss 0.5631  Train-Acc 0.707  1.125 s/Schritt
+Schritt 17600  Stufe 6x6 d<=8  Loss 0.5677  Train-Acc 0.703  0.538 s/Schritt
+Schritt 17650  Stufe 6x6 d<=8  Loss 0.5750  Train-Acc 0.693  0.546 s/Schritt
+Schritt 17700  Stufe 6x6 d<=8  Loss 0.5502  Train-Acc 0.710  0.545 s/Schritt
+Schritt 17750  Stufe 6x6 d<=8  Loss 0.5460  Train-Acc 0.717  0.526 s/Schritt
+Schritt 17800  Stufe 6x6 d<=8  Loss 0.5778  Train-Acc 0.698  0.551 s/Schritt
+Schritt 17850  Stufe 6x6 d<=8  Loss 0.5592  Train-Acc 0.705  0.543 s/Schritt
+Schritt 17900  Stufe 6x6 d<=8  Loss 0.5680  Train-Acc 0.701  0.540 s/Schritt
+Schritt 17950  Stufe 6x6 d<=8  Loss 0.5577  Train-Acc 0.704  0.539 s/Schritt
+Schritt 18000  Stufe 6x6 d<=8  Loss 0.5563  Train-Acc 0.704  0.532 s/Schritt
+== Eval 4x4 Schritt 18000: Acc 0.859 | d1:0.84 d2:0.90 d3:0.87 d4:0.89 d5:0.79 d6:0.75
+== Eval 6x6 Schritt 18000: Acc 0.664 | d1:0.65 d2:0.66 d3:0.66 d4:0.72 d5:0.72 d6:0.67 d7:0.68 d8:0.60 d9:0.60 d10:0.61
+Schritt 18050  Stufe 6x6 d<=8  Loss 0.5475  Train-Acc 0.709  0.825 s/Schritt
+Schritt 18100  Stufe 6x6 d<=8  Loss 0.5677  Train-Acc 0.704  0.541 s/Schritt
+Schritt 18150  Stufe 6x6 d<=8  Loss 0.5575  Train-Acc 0.707  0.535 s/Schritt
+Schritt 18200  Stufe 6x6 d<=8  Loss 0.5598  Train-Acc 0.703  0.545 s/Schritt
+Schritt 18250  Stufe 6x6 d<=8  Loss 0.5305  Train-Acc 0.726  0.524 s/Schritt
+Schritt 18300  Stufe 6x6 d<=8  Loss 0.5606  Train-Acc 0.709  0.545 s/Schritt
+Schritt 18350  Stufe 6x6 d<=8  Loss 0.5688  Train-Acc 0.708  0.547 s/Schritt
+Schritt 18400  Stufe 6x6 d<=8  Loss 0.5331  Train-Acc 0.721  0.539 s/Schritt
+Schritt 18450  Stufe 6x6 d<=8  Loss 0.5452  Train-Acc 0.719  0.540 s/Schritt
+Schritt 18500  Stufe 6x6 d<=8  Loss 0.5469  Train-Acc 0.718  0.538 s/Schritt
+== Eval 4x4 Schritt 18500: Acc 0.848 | d1:0.85 d2:0.89 d3:0.86 d4:0.87 d5:0.78 d6:0.75
+== Eval 6x6 Schritt 18500: Acc 0.662 | d1:0.68 d2:0.66 d3:0.66 d4:0.70 d5:0.71 d6:0.67 d7:0.70 d8:0.60 d9:0.57 d10:0.60
+Schritt 18550  Stufe 6x6 d<=8  Loss 0.5613  Train-Acc 0.706  0.896 s/Schritt
+Schritt 18600  Stufe 6x6 d<=8  Loss 0.5586  Train-Acc 0.697  0.539 s/Schritt
+Schritt 18650  Stufe 6x6 d<=8  Loss 0.5475  Train-Acc 0.704  0.542 s/Schritt
+Schritt 18700  Stufe 6x6 d<=8  Loss 0.5218  Train-Acc 0.726  0.527 s/Schritt
+Schritt 18750  Stufe 6x6 d<=8  Loss 0.5472  Train-Acc 0.713  0.534 s/Schritt
+Schritt 18800  Stufe 6x6 d<=8  Loss 0.5515  Train-Acc 0.712  0.539 s/Schritt
+Schritt 18850  Stufe 6x6 d<=8  Loss 0.5359  Train-Acc 0.722  0.537 s/Schritt
+Schritt 18900  Stufe 6x6 d<=8  Loss 0.5380  Train-Acc 0.725  0.532 s/Schritt
+Schritt 18950  Stufe 6x6 d<=8  Loss 0.5608  Train-Acc 0.705  0.547 s/Schritt
+Schritt 19000  Stufe 6x6 d<=8  Loss 0.5490  Train-Acc 0.716  0.538 s/Schritt
+== Eval 4x4 Schritt 19000: Acc 0.871 | d1:0.89 d2:0.89 d3:0.89 d4:0.90 d5:0.77 d6:0.81
+== Eval 6x6 Schritt 19000: Acc 0.675 | d1:0.62 d2:0.74 d3:0.66 d4:0.71 d5:0.76 d6:0.67 d7:0.68 d8:0.64 d9:0.61 d10:0.60
+Schritt 19050  Stufe 6x6 d<=8  Loss 0.5459  Train-Acc 0.719  0.959 s/Schritt
+Schritt 19100  Stufe 6x6 d<=8  Loss 0.5421  Train-Acc 0.716  0.532 s/Schritt
+Schritt 19150  Stufe 6x6 d<=8  Loss 0.5483  Train-Acc 0.718  0.539 s/Schritt
+Schritt 19200  Stufe 6x6 d<=8  Loss 0.5495  Train-Acc 0.711  0.532 s/Schritt
+Schritt 19250  Stufe 6x6 d<=8  Loss 0.5523  Train-Acc 0.705  0.530 s/Schritt
+Schritt 19300  Stufe 6x6 d<=8  Loss 0.5660  Train-Acc 0.698  0.543 s/Schritt
+Schritt 19350  Stufe 6x6 d<=8  Loss 0.5614  Train-Acc 0.702  0.541 s/Schritt
+Schritt 19400  Stufe 6x6 d<=8  Loss 0.5306  Train-Acc 0.731  0.530 s/Schritt
+Schritt 19450  Stufe 6x6 d<=8  Loss 0.5641  Train-Acc 0.704  0.550 s/Schritt
+Schritt 19500  Stufe 6x6 d<=8  Loss 0.5587  Train-Acc 0.708  0.546 s/Schritt
+== Eval 4x4 Schritt 19500: Acc 0.857 | d1:0.86 d2:0.87 d3:0.86 d4:0.89 d5:0.79 d6:0.81
+== Eval 6x6 Schritt 19500: Acc 0.669 | d1:0.59 d2:0.72 d3:0.68 d4:0.71 d5:0.75 d6:0.66 d7:0.69 d8:0.61 d9:0.60 d10:0.60
+Schritt 19550  Stufe 6x6 d<=8  Loss 0.5595  Train-Acc 0.709  1.013 s/Schritt
+Schritt 19600  Stufe 6x6 d<=8  Loss 0.5504  Train-Acc 0.711  0.538 s/Schritt
+Schritt 19650  Stufe 6x6 d<=8  Loss 0.5408  Train-Acc 0.714  0.535 s/Schritt
+Schritt 19700  Stufe 6x6 d<=8  Loss 0.5269  Train-Acc 0.731  0.530 s/Schritt
+Schritt 19750  Stufe 6x6 d<=8  Loss 0.5394  Train-Acc 0.724  0.535 s/Schritt
+Schritt 19800  Stufe 6x6 d<=8  Loss 0.5277  Train-Acc 0.720  0.532 s/Schritt
+Schritt 19850  Stufe 6x6 d<=8  Loss 0.5423  Train-Acc 0.714  0.532 s/Schritt
+Schritt 19900  Stufe 6x6 d<=8  Loss 0.5453  Train-Acc 0.719  0.543 s/Schritt
+Schritt 19950  Stufe 6x6 d<=8  Loss 0.5391  Train-Acc 0.718  0.537 s/Schritt
+Schritt 20000  Stufe 6x6 d<=8  Loss 0.5255  Train-Acc 0.726  0.525 s/Schritt
+== Eval 4x4 Schritt 20000: Acc 0.874 | d1:0.91 d2:0.89 d3:0.88 d4:0.88 d5:0.83 d6:0.77
+== Eval 6x6 Schritt 20000: Acc 0.671 | d1:0.66 d2:0.68 d3:0.69 d4:0.68 d5:0.73 d6:0.69 d7:0.71 d8:0.60 d9:0.60 d10:0.61
+Schritt 20050  Stufe 6x6 d<=8  Loss 0.5378  Train-Acc 0.723  1.075 s/Schritt
+Schritt 20100  Stufe 6x6 d<=8  Loss 0.5369  Train-Acc 0.723  0.539 s/Schritt
+Schritt 20150  Stufe 6x6 d<=8  Loss 0.5431  Train-Acc 0.718  0.538 s/Schritt
+Schritt 20200  Stufe 6x6 d<=8  Loss 0.5286  Train-Acc 0.721  0.536 s/Schritt
+Schritt 20250  Stufe 6x6 d<=8  Loss 0.5070  Train-Acc 0.740  0.520 s/Schritt
+Schritt 20300  Stufe 6x6 d<=8  Loss 0.5305  Train-Acc 0.726  0.538 s/Schritt
+Schritt 20350  Stufe 6x6 d<=8  Loss 0.5149  Train-Acc 0.735  0.526 s/Schritt
+Schritt 20400  Stufe 6x6 d<=8  Loss 0.5413  Train-Acc 0.713  0.538 s/Schritt
+Schritt 20450  Stufe 6x6 d<=8  Loss 0.5396  Train-Acc 0.716  0.538 s/Schritt
+Schritt 20500  Stufe 6x6 d<=8  Loss 0.5604  Train-Acc 0.710  0.546 s/Schritt
+== Eval 4x4 Schritt 20500: Acc 0.856 | d1:0.83 d2:0.88 d3:0.88 d4:0.87 d5:0.79 d6:0.81
+== Eval 6x6 Schritt 20500: Acc 0.688 | d1:0.68 d2:0.68 d3:0.70 d4:0.69 d5:0.79 d6:0.69 d7:0.66 d8:0.66 d9:0.64 d10:0.61
+Schritt 20550  Stufe 6x6 d<=8  Loss 0.5520  Train-Acc 0.718  1.027 s/Schritt
+Schritt 20600  Stufe 6x6 d<=8  Loss 0.5321  Train-Acc 0.724  0.540 s/Schritt
+Schritt 20650  Stufe 6x6 d<=8  Loss 0.5423  Train-Acc 0.716  0.536 s/Schritt
+Schritt 20700  Stufe 6x6 d<=8  Loss 0.5179  Train-Acc 0.728  0.525 s/Schritt
+Schritt 20750  Stufe 6x6 d<=8  Loss 0.5409  Train-Acc 0.719  0.535 s/Schritt
+Schritt 20800  Stufe 6x6 d<=8  Loss 0.5235  Train-Acc 0.732  0.533 s/Schritt
+Schritt 20850  Stufe 6x6 d<=8  Loss 0.5384  Train-Acc 0.722  0.541 s/Schritt
+Schritt 20900  Stufe 6x6 d<=8  Loss 0.5274  Train-Acc 0.732  0.539 s/Schritt
+Schritt 20950  Stufe 6x6 d<=8  Loss 0.5344  Train-Acc 0.733  0.541 s/Schritt
+Schritt 21000  Stufe 6x6 d<=8  Loss 0.5487  Train-Acc 0.719  0.544 s/Schritt
+== Eval 4x4 Schritt 21000: Acc 0.846 | d1:0.84 d2:0.88 d3:0.86 d4:0.86 d5:0.78 d6:0.72
+== Eval 6x6 Schritt 21000: Acc 0.682 | d1:0.63 d2:0.72 d3:0.69 d4:0.70 d5:0.77 d6:0.69 d7:0.66 d8:0.66 d9:0.64 d10:0.59
+Schritt 21050  Stufe 6x6 d<=8  Loss 0.5491  Train-Acc 0.718  1.125 s/Schritt
+Schritt 21100  Stufe 6x6 d<=8  Loss 0.5128  Train-Acc 0.736  0.534 s/Schritt
+Schritt 21150  Stufe 6x6 d<=8  Loss 0.5443  Train-Acc 0.718  0.547 s/Schritt
+Schritt 21200  Stufe 6x6 d<=8  Loss 0.5417  Train-Acc 0.716  0.545 s/Schritt
+Schritt 21250  Stufe 6x6 d<=8  Loss 0.5192  Train-Acc 0.732  0.529 s/Schritt
+Schritt 21300  Stufe 6x6 d<=8  Loss 0.5463  Train-Acc 0.714  0.543 s/Schritt
+Schritt 21350  Stufe 6x6 d<=8  Loss 0.5499  Train-Acc 0.715  0.546 s/Schritt
+Schritt 21400  Stufe 6x6 d<=8  Loss 0.5433  Train-Acc 0.722  0.540 s/Schritt
+Schritt 21450  Stufe 6x6 d<=8  Loss 0.5360  Train-Acc 0.720  0.537 s/Schritt
+Schritt 21500  Stufe 6x6 d<=8  Loss 0.5337  Train-Acc 0.724  0.539 s/Schritt
+== Eval 4x4 Schritt 21500: Acc 0.860 | d1:0.84 d2:0.90 d3:0.86 d4:0.88 d5:0.82 d6:0.79
+== Eval 6x6 Schritt 21500: Acc 0.678 | d1:0.66 d2:0.68 d3:0.67 d4:0.73 d5:0.74 d6:0.68 d7:0.70 d8:0.66 d9:0.61 d10:0.58
+Schritt 21550  Stufe 6x6 d<=8  Loss 0.5114  Train-Acc 0.741  0.857 s/Schritt
+Schritt 21600  Stufe 6x6 d<=8  Loss 0.5306  Train-Acc 0.731  0.537 s/Schritt
+Schritt 21650  Stufe 6x6 d<=8  Loss 0.5449  Train-Acc 0.719  0.544 s/Schritt
+Schritt 21700  Stufe 6x6 d<=8  Loss 0.5251  Train-Acc 0.723  0.537 s/Schritt
+Schritt 21750  Stufe 6x6 d<=8  Loss 0.5389  Train-Acc 0.723  0.549 s/Schritt
+Schritt 21800  Stufe 6x6 d<=8  Loss 0.5506  Train-Acc 0.708  0.545 s/Schritt
+Schritt 21850  Stufe 6x6 d<=8  Loss 0.5232  Train-Acc 0.735  0.541 s/Schritt
+Schritt 21900  Stufe 6x6 d<=8  Loss 0.5324  Train-Acc 0.731  0.536 s/Schritt
+Schritt 21950  Stufe 6x6 d<=8  Loss 0.5339  Train-Acc 0.721  0.544 s/Schritt
+Schritt 22000  Stufe 6x6 d<=8  Loss 0.5322  Train-Acc 0.734  0.545 s/Schritt
+== Eval 4x4 Schritt 22000: Acc 0.829 | d1:0.84 d2:0.88 d3:0.83 d4:0.85 d5:0.74 d6:0.72
+== Eval 6x6 Schritt 22000: Acc 0.684 | d1:0.64 d2:0.69 d3:0.68 d4:0.67 d5:0.76 d6:0.71 d7:0.73 d8:0.62 d9:0.65 d10:0.64
+Schritt 22050  Stufe 6x6 d<=8  Loss 0.5283  Train-Acc 0.735  0.901 s/Schritt
+Schritt 22100  Stufe 6x6 d<=8  Loss 0.5084  Train-Acc 0.741  0.533 s/Schritt
+Schritt 22150  Stufe 6x6 d<=8  Loss 0.5311  Train-Acc 0.728  0.538 s/Schritt
+Schritt 22200  Stufe 6x6 d<=8  Loss 0.5344  Train-Acc 0.722  0.543 s/Schritt
+Schritt 22250  Stufe 6x6 d<=8  Loss 0.5176  Train-Acc 0.735  0.539 s/Schritt
+Schritt 22300  Stufe 6x6 d<=8  Loss 0.5196  Train-Acc 0.728  0.541 s/Schritt
+Schritt 22350  Stufe 6x6 d<=8  Loss 0.5180  Train-Acc 0.735  0.537 s/Schritt
+Schritt 22400  Stufe 6x6 d<=8  Loss 0.5141  Train-Acc 0.744  0.536 s/Schritt
+Schritt 22450  Stufe 6x6 d<=8  Loss 0.5266  Train-Acc 0.734  0.535 s/Schritt
+Schritt 22500  Stufe 6x6 d<=8  Loss 0.4950  Train-Acc 0.750  0.527 s/Schritt
+== Eval 4x4 Schritt 22500: Acc 0.876 | d1:0.89 d2:0.89 d3:0.88 d4:0.92 d5:0.77 d6:0.82
+== Eval 6x6 Schritt 22500: Acc 0.686 | d1:0.66 d2:0.68 d3:0.70 d4:0.70 d5:0.78 d6:0.70 d7:0.69 d8:0.64 d9:0.66 d10:0.56
+Schritt 22550  Stufe 6x6 d<=8  Loss 0.5130  Train-Acc 0.745  3.288 s/Schritt
+Schritt 22600  Stufe 6x6 d<=8  Loss 0.5240  Train-Acc 0.738  0.542 s/Schritt
+Schritt 22650  Stufe 6x6 d<=8  Loss 0.5432  Train-Acc 0.716  0.546 s/Schritt
+Schritt 22700  Stufe 6x6 d<=8  Loss 0.4986  Train-Acc 0.749  0.533 s/Schritt
+Schritt 22750  Stufe 6x6 d<=8  Loss 0.5192  Train-Acc 0.738  0.539 s/Schritt
+Schritt 22800  Stufe 6x6 d<=8  Loss 0.5274  Train-Acc 0.728  0.541 s/Schritt
+Schritt 22850  Stufe 6x6 d<=8  Loss 0.5162  Train-Acc 0.737  0.529 s/Schritt
+Schritt 22900  Stufe 6x6 d<=8  Loss 0.5176  Train-Acc 0.734  0.535 s/Schritt
+Schritt 22950  Stufe 6x6 d<=8  Loss 0.5099  Train-Acc 0.744  0.541 s/Schritt
+Schritt 23000  Stufe 6x6 d<=8  Loss 0.5134  Train-Acc 0.740  0.536 s/Schritt
+== Eval 4x4 Schritt 23000: Acc 0.882 | d1:0.88 d2:0.91 d3:0.90 d4:0.91 d5:0.80 d6:0.81
+== Eval 6x6 Schritt 23000: Acc 0.698 | d1:0.69 d2:0.72 d3:0.69 d4:0.72 d5:0.78 d6:0.73 d7:0.68 d8:0.66 d9:0.66 d10:0.57
+Schritt 23050  Stufe 6x6 d<=8  Loss 0.5091  Train-Acc 0.738  0.950 s/Schritt
+Schritt 23100  Stufe 6x6 d<=8  Loss 0.5270  Train-Acc 0.732  0.540 s/Schritt
+Schritt 23150  Stufe 6x6 d<=8  Loss 0.4919  Train-Acc 0.750  0.525 s/Schritt
+Schritt 23200  Stufe 6x6 d<=8  Loss 0.5280  Train-Acc 0.725  0.551 s/Schritt
+Schritt 23250  Stufe 6x6 d<=8  Loss 0.5212  Train-Acc 0.731  0.538 s/Schritt
+Schritt 23300  Stufe 6x6 d<=8  Loss 0.5138  Train-Acc 0.731  0.536 s/Schritt
+Schritt 23350  Stufe 6x6 d<=8  Loss 0.5076  Train-Acc 0.733  0.532 s/Schritt
+Schritt 23400  Stufe 6x6 d<=8  Loss 0.5290  Train-Acc 0.729  0.537 s/Schritt
+Schritt 23450  Stufe 6x6 d<=8  Loss 0.5313  Train-Acc 0.724  0.543 s/Schritt
+Schritt 23500  Stufe 6x6 d<=8  Loss 0.4969  Train-Acc 0.748  0.531 s/Schritt
+== Eval 4x4 Schritt 23500: Acc 0.857 | d1:0.86 d2:0.89 d3:0.85 d4:0.89 d5:0.81 d6:0.74
+== Eval 6x6 Schritt 23500: Acc 0.692 | d1:0.67 d2:0.71 d3:0.70 d4:0.71 d5:0.76 d6:0.73 d7:0.69 d8:0.67 d9:0.61 d10:0.59
+Schritt 23550  Stufe 6x6 d<=8  Loss 0.5136  Train-Acc 0.732  1.060 s/Schritt
+Schritt 23600  Stufe 6x6 d<=8  Loss 0.5228  Train-Acc 0.732  0.544 s/Schritt
+Schritt 23650  Stufe 6x6 d<=8  Loss 0.5273  Train-Acc 0.724  0.548 s/Schritt
+Schritt 23700  Stufe 6x6 d<=8  Loss 0.5213  Train-Acc 0.732  0.542 s/Schritt
+Schritt 23750  Stufe 6x6 d<=8  Loss 0.5110  Train-Acc 0.739  0.540 s/Schritt
+Schritt 23800  Stufe 6x6 d<=8  Loss 0.5210  Train-Acc 0.735  0.544 s/Schritt
+Schritt 23850  Stufe 6x6 d<=8  Loss 0.5195  Train-Acc 0.740  0.536 s/Schritt
+Schritt 23900  Stufe 6x6 d<=8  Loss 0.5249  Train-Acc 0.735  0.536 s/Schritt
+Schritt 23950  Stufe 6x6 d<=8  Loss 0.5189  Train-Acc 0.732  0.542 s/Schritt
+Schritt 24000  Stufe 6x6 d<=8  Loss 0.5091  Train-Acc 0.740  0.532 s/Schritt
+== Eval 4x4 Schritt 24000: Acc 0.871 | d1:0.89 d2:0.90 d3:0.87 d4:0.88 d5:0.81 d6:0.82
+== Eval 6x6 Schritt 24000: Acc 0.694 | d1:0.68 d2:0.72 d3:0.69 d4:0.70 d5:0.78 d6:0.67 d7:0.69 d8:0.65 d9:0.68 d10:0.60
+Schritt 24050  Stufe 6x6 d<=8  Loss 0.5269  Train-Acc 0.728  0.841 s/Schritt
+Schritt 24100  Stufe 6x6 d<=8  Loss 0.5348  Train-Acc 0.722  0.545 s/Schritt
+Schritt 24150  Stufe 6x6 d<=8  Loss 0.5286  Train-Acc 0.730  0.551 s/Schritt
+Schritt 24200  Stufe 6x6 d<=8  Loss 0.5102  Train-Acc 0.741  0.532 s/Schritt
+Schritt 24250  Stufe 6x6 d<=8  Loss 0.5303  Train-Acc 0.726  0.541 s/Schritt
+Schritt 24300  Stufe 6x6 d<=8  Loss 0.5355  Train-Acc 0.718  0.546 s/Schritt
+Schritt 24350  Stufe 6x6 d<=8  Loss 0.5074  Train-Acc 0.739  0.533 s/Schritt
+Schritt 24400  Stufe 6x6 d<=8  Loss 0.5120  Train-Acc 0.735  0.537 s/Schritt
+Schritt 24450  Stufe 6x6 d<=8  Loss 0.5245  Train-Acc 0.730  0.545 s/Schritt
+Schritt 24500  Stufe 6x6 d<=8  Loss 0.5191  Train-Acc 0.733  0.543 s/Schritt
+== Eval 4x4 Schritt 24500: Acc 0.833 | d1:0.82 d2:0.87 d3:0.84 d4:0.87 d5:0.75 d6:0.74
+== Eval 6x6 Schritt 24500: Acc 0.696 | d1:0.65 d2:0.72 d3:0.69 d4:0.72 d5:0.78 d6:0.67 d7:0.72 d8:0.66 d9:0.65 d10:0.63
+Schritt 24550  Stufe 6x6 d<=8  Loss 0.5243  Train-Acc 0.733  0.998 s/Schritt
+Schritt 24600  Stufe 6x6 d<=8  Loss 0.5036  Train-Acc 0.748  0.543 s/Schritt
+Schritt 24650  Stufe 6x6 d<=8  Loss 0.5248  Train-Acc 0.733  0.542 s/Schritt
+Schritt 24700  Stufe 6x6 d<=8  Loss 0.5082  Train-Acc 0.735  0.534 s/Schritt
+Schritt 24750  Stufe 6x6 d<=8  Loss 0.5059  Train-Acc 0.744  0.536 s/Schritt
+Schritt 24800  Stufe 6x6 d<=8  Loss 0.5261  Train-Acc 0.730  0.545 s/Schritt
+Schritt 24850  Stufe 6x6 d<=8  Loss 0.5275  Train-Acc 0.723  0.546 s/Schritt
+Schritt 24900  Stufe 6x6 d<=8  Loss 0.5073  Train-Acc 0.734  0.541 s/Schritt
+Schritt 24950  Stufe 6x6 d<=8  Loss 0.5119  Train-Acc 0.743  0.541 s/Schritt
+Schritt 25000  Stufe 6x6 d<=8  Loss 0.5014  Train-Acc 0.747  0.530 s/Schritt
+== Eval 4x4 Schritt 25000: Acc 0.801 | d1:0.79 d2:0.88 d3:0.81 d4:0.81 d5:0.71 d6:0.67
+== Eval 6x6 Schritt 25000: Acc 0.720 | d1:0.75 d2:0.76 d3:0.71 d4:0.77 d5:0.78 d6:0.69 d7:0.70 d8:0.68 d9:0.67 d10:0.64
+Schritt 25050  Stufe 6x6 d<=8  Loss 0.5040  Train-Acc 0.746  1.020 s/Schritt
+Schritt 25100  Stufe 6x6 d<=8  Loss 0.5098  Train-Acc 0.742  0.544 s/Schritt
+Schritt 25150  Stufe 6x6 d<=8  Loss 0.5148  Train-Acc 0.735  0.538 s/Schritt
+Schritt 25200  Stufe 6x6 d<=8  Loss 0.4970  Train-Acc 0.755  0.537 s/Schritt
+Schritt 25250  Stufe 6x6 d<=8  Loss 0.5232  Train-Acc 0.732  0.541 s/Schritt
+Schritt 25300  Stufe 6x6 d<=8  Loss 0.5239  Train-Acc 0.730  0.548 s/Schritt
+Schritt 25350  Stufe 6x6 d<=8  Loss 0.5207  Train-Acc 0.734  0.540 s/Schritt
+Schritt 25400  Stufe 6x6 d<=8  Loss 0.5175  Train-Acc 0.742  0.542 s/Schritt
+Schritt 25450  Stufe 6x6 d<=8  Loss 0.5075  Train-Acc 0.745  0.539 s/Schritt
+Schritt 25500  Stufe 6x6 d<=8  Loss 0.5107  Train-Acc 0.751  0.545 s/Schritt
+== Eval 4x4 Schritt 25500: Acc 0.883 | d1:0.90 d2:0.92 d3:0.87 d4:0.91 d5:0.82 d6:0.79
+== Eval 6x6 Schritt 25500: Acc 0.704 | d1:0.70 d2:0.76 d3:0.69 d4:0.73 d5:0.77 d6:0.71 d7:0.72 d8:0.64 d9:0.66 d10:0.60
+Schritt 25550  Stufe 6x6 d<=8  Loss 0.5059  Train-Acc 0.739  1.014 s/Schritt
+Schritt 25600  Stufe 6x6 d<=8  Loss 0.4924  Train-Acc 0.750  0.533 s/Schritt
+Schritt 25650  Stufe 6x6 d<=8  Loss 0.5094  Train-Acc 0.741  0.541 s/Schritt
+Schritt 25700  Stufe 6x6 d<=8  Loss 0.5181  Train-Acc 0.738  0.541 s/Schritt
+Schritt 25750  Stufe 6x6 d<=8  Loss 0.5131  Train-Acc 0.740  0.540 s/Schritt
+Schritt 25800  Stufe 6x6 d<=8  Loss 0.5042  Train-Acc 0.746  0.544 s/Schritt
+Schritt 25850  Stufe 6x6 d<=8  Loss 0.5169  Train-Acc 0.735  0.558 s/Schritt
+Schritt 25900  Stufe 6x6 d<=8  Loss 0.5028  Train-Acc 0.739  0.546 s/Schritt
+Schritt 25950  Stufe 6x6 d<=8  Loss 0.4894  Train-Acc 0.753  0.536 s/Schritt
+Schritt 26000  Stufe 6x6 d<=8  Loss 0.5028  Train-Acc 0.743  0.536 s/Schritt
+== Eval 4x4 Schritt 26000: Acc 0.890 | d1:0.89 d2:0.91 d3:0.89 d4:0.91 d5:0.83 d6:0.87
+== Eval 6x6 Schritt 26000: Acc 0.674 | d1:0.69 d2:0.73 d3:0.66 d4:0.74 d5:0.72 d6:0.68 d7:0.64 d8:0.58 d9:0.69 d10:0.58
+Schritt 26050  Stufe 6x6 d<=8  Loss 0.5194  Train-Acc 0.736  1.139 s/Schritt
+Schritt 26100  Stufe 6x6 d<=8  Loss 0.5006  Train-Acc 0.748  0.535 s/Schritt
+Schritt 26150  Stufe 6x6 d<=8  Loss 0.5191  Train-Acc 0.731  0.547 s/Schritt
+Schritt 26200  Stufe 6x6 d<=8  Loss 0.5053  Train-Acc 0.747  0.540 s/Schritt
+Schritt 26250  Stufe 6x6 d<=8  Loss 0.5134  Train-Acc 0.739  0.544 s/Schritt
+Schritt 26300  Stufe 6x6 d<=8  Loss 0.5060  Train-Acc 0.739  0.537 s/Schritt
+Schritt 26350  Stufe 6x6 d<=8  Loss 0.4948  Train-Acc 0.754  0.541 s/Schritt
+Schritt 26400  Stufe 6x6 d<=8  Loss 0.5242  Train-Acc 0.735  0.549 s/Schritt
+Schritt 26450  Stufe 6x6 d<=8  Loss 0.5086  Train-Acc 0.744  0.545 s/Schritt
+Schritt 26500  Stufe 6x6 d<=8  Loss 0.5162  Train-Acc 0.737  0.545 s/Schritt
+== Eval 4x4 Schritt 26500: Acc 0.855 | d1:0.88 d2:0.88 d3:0.84 d4:0.89 d5:0.77 d6:0.82
+== Eval 6x6 Schritt 26500: Acc 0.701 | d1:0.74 d2:0.71 d3:0.69 d4:0.71 d5:0.76 d6:0.68 d7:0.74 d8:0.66 d9:0.67 d10:0.60
+Schritt 26550  Stufe 6x6 d<=8  Loss 0.5015  Train-Acc 0.744  0.946 s/Schritt
+Schritt 26600  Stufe 6x6 d<=8  Loss 0.5292  Train-Acc 0.727  0.550 s/Schritt
+Schritt 26650  Stufe 6x6 d<=8  Loss 0.5020  Train-Acc 0.735  0.541 s/Schritt
+Schritt 26700  Stufe 6x6 d<=8  Loss 0.4972  Train-Acc 0.747  0.539 s/Schritt
+Schritt 26750  Stufe 6x6 d<=8  Loss 0.5094  Train-Acc 0.737  0.545 s/Schritt
+Schritt 26800  Stufe 6x6 d<=8  Loss 0.4960  Train-Acc 0.754  0.533 s/Schritt
+Schritt 26850  Stufe 6x6 d<=8  Loss 0.5026  Train-Acc 0.747  0.534 s/Schritt
+Schritt 26900  Stufe 6x6 d<=8  Loss 0.4788  Train-Acc 0.761  0.534 s/Schritt
+Schritt 26950  Stufe 6x6 d<=8  Loss 0.4994  Train-Acc 0.748  0.533 s/Schritt
+Schritt 27000  Stufe 6x6 d<=8  Loss 0.5058  Train-Acc 0.747  0.546 s/Schritt
+== Eval 4x4 Schritt 27000: Acc 0.859 | d1:0.88 d2:0.85 d3:0.86 d4:0.88 d5:0.83 d6:0.78
+== Eval 6x6 Schritt 27000: Acc 0.698 | d1:0.70 d2:0.72 d3:0.68 d4:0.74 d5:0.79 d6:0.63 d7:0.71 d8:0.68 d9:0.66 d10:0.63
+Schritt 27050  Stufe 6x6 d<=8  Loss 0.5162  Train-Acc 0.733  1.058 s/Schritt
+Schritt 27100  Stufe 6x6 d<=8  Loss 0.4721  Train-Acc 0.765  0.527 s/Schritt
+Schritt 27150  Stufe 6x6 d<=8  Loss 0.5057  Train-Acc 0.746  0.545 s/Schritt
+Schritt 27200  Stufe 6x6 d<=8  Loss 0.4992  Train-Acc 0.744  0.541 s/Schritt
+Schritt 27250  Stufe 6x6 d<=8  Loss 0.4936  Train-Acc 0.750  0.533 s/Schritt
+Schritt 27300  Stufe 6x6 d<=8  Loss 0.5028  Train-Acc 0.746  0.542 s/Schritt
+Schritt 27350  Stufe 6x6 d<=8  Loss 0.5022  Train-Acc 0.738  0.543 s/Schritt
+Schritt 27400  Stufe 6x6 d<=8  Loss 0.5287  Train-Acc 0.728  0.547 s/Schritt
+Schritt 27450  Stufe 6x6 d<=8  Loss 0.4672  Train-Acc 0.772  0.525 s/Schritt
+Schritt 27500  Stufe 6x6 d<=8  Loss 0.4885  Train-Acc 0.749  0.539 s/Schritt
+== Eval 4x4 Schritt 27500: Acc 0.875 | d1:0.89 d2:0.89 d3:0.88 d4:0.90 d5:0.83 d6:0.77
+== Eval 6x6 Schritt 27500: Acc 0.705 | d1:0.73 d2:0.74 d3:0.70 d4:0.74 d5:0.77 d6:0.68 d7:0.71 d8:0.66 d9:0.67 d10:0.58
+Schritt 27550  Stufe 6x6 d<=8  Loss 0.4940  Train-Acc 0.753  0.961 s/Schritt
+Schritt 27600  Stufe 6x6 d<=8  Loss 0.4917  Train-Acc 0.751  0.539 s/Schritt
+Schritt 27650  Stufe 6x6 d<=8  Loss 0.4850  Train-Acc 0.756  0.540 s/Schritt
+Schritt 27700  Stufe 6x6 d<=8  Loss 0.4896  Train-Acc 0.760  0.539 s/Schritt
+Schritt 27750  Stufe 6x6 d<=8  Loss 0.5084  Train-Acc 0.745  0.538 s/Schritt
+Schritt 27800  Stufe 6x6 d<=8  Loss 0.4680  Train-Acc 0.767  0.525 s/Schritt
+Schritt 27850  Stufe 6x6 d<=8  Loss 0.4997  Train-Acc 0.749  0.534 s/Schritt
+Schritt 27900  Stufe 6x6 d<=8  Loss 0.5065  Train-Acc 0.747  0.540 s/Schritt
+Schritt 27950  Stufe 6x6 d<=8  Loss 0.4903  Train-Acc 0.758  0.536 s/Schritt
+Schritt 28000  Stufe 6x6 d<=8  Loss 0.5000  Train-Acc 0.741  0.543 s/Schritt
+== Eval 4x4 Schritt 28000: Acc 0.896 | d1:0.90 d2:0.90 d3:0.91 d4:0.93 d5:0.82 d6:0.83
+== Eval 6x6 Schritt 28000: Acc 0.709 | d1:0.66 d2:0.74 d3:0.71 d4:0.74 d5:0.76 d6:0.74 d7:0.68 d8:0.66 d9:0.70 d10:0.64
+Schritt 28050  Stufe 6x6 d<=8  Loss 0.4980  Train-Acc 0.745  1.221 s/Schritt
+Schritt 28100  Stufe 6x6 d<=8  Loss 0.5044  Train-Acc 0.748  0.541 s/Schritt
+Schritt 28150  Stufe 6x6 d<=8  Loss 0.4906  Train-Acc 0.751  0.543 s/Schritt
+Schritt 28200  Stufe 6x6 d<=8  Loss 0.4983  Train-Acc 0.745  0.545 s/Schritt
+Schritt 28250  Stufe 6x6 d<=8  Loss 0.4860  Train-Acc 0.758  0.528 s/Schritt
+Schritt 28300  Stufe 6x6 d<=8  Loss 0.4932  Train-Acc 0.744  0.540 s/Schritt
+Schritt 28350  Stufe 6x6 d<=8  Loss 0.5046  Train-Acc 0.748  0.542 s/Schritt
+Schritt 28400  Stufe 6x6 d<=8  Loss 0.5072  Train-Acc 0.742  0.547 s/Schritt
+Schritt 28450  Stufe 6x6 d<=8  Loss 0.5006  Train-Acc 0.744  0.548 s/Schritt
+Schritt 28500  Stufe 6x6 d<=8  Loss 0.4838  Train-Acc 0.757  0.537 s/Schritt
+== Eval 4x4 Schritt 28500: Acc 0.899 | d1:0.90 d2:0.93 d3:0.91 d4:0.91 d5:0.83 d6:0.81
+== Eval 6x6 Schritt 28500: Acc 0.694 | d1:0.68 d2:0.71 d3:0.68 d4:0.72 d5:0.76 d6:0.67 d7:0.69 d8:0.64 d9:0.70 d10:0.64
+Schritt 28550  Stufe 6x6 d<=8  Loss 0.4928  Train-Acc 0.749  0.943 s/Schritt
+Schritt 28600  Stufe 6x6 d<=8  Loss 0.4943  Train-Acc 0.748  0.542 s/Schritt
+Schritt 28650  Stufe 6x6 d<=8  Loss 0.4988  Train-Acc 0.747  0.539 s/Schritt
+Schritt 28700  Stufe 6x6 d<=8  Loss 0.5003  Train-Acc 0.745  0.542 s/Schritt
+Schritt 28750  Stufe 6x6 d<=8  Loss 0.4786  Train-Acc 0.763  0.536 s/Schritt
+Schritt 28800  Stufe 6x6 d<=8  Loss 0.4510  Train-Acc 0.775  0.520 s/Schritt
+Schritt 28850  Stufe 6x6 d<=8  Loss 0.4767  Train-Acc 0.759  0.531 s/Schritt
+Schritt 28900  Stufe 6x6 d<=8  Loss 0.4747  Train-Acc 0.759  0.524 s/Schritt
+Schritt 28950  Stufe 6x6 d<=8  Loss 0.5036  Train-Acc 0.756  0.547 s/Schritt
+Schritt 29000  Stufe 6x6 d<=8  Loss 0.4693  Train-Acc 0.768  0.530 s/Schritt
+== Eval 4x4 Schritt 29000: Acc 0.900 | d1:0.88 d2:0.94 d3:0.89 d4:0.93 d5:0.83 d6:0.87
+== Eval 6x6 Schritt 29000: Acc 0.707 | d1:0.67 d2:0.77 d3:0.72 d4:0.73 d5:0.76 d6:0.71 d7:0.69 d8:0.67 d9:0.65 d10:0.66
+Schritt 29050  Stufe 6x6 d<=8  Loss 0.4958  Train-Acc 0.755  1.040 s/Schritt
+Schritt 29100  Stufe 6x6 d<=8  Loss 0.4893  Train-Acc 0.755  0.543 s/Schritt
+Schritt 29150  Stufe 6x6 d<=8  Loss 0.4891  Train-Acc 0.757  0.543 s/Schritt
+Schritt 29200  Stufe 6x6 d<=8  Loss 0.4681  Train-Acc 0.766  0.535 s/Schritt
+Schritt 29250  Stufe 6x6 d<=8  Loss 0.4889  Train-Acc 0.755  0.534 s/Schritt
+Schritt 29300  Stufe 6x6 d<=8  Loss 0.4970  Train-Acc 0.752  0.543 s/Schritt
+Schritt 29350  Stufe 6x6 d<=8  Loss 0.4900  Train-Acc 0.751  0.540 s/Schritt
+Schritt 29400  Stufe 6x6 d<=8  Loss 0.4967  Train-Acc 0.744  0.540 s/Schritt
+Schritt 29450  Stufe 6x6 d<=8  Loss 0.4896  Train-Acc 0.750  0.541 s/Schritt
+Schritt 29500  Stufe 6x6 d<=8  Loss 0.4842  Train-Acc 0.757  0.545 s/Schritt
+== Eval 4x4 Schritt 29500: Acc 0.874 | d1:0.87 d2:0.90 d3:0.86 d4:0.91 d5:0.81 d6:0.85
+== Eval 6x6 Schritt 29500: Acc 0.696 | d1:0.70 d2:0.73 d3:0.68 d4:0.70 d5:0.74 d6:0.72 d7:0.70 d8:0.63 d9:0.69 d10:0.64
+Schritt 29550  Stufe 6x6 d<=8  Loss 0.4967  Train-Acc 0.755  1.063 s/Schritt
+Schritt 29600  Stufe 6x6 d<=8  Loss 0.5036  Train-Acc 0.746  0.545 s/Schritt
+Schritt 29650  Stufe 6x6 d<=8  Loss 0.4734  Train-Acc 0.764  0.534 s/Schritt
+Schritt 29700  Stufe 6x6 d<=8  Loss 0.4881  Train-Acc 0.753  0.542 s/Schritt
+Schritt 29750  Stufe 6x6 d<=8  Loss 0.4780  Train-Acc 0.765  0.527 s/Schritt
+Schritt 29800  Stufe 6x6 d<=8  Loss 0.5061  Train-Acc 0.740  0.551 s/Schritt
+Schritt 29850  Stufe 6x6 d<=8  Loss 0.4657  Train-Acc 0.767  0.528 s/Schritt
+Schritt 29900  Stufe 6x6 d<=8  Loss 0.4969  Train-Acc 0.746  0.542 s/Schritt
+Schritt 29950  Stufe 6x6 d<=8  Loss 0.4584  Train-Acc 0.772  0.523 s/Schritt
+Schritt 30000  Stufe 6x6 d<=8  Loss 0.4965  Train-Acc 0.751  0.547 s/Schritt
+== Eval 4x4 Schritt 30000: Acc 0.895 | d1:0.88 d2:0.93 d3:0.89 d4:0.93 d5:0.81 d6:0.86
+== Eval 6x6 Schritt 30000: Acc 0.720 | d1:0.71 d2:0.74 d3:0.71 d4:0.71 d5:0.79 d6:0.70 d7:0.73 d8:0.71 d9:0.69 d10:0.65
+wandb: 
+wandb: Run history:
+wandb:             train/acc ▃▅▅▅▅▇████▁▂▃▃▃▂▃▃▃▃▃▃▃▄▄▃▄▃▄▄▄▄▄▄▄▄▄▄▄▄
+wandb:            train/loss █▆▄▄▃▃▃▂▂▂▂▁▁▇█▇████▇█▇▇██▇▇▇▇▇▇▇▇▇▆▇▆▆▆
+wandb: train/sek_pro_schritt ▁▂▁▁▁▁▁▁▁▃▃▃▃▃▃▃▃▆▃▃▃▃▃▃▃▃▃▃██▃▃▃▃▃▃▃▃▃▃
+wandb:           train/stufe ▁▁▁▂▂▂▂▂▂▃▃▃▅▅▅▆▆▆▆▆▇▇▇█████████████████
+wandb:           val/4x4_acc ▁▁▂▂▂▆▆▆▇▇███▇▆▆▇▇▇▇▇▇▆▇▇▇▇▇▇▇▆▇█▇▆▇▇▇█▇
+wandb:            val/4x4_d1 ▁▃▄▄▄▄▅▆▆▆▇▇▆▅▅▅▇▆▅▅▆▃▆▆▇▅▆▆█▇█▅▄█▇███▇▇
+wandb:            val/4x4_d2 ▁▂▄▅▆▆▇▇▇█▇▇▆▅▇▇▆▇▆▆▆▆▇▇▆▆▆▇▆▇▇▇▆▆▇▆▇▇██
+wandb:            val/4x4_d3 ▂▂▂▁▂▇▇▇▇▇██▇▇▇▇▆▇█▇▆▇▇▇▇▇▇▇▇▇▇▇▇▆▇▇▇███
+wandb:            val/4x4_d4 ▁▁▁▂▂▇▇▇▇▇▇████▇▇█▇█▇▇▇▇▇█▇▇▇▇██▇▇▇█████
+wandb:            val/4x4_d5 ▂▁▁▂▁▅▄▅▅▆▇▇██▇▆▇▆▆▇▆▅▆▆▇▇▇▆▇▆▇▇▇▇▆▇▇▇▇▇
+wandb:                   +13 ...
+wandb: 
+wandb: Run summary:
+wandb:             train/acc 0.75141
+wandb:            train/loss 0.4965
+wandb: train/sek_pro_schritt 0.54745
+wandb:           train/stufe 6
+wandb:           val/4x4_acc 0.8955
+wandb:            val/4x4_d1 0.88462
+wandb:            val/4x4_d2 0.93176
+wandb:            val/4x4_d3 0.8882
+wandb:            val/4x4_d4 0.93418
+wandb:            val/4x4_d5 0.81481
+wandb:                   +13 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /Users/paulwarta/Documents/Universität/DeepLearningSeminar.nosync/latent-reasoning/labyrinth/wandb/offline-run-20261130_232949-coconut_v3_s0
+wandb: Find logs at: ./wandb/offline-run-20261130_232949-coconut_v3_s0/logs
+Config: {'name': 'pause_v3_s0', 'modus': 'pause', 'gedanken': 8, 'loss': 'zwei', 'groessen': {4: {'train_anzahl': 100000, 'd_train_max': 6, 'd_test_max': 6}, 6: {'train_anzahl': 200000, 'd_train_max': 8, 'd_test_max': 10}}, 'val_anzahl': 2000, 'daten_seed': 0, 'seed': 0, 'curriculum_stufen': [[4, 2], [4, 4], [4, 6], [6, 2], [6, 4], [6, 6], [6, 8]], 'stufe_schwelle': 0.9, 'stufe_fenster': 500, 'stufe_min_schritte': 500, 'stufe_max_schritte': 3000, 'alt_anteil': 0.2, 'schritte': 30000, 'batch': 128, 'lr': 0.0003, 'warmup': 500, 'weight_decay': 0.01, 'n_layer': 2, 'n_head': 8, 'n_embd': 768, 'log_alle': 50, 'eval_alle': 500, 'save_path': 'laeufe', 'wandb': True, 'wandb_project': 'labyrinth-latent'}
+Gerät: mps
+Parameter: 14.4 M
+wandb: Tracking run with wandb version 0.31.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /Users/paulwarta/Documents/Universität/DeepLearningSeminar.nosync/latent-reasoning/labyrinth/wandb/offline-run-20261201_035544-pause_v3_s0
+wandb: View this run in the terminal with `wandb leet`
+Schritt 50  Stufe 4x4 d<=2  Loss 0.6760  Train-Acc 0.613  0.214 s/Schritt
+Schritt 100  Stufe 4x4 d<=2  Loss 0.6308  Train-Acc 0.658  0.192 s/Schritt
+Schritt 150  Stufe 4x4 d<=2  Loss 0.5940  Train-Acc 0.680  0.192 s/Schritt
+Schritt 200  Stufe 4x4 d<=2  Loss 0.5710  Train-Acc 0.713  0.192 s/Schritt
+Schritt 250  Stufe 4x4 d<=2  Loss 0.5898  Train-Acc 0.688  0.193 s/Schritt
+Schritt 300  Stufe 4x4 d<=2  Loss 0.5681  Train-Acc 0.713  0.192 s/Schritt
+Schritt 350  Stufe 4x4 d<=2  Loss 0.5687  Train-Acc 0.710  0.192 s/Schritt
+Schritt 400  Stufe 4x4 d<=2  Loss 0.5714  Train-Acc 0.710  0.192 s/Schritt
+Schritt 450  Stufe 4x4 d<=2  Loss 0.5679  Train-Acc 0.708  0.192 s/Schritt
+Schritt 500  Stufe 4x4 d<=2  Loss 0.5705  Train-Acc 0.696  0.192 s/Schritt
+== Eval 4x4 Schritt 500: Acc 0.570 | d1:0.68 d2:0.71 d3:0.58 d4:0.47 d5:0.43 d6:0.33
+== Eval 6x6 Schritt 500: Acc 0.516 | d1:0.46 d2:0.52 d3:0.54 d4:0.54 d5:0.54 d6:0.55 d7:0.45 d8:0.50 d9:0.51 d10:0.54
+Schritt 550  Stufe 4x4 d<=2  Loss 0.5743  Train-Acc 0.706  0.281 s/Schritt
+Schritt 600  Stufe 4x4 d<=2  Loss 0.5643  Train-Acc 0.707  0.192 s/Schritt
+Schritt 650  Stufe 4x4 d<=2  Loss 0.5655  Train-Acc 0.696  0.192 s/Schritt
+Schritt 700  Stufe 4x4 d<=2  Loss 0.5848  Train-Acc 0.689  0.193 s/Schritt
+Schritt 750  Stufe 4x4 d<=2  Loss 0.5503  Train-Acc 0.715  0.192 s/Schritt
+Schritt 800  Stufe 4x4 d<=2  Loss 0.5568  Train-Acc 0.703  0.192 s/Schritt
+Schritt 850  Stufe 4x4 d<=2  Loss 0.5361  Train-Acc 0.726  0.193 s/Schritt
+Schritt 900  Stufe 4x4 d<=2  Loss 0.5496  Train-Acc 0.711  0.192 s/Schritt
+Schritt 950  Stufe 4x4 d<=2  Loss 0.5300  Train-Acc 0.720  0.192 s/Schritt
+Schritt 1000  Stufe 4x4 d<=2  Loss 0.5220  Train-Acc 0.725  0.192 s/Schritt
+== Eval 4x4 Schritt 1000: Acc 0.601 | d1:0.70 d2:0.76 d3:0.61 d4:0.49 d5:0.43 d6:0.44
+== Eval 6x6 Schritt 1000: Acc 0.523 | d1:0.50 d2:0.55 d3:0.54 d4:0.56 d5:0.52 d6:0.54 d7:0.47 d8:0.48 d9:0.55 d10:0.52
+Schritt 1050  Stufe 4x4 d<=2  Loss 0.5091  Train-Acc 0.732  0.277 s/Schritt
+Schritt 1100  Stufe 4x4 d<=2  Loss 0.5010  Train-Acc 0.744  0.192 s/Schritt
+Schritt 1150  Stufe 4x4 d<=2  Loss 0.5076  Train-Acc 0.742  0.192 s/Schritt
+Schritt 1200  Stufe 4x4 d<=2  Loss 0.5159  Train-Acc 0.733  0.192 s/Schritt
+Schritt 1250  Stufe 4x4 d<=2  Loss 0.4916  Train-Acc 0.744  0.192 s/Schritt
+Schritt 1300  Stufe 4x4 d<=2  Loss 0.4926  Train-Acc 0.747  0.192 s/Schritt
+Schritt 1350  Stufe 4x4 d<=2  Loss 0.4941  Train-Acc 0.754  0.192 s/Schritt
+Schritt 1400  Stufe 4x4 d<=2  Loss 0.4659  Train-Acc 0.767  0.192 s/Schritt
+Schritt 1450  Stufe 4x4 d<=2  Loss 0.4766  Train-Acc 0.760  0.193 s/Schritt
+Schritt 1500  Stufe 4x4 d<=2  Loss 0.4869  Train-Acc 0.748  0.192 s/Schritt
+== Eval 4x4 Schritt 1500: Acc 0.607 | d1:0.72 d2:0.78 d3:0.59 d4:0.49 d5:0.41 d6:0.50
+== Eval 6x6 Schritt 1500: Acc 0.521 | d1:0.48 d2:0.53 d3:0.51 d4:0.55 d5:0.54 d6:0.59 d7:0.47 d8:0.51 d9:0.52 d10:0.48
+Schritt 1550  Stufe 4x4 d<=2  Loss 0.4648  Train-Acc 0.766  0.276 s/Schritt
+Schritt 1600  Stufe 4x4 d<=2  Loss 0.4660  Train-Acc 0.756  0.192 s/Schritt
+Schritt 1650  Stufe 4x4 d<=2  Loss 0.4526  Train-Acc 0.768  0.192 s/Schritt
+Schritt 1700  Stufe 4x4 d<=2  Loss 0.4516  Train-Acc 0.775  0.192 s/Schritt
+Schritt 1750  Stufe 4x4 d<=2  Loss 0.4537  Train-Acc 0.776  0.193 s/Schritt
+Schritt 1800  Stufe 4x4 d<=2  Loss 0.4343  Train-Acc 0.787  0.192 s/Schritt
+Schritt 1850  Stufe 4x4 d<=2  Loss 0.4295  Train-Acc 0.784  0.192 s/Schritt
+Schritt 1900  Stufe 4x4 d<=2  Loss 0.4335  Train-Acc 0.781  0.192 s/Schritt
+Schritt 1950  Stufe 4x4 d<=2  Loss 0.4276  Train-Acc 0.789  0.192 s/Schritt
+Schritt 2000  Stufe 4x4 d<=2  Loss 0.4412  Train-Acc 0.782  0.192 s/Schritt
+== Eval 4x4 Schritt 2000: Acc 0.634 | d1:0.75 d2:0.83 d3:0.59 d4:0.53 d5:0.44 d6:0.50
+== Eval 6x6 Schritt 2000: Acc 0.493 | d1:0.52 d2:0.51 d3:0.51 d4:0.47 d5:0.49 d6:0.52 d7:0.44 d8:0.52 d9:0.47 d10:0.49
+Schritt 2050  Stufe 4x4 d<=2  Loss 0.4129  Train-Acc 0.795  0.276 s/Schritt
+Schritt 2100  Stufe 4x4 d<=2  Loss 0.4257  Train-Acc 0.793  0.192 s/Schritt
+Schritt 2150  Stufe 4x4 d<=2  Loss 0.4116  Train-Acc 0.798  0.192 s/Schritt
+Schritt 2200  Stufe 4x4 d<=2  Loss 0.4037  Train-Acc 0.803  0.192 s/Schritt
+Schritt 2250  Stufe 4x4 d<=2  Loss 0.4072  Train-Acc 0.806  0.192 s/Schritt
+Schritt 2300  Stufe 4x4 d<=2  Loss 0.4203  Train-Acc 0.790  0.192 s/Schritt
+Schritt 2350  Stufe 4x4 d<=2  Loss 0.3805  Train-Acc 0.820  0.193 s/Schritt
+Schritt 2400  Stufe 4x4 d<=2  Loss 0.4012  Train-Acc 0.802  0.192 s/Schritt
+Schritt 2450  Stufe 4x4 d<=2  Loss 0.3991  Train-Acc 0.809  0.192 s/Schritt
+Schritt 2500  Stufe 4x4 d<=2  Loss 0.3939  Train-Acc 0.810  0.193 s/Schritt
+== Eval 4x4 Schritt 2500: Acc 0.625 | d1:0.78 d2:0.85 d3:0.55 d4:0.51 d5:0.43 d6:0.46
+== Eval 6x6 Schritt 2500: Acc 0.515 | d1:0.52 d2:0.51 d3:0.46 d4:0.54 d5:0.52 d6:0.54 d7:0.45 d8:0.56 d9:0.54 d10:0.55
+Schritt 2550  Stufe 4x4 d<=2  Loss 0.3864  Train-Acc 0.815  0.276 s/Schritt
+Schritt 2600  Stufe 4x4 d<=2  Loss 0.3917  Train-Acc 0.813  0.192 s/Schritt
+Schritt 2650  Stufe 4x4 d<=2  Loss 0.3859  Train-Acc 0.812  0.193 s/Schritt
+Schritt 2700  Stufe 4x4 d<=2  Loss 0.3825  Train-Acc 0.816  0.192 s/Schritt
+Schritt 2750  Stufe 4x4 d<=2  Loss 0.3650  Train-Acc 0.825  0.193 s/Schritt
+Schritt 2800  Stufe 4x4 d<=2  Loss 0.3698  Train-Acc 0.828  0.193 s/Schritt
+Schritt 2850  Stufe 4x4 d<=2  Loss 0.3674  Train-Acc 0.833  0.194 s/Schritt
+Schritt 2900  Stufe 4x4 d<=2  Loss 0.3692  Train-Acc 0.822  0.192 s/Schritt
+Schritt 2950  Stufe 4x4 d<=2  Loss 0.3684  Train-Acc 0.830  0.193 s/Schritt
+### Schritt 3000: nächste Stufe 4x4, d_max 4 (Höchstdauer)
+Schritt 3000  Stufe 4x4 d<=4  Loss 0.3478  Train-Acc 0.829  0.192 s/Schritt
+== Eval 4x4 Schritt 3000: Acc 0.651 | d1:0.80 d2:0.88 d3:0.59 d4:0.57 d5:0.39 d6:0.45
+== Eval 6x6 Schritt 3000: Acc 0.508 | d1:0.52 d2:0.47 d3:0.48 d4:0.52 d5:0.52 d6:0.51 d7:0.52 d8:0.53 d9:0.51 d10:0.51
+Schritt 3050  Stufe 4x4 d<=4  Loss 0.5303  Train-Acc 0.731  0.277 s/Schritt
+Schritt 3100  Stufe 4x4 d<=4  Loss 0.4705  Train-Acc 0.773  0.193 s/Schritt
+Schritt 3150  Stufe 4x4 d<=4  Loss 0.4397  Train-Acc 0.788  0.193 s/Schritt
+Schritt 3200  Stufe 4x4 d<=4  Loss 0.4281  Train-Acc 0.792  0.192 s/Schritt
+Schritt 3250  Stufe 4x4 d<=4  Loss 0.4106  Train-Acc 0.803  0.193 s/Schritt
+Schritt 3300  Stufe 4x4 d<=4  Loss 0.4242  Train-Acc 0.795  0.192 s/Schritt
+Schritt 3350  Stufe 4x4 d<=4  Loss 0.4092  Train-Acc 0.806  0.193 s/Schritt
+Schritt 3400  Stufe 4x4 d<=4  Loss 0.4200  Train-Acc 0.796  0.193 s/Schritt
+Schritt 3450  Stufe 4x4 d<=4  Loss 0.3938  Train-Acc 0.816  0.193 s/Schritt
+Schritt 3500  Stufe 4x4 d<=4  Loss 0.3937  Train-Acc 0.813  0.192 s/Schritt
+== Eval 4x4 Schritt 3500: Acc 0.772 | d1:0.77 d2:0.84 d3:0.79 d4:0.83 d5:0.60 d6:0.60
+== Eval 6x6 Schritt 3500: Acc 0.522 | d1:0.46 d2:0.58 d3:0.50 d4:0.52 d5:0.56 d6:0.56 d7:0.48 d8:0.52 d9:0.52 d10:0.51
+Schritt 3550  Stufe 4x4 d<=4  Loss 0.3978  Train-Acc 0.807  0.276 s/Schritt
+Schritt 3600  Stufe 4x4 d<=4  Loss 0.3871  Train-Acc 0.815  0.193 s/Schritt
+Schritt 3650  Stufe 4x4 d<=4  Loss 0.3939  Train-Acc 0.815  0.193 s/Schritt
+Schritt 3700  Stufe 4x4 d<=4  Loss 0.3845  Train-Acc 0.823  0.193 s/Schritt
+Schritt 3750  Stufe 4x4 d<=4  Loss 0.3932  Train-Acc 0.813  0.193 s/Schritt
+Schritt 3800  Stufe 4x4 d<=4  Loss 0.3853  Train-Acc 0.819  0.193 s/Schritt
+Schritt 3850  Stufe 4x4 d<=4  Loss 0.3747  Train-Acc 0.824  0.193 s/Schritt
+Schritt 3900  Stufe 4x4 d<=4  Loss 0.3757  Train-Acc 0.825  0.193 s/Schritt
+Schritt 3950  Stufe 4x4 d<=4  Loss 0.3856  Train-Acc 0.812  0.193 s/Schritt
+Schritt 4000  Stufe 4x4 d<=4  Loss 0.3602  Train-Acc 0.829  0.193 s/Schritt
+== Eval 4x4 Schritt 4000: Acc 0.817 | d1:0.80 d2:0.88 d3:0.85 d4:0.87 d5:0.66 d6:0.66
+== Eval 6x6 Schritt 4000: Acc 0.520 | d1:0.50 d2:0.57 d3:0.52 d4:0.50 d5:0.57 d6:0.51 d7:0.48 d8:0.52 d9:0.51 d10:0.53
+Schritt 4050  Stufe 4x4 d<=4  Loss 0.3827  Train-Acc 0.820  0.276 s/Schritt
+Schritt 4100  Stufe 4x4 d<=4  Loss 0.3632  Train-Acc 0.833  0.193 s/Schritt
+Schritt 4150  Stufe 4x4 d<=4  Loss 0.3509  Train-Acc 0.834  0.193 s/Schritt
+Schritt 4200  Stufe 4x4 d<=4  Loss 0.3584  Train-Acc 0.834  0.193 s/Schritt
+Schritt 4250  Stufe 4x4 d<=4  Loss 0.3701  Train-Acc 0.821  0.193 s/Schritt
+Schritt 4300  Stufe 4x4 d<=4  Loss 0.3837  Train-Acc 0.818  0.193 s/Schritt
+Schritt 4350  Stufe 4x4 d<=4  Loss 0.3582  Train-Acc 0.838  0.193 s/Schritt
+Schritt 4400  Stufe 4x4 d<=4  Loss 0.3603  Train-Acc 0.831  0.193 s/Schritt
+Schritt 4450  Stufe 4x4 d<=4  Loss 0.3613  Train-Acc 0.831  0.194 s/Schritt
+Schritt 4500  Stufe 4x4 d<=4  Loss 0.3498  Train-Acc 0.833  0.193 s/Schritt
+== Eval 4x4 Schritt 4500: Acc 0.811 | d1:0.81 d2:0.87 d3:0.83 d4:0.86 d5:0.68 d6:0.65
+== Eval 6x6 Schritt 4500: Acc 0.518 | d1:0.51 d2:0.55 d3:0.48 d4:0.55 d5:0.56 d6:0.54 d7:0.47 d8:0.49 d9:0.49 d10:0.53
+Schritt 4550  Stufe 4x4 d<=4  Loss 0.3442  Train-Acc 0.845  0.276 s/Schritt
+Schritt 4600  Stufe 4x4 d<=4  Loss 0.3500  Train-Acc 0.838  0.193 s/Schritt
+Schritt 4650  Stufe 4x4 d<=4  Loss 0.3368  Train-Acc 0.840  0.193 s/Schritt
+Schritt 4700  Stufe 4x4 d<=4  Loss 0.3452  Train-Acc 0.840  0.193 s/Schritt
+Schritt 4750  Stufe 4x4 d<=4  Loss 0.3516  Train-Acc 0.838  0.193 s/Schritt
+Schritt 4800  Stufe 4x4 d<=4  Loss 0.3334  Train-Acc 0.852  0.193 s/Schritt
+Schritt 4850  Stufe 4x4 d<=4  Loss 0.3355  Train-Acc 0.839  0.193 s/Schritt
+Schritt 4900  Stufe 4x4 d<=4  Loss 0.3387  Train-Acc 0.845  0.193 s/Schritt
+Schritt 4950  Stufe 4x4 d<=4  Loss 0.3305  Train-Acc 0.852  0.193 s/Schritt
+Schritt 5000  Stufe 4x4 d<=4  Loss 0.3246  Train-Acc 0.852  0.193 s/Schritt
+== Eval 4x4 Schritt 5000: Acc 0.831 | d1:0.83 d2:0.88 d3:0.86 d4:0.89 d5:0.67 d6:0.65
+== Eval 6x6 Schritt 5000: Acc 0.493 | d1:0.48 d2:0.49 d3:0.46 d4:0.49 d5:0.52 d6:0.54 d7:0.45 d8:0.49 d9:0.51 d10:0.50
+Schritt 5050  Stufe 4x4 d<=4  Loss 0.3501  Train-Acc 0.837  0.276 s/Schritt
+Schritt 5100  Stufe 4x4 d<=4  Loss 0.3305  Train-Acc 0.848  0.193 s/Schritt
+Schritt 5150  Stufe 4x4 d<=4  Loss 0.3365  Train-Acc 0.843  0.193 s/Schritt
+Schritt 5200  Stufe 4x4 d<=4  Loss 0.3099  Train-Acc 0.860  0.193 s/Schritt
+Schritt 5250  Stufe 4x4 d<=4  Loss 0.3447  Train-Acc 0.844  0.193 s/Schritt
+Schritt 5300  Stufe 4x4 d<=4  Loss 0.3292  Train-Acc 0.848  0.193 s/Schritt
+Schritt 5350  Stufe 4x4 d<=4  Loss 0.3298  Train-Acc 0.847  0.193 s/Schritt
+Schritt 5400  Stufe 4x4 d<=4  Loss 0.3252  Train-Acc 0.850  0.193 s/Schritt
+Schritt 5450  Stufe 4x4 d<=4  Loss 0.3238  Train-Acc 0.853  0.193 s/Schritt
+Schritt 5500  Stufe 4x4 d<=4  Loss 0.3207  Train-Acc 0.846  0.193 s/Schritt
+== Eval 4x4 Schritt 5500: Acc 0.847 | d1:0.86 d2:0.90 d3:0.87 d4:0.88 d5:0.74 d6:0.66
+== Eval 6x6 Schritt 5500: Acc 0.505 | d1:0.45 d2:0.58 d3:0.49 d4:0.52 d5:0.52 d6:0.55 d7:0.47 d8:0.46 d9:0.48 d10:0.53
+Schritt 5550  Stufe 4x4 d<=4  Loss 0.3300  Train-Acc 0.846  0.276 s/Schritt
+Schritt 5600  Stufe 4x4 d<=4  Loss 0.3196  Train-Acc 0.858  0.193 s/Schritt
+Schritt 5650  Stufe 4x4 d<=4  Loss 0.3243  Train-Acc 0.849  0.193 s/Schritt
+Schritt 5700  Stufe 4x4 d<=4  Loss 0.3081  Train-Acc 0.862  0.193 s/Schritt
+Schritt 5750  Stufe 4x4 d<=4  Loss 0.3134  Train-Acc 0.857  0.193 s/Schritt
+Schritt 5800  Stufe 4x4 d<=4  Loss 0.3165  Train-Acc 0.858  0.193 s/Schritt
+Schritt 5850  Stufe 4x4 d<=4  Loss 0.3165  Train-Acc 0.853  0.193 s/Schritt
+Schritt 5900  Stufe 4x4 d<=4  Loss 0.3107  Train-Acc 0.859  0.193 s/Schritt
+Schritt 5950  Stufe 4x4 d<=4  Loss 0.3165  Train-Acc 0.860  0.193 s/Schritt
+### Schritt 6000: nächste Stufe 4x4, d_max 6 (Höchstdauer)
+Schritt 6000  Stufe 4x4 d<=6  Loss 0.3011  Train-Acc 0.862  0.192 s/Schritt
+== Eval 4x4 Schritt 6000: Acc 0.849 | d1:0.86 d2:0.89 d3:0.87 d4:0.91 d5:0.70 d6:0.66
+== Eval 6x6 Schritt 6000: Acc 0.503 | d1:0.47 d2:0.54 d3:0.51 d4:0.49 d5:0.54 d6:0.52 d7:0.46 d8:0.48 d9:0.52 d10:0.49
+Schritt 6050  Stufe 4x4 d<=6  Loss 0.3699  Train-Acc 0.833  0.276 s/Schritt
+Schritt 6100  Stufe 4x4 d<=6  Loss 0.3567  Train-Acc 0.835  0.192 s/Schritt
+Schritt 6150  Stufe 4x4 d<=6  Loss 0.3590  Train-Acc 0.838  0.193 s/Schritt
+Schritt 6200  Stufe 4x4 d<=6  Loss 0.3492  Train-Acc 0.842  0.193 s/Schritt
+Schritt 6250  Stufe 4x4 d<=6  Loss 0.3360  Train-Acc 0.845  0.192 s/Schritt
+Schritt 6300  Stufe 4x4 d<=6  Loss 0.3543  Train-Acc 0.841  0.193 s/Schritt
+Schritt 6350  Stufe 4x4 d<=6  Loss 0.3413  Train-Acc 0.844  0.193 s/Schritt
+Schritt 6400  Stufe 4x4 d<=6  Loss 0.3318  Train-Acc 0.852  0.193 s/Schritt
+Schritt 6450  Stufe 4x4 d<=6  Loss 0.3347  Train-Acc 0.847  0.193 s/Schritt
+Schritt 6500  Stufe 4x4 d<=6  Loss 0.3383  Train-Acc 0.847  0.193 s/Schritt
+== Eval 4x4 Schritt 6500: Acc 0.859 | d1:0.83 d2:0.90 d3:0.87 d4:0.89 d5:0.81 d6:0.77
+== Eval 6x6 Schritt 6500: Acc 0.504 | d1:0.45 d2:0.54 d3:0.48 d4:0.53 d5:0.53 d6:0.53 d7:0.47 d8:0.48 d9:0.47 d10:0.56
+Schritt 6550  Stufe 4x4 d<=6  Loss 0.3409  Train-Acc 0.848  0.276 s/Schritt
+Schritt 6600  Stufe 4x4 d<=6  Loss 0.3303  Train-Acc 0.848  0.193 s/Schritt
+Schritt 6650  Stufe 4x4 d<=6  Loss 0.3263  Train-Acc 0.856  0.193 s/Schritt
+Schritt 6700  Stufe 4x4 d<=6  Loss 0.3348  Train-Acc 0.853  0.193 s/Schritt
+Schritt 6750  Stufe 4x4 d<=6  Loss 0.3322  Train-Acc 0.851  0.193 s/Schritt
+Schritt 6800  Stufe 4x4 d<=6  Loss 0.3319  Train-Acc 0.855  0.193 s/Schritt
+Schritt 6850  Stufe 4x4 d<=6  Loss 0.3140  Train-Acc 0.860  0.193 s/Schritt
+Schritt 6900  Stufe 4x4 d<=6  Loss 0.3101  Train-Acc 0.859  0.193 s/Schritt
+Schritt 6950  Stufe 4x4 d<=6  Loss 0.3088  Train-Acc 0.857  0.193 s/Schritt
+Schritt 7000  Stufe 4x4 d<=6  Loss 0.3274  Train-Acc 0.849  0.193 s/Schritt
+== Eval 4x4 Schritt 7000: Acc 0.840 | d1:0.81 d2:0.88 d3:0.85 d4:0.88 d5:0.77 d6:0.77
+== Eval 6x6 Schritt 7000: Acc 0.504 | d1:0.41 d2:0.52 d3:0.51 d4:0.55 d5:0.51 d6:0.57 d7:0.47 d8:0.42 d9:0.52 d10:0.56
+Schritt 7050  Stufe 4x4 d<=6  Loss 0.3225  Train-Acc 0.850  0.277 s/Schritt
+Schritt 7100  Stufe 4x4 d<=6  Loss 0.3098  Train-Acc 0.858  0.193 s/Schritt
+Schritt 7150  Stufe 4x4 d<=6  Loss 0.3062  Train-Acc 0.863  0.193 s/Schritt
+Schritt 7200  Stufe 4x4 d<=6  Loss 0.3154  Train-Acc 0.856  0.193 s/Schritt
+Schritt 7250  Stufe 4x4 d<=6  Loss 0.3154  Train-Acc 0.861  0.193 s/Schritt
+Schritt 7300  Stufe 4x4 d<=6  Loss 0.3056  Train-Acc 0.867  0.193 s/Schritt
+Schritt 7350  Stufe 4x4 d<=6  Loss 0.3142  Train-Acc 0.857  0.193 s/Schritt
+Schritt 7400  Stufe 4x4 d<=6  Loss 0.2989  Train-Acc 0.870  0.193 s/Schritt
+Schritt 7450  Stufe 4x4 d<=6  Loss 0.3050  Train-Acc 0.862  0.193 s/Schritt
+Schritt 7500  Stufe 4x4 d<=6  Loss 0.3131  Train-Acc 0.862  0.193 s/Schritt
+== Eval 4x4 Schritt 7500: Acc 0.872 | d1:0.86 d2:0.90 d3:0.89 d4:0.90 d5:0.82 d6:0.77
+== Eval 6x6 Schritt 7500: Acc 0.493 | d1:0.43 d2:0.50 d3:0.49 d4:0.48 d5:0.50 d6:0.58 d7:0.44 d8:0.51 d9:0.50 d10:0.51
+Schritt 7550  Stufe 4x4 d<=6  Loss 0.2975  Train-Acc 0.872  0.277 s/Schritt
+Schritt 7600  Stufe 4x4 d<=6  Loss 0.3077  Train-Acc 0.866  0.193 s/Schritt
+Schritt 7650  Stufe 4x4 d<=6  Loss 0.2992  Train-Acc 0.868  0.193 s/Schritt
+Schritt 7700  Stufe 4x4 d<=6  Loss 0.2804  Train-Acc 0.871  0.193 s/Schritt
+Schritt 7750  Stufe 4x4 d<=6  Loss 0.3025  Train-Acc 0.867  0.193 s/Schritt
+Schritt 7800  Stufe 4x4 d<=6  Loss 0.2907  Train-Acc 0.873  0.193 s/Schritt
+Schritt 7850  Stufe 4x4 d<=6  Loss 0.2858  Train-Acc 0.874  0.193 s/Schritt
+Schritt 7900  Stufe 4x4 d<=6  Loss 0.2827  Train-Acc 0.876  0.193 s/Schritt
+Schritt 7950  Stufe 4x4 d<=6  Loss 0.2783  Train-Acc 0.877  0.193 s/Schritt
+Schritt 8000  Stufe 4x4 d<=6  Loss 0.2797  Train-Acc 0.878  0.193 s/Schritt
+== Eval 4x4 Schritt 8000: Acc 0.885 | d1:0.85 d2:0.92 d3:0.88 d4:0.91 d5:0.86 d6:0.83
+== Eval 6x6 Schritt 8000: Acc 0.512 | d1:0.46 d2:0.56 d3:0.52 d4:0.52 d5:0.54 d6:0.53 d7:0.48 d8:0.49 d9:0.49 d10:0.50
+Schritt 8050  Stufe 4x4 d<=6  Loss 0.2922  Train-Acc 0.875  0.276 s/Schritt
+Schritt 8100  Stufe 4x4 d<=6  Loss 0.2840  Train-Acc 0.875  0.193 s/Schritt
+Schritt 8150  Stufe 4x4 d<=6  Loss 0.2816  Train-Acc 0.875  0.193 s/Schritt
+Schritt 8200  Stufe 4x4 d<=6  Loss 0.2908  Train-Acc 0.872  0.192 s/Schritt
+Schritt 8250  Stufe 4x4 d<=6  Loss 0.2744  Train-Acc 0.882  0.192 s/Schritt
+Schritt 8300  Stufe 4x4 d<=6  Loss 0.2704  Train-Acc 0.883  0.193 s/Schritt
+Schritt 8350  Stufe 4x4 d<=6  Loss 0.2605  Train-Acc 0.885  0.192 s/Schritt
+Schritt 8400  Stufe 4x4 d<=6  Loss 0.2638  Train-Acc 0.890  0.193 s/Schritt
+Schritt 8450  Stufe 4x4 d<=6  Loss 0.2582  Train-Acc 0.888  0.193 s/Schritt
+Schritt 8500  Stufe 4x4 d<=6  Loss 0.2599  Train-Acc 0.885  0.193 s/Schritt
+== Eval 4x4 Schritt 8500: Acc 0.889 | d1:0.87 d2:0.92 d3:0.89 d4:0.92 d5:0.85 d6:0.84
+== Eval 6x6 Schritt 8500: Acc 0.506 | d1:0.41 d2:0.61 d3:0.49 d4:0.52 d5:0.51 d6:0.54 d7:0.46 d8:0.47 d9:0.49 d10:0.56
+Schritt 8550  Stufe 4x4 d<=6  Loss 0.2668  Train-Acc 0.887  0.277 s/Schritt
+Schritt 8600  Stufe 4x4 d<=6  Loss 0.2611  Train-Acc 0.891  0.193 s/Schritt
+Schritt 8650  Stufe 4x4 d<=6  Loss 0.2690  Train-Acc 0.886  0.192 s/Schritt
+Schritt 8700  Stufe 4x4 d<=6  Loss 0.2630  Train-Acc 0.892  0.192 s/Schritt
+Schritt 8750  Stufe 4x4 d<=6  Loss 0.2573  Train-Acc 0.887  0.193 s/Schritt
+Schritt 8800  Stufe 4x4 d<=6  Loss 0.2448  Train-Acc 0.892  0.193 s/Schritt
+Schritt 8850  Stufe 4x4 d<=6  Loss 0.2436  Train-Acc 0.896  0.192 s/Schritt
+Schritt 8900  Stufe 4x4 d<=6  Loss 0.2625  Train-Acc 0.890  0.193 s/Schritt
+Schritt 8950  Stufe 4x4 d<=6  Loss 0.2580  Train-Acc 0.891  0.192 s/Schritt
+### Schritt 9000: nächste Stufe 6x6, d_max 2 (Höchstdauer)
+Schritt 9000  Stufe 6x6 d<=2  Loss 0.2564  Train-Acc 0.886  0.192 s/Schritt
+== Eval 4x4 Schritt 9000: Acc 0.890 | d1:0.90 d2:0.92 d3:0.88 d4:0.90 d5:0.87 d6:0.81
+== Eval 6x6 Schritt 9000: Acc 0.491 | d1:0.48 d2:0.57 d3:0.47 d4:0.47 d5:0.46 d6:0.56 d7:0.42 d8:0.51 d9:0.49 d10:0.55
+Schritt 9050  Stufe 6x6 d<=2  Loss 0.6248  Train-Acc 0.635  0.468 s/Schritt
+Schritt 9100  Stufe 6x6 d<=2  Loss 0.5941  Train-Acc 0.653  0.385 s/Schritt
+Schritt 9150  Stufe 6x6 d<=2  Loss 0.5765  Train-Acc 0.659  0.375 s/Schritt
+Schritt 9200  Stufe 6x6 d<=2  Loss 0.6183  Train-Acc 0.636  0.409 s/Schritt
+Schritt 9250  Stufe 6x6 d<=2  Loss 0.5997  Train-Acc 0.651  0.394 s/Schritt
+Schritt 9300  Stufe 6x6 d<=2  Loss 0.6213  Train-Acc 0.632  0.403 s/Schritt
+Schritt 9350  Stufe 6x6 d<=2  Loss 0.5753  Train-Acc 0.662  0.380 s/Schritt
+Schritt 9400  Stufe 6x6 d<=2  Loss 0.5723  Train-Acc 0.676  0.384 s/Schritt
+Schritt 9450  Stufe 6x6 d<=2  Loss 0.6089  Train-Acc 0.650  0.403 s/Schritt
+Schritt 9500  Stufe 6x6 d<=2  Loss 0.6216  Train-Acc 0.628  0.409 s/Schritt
+== Eval 4x4 Schritt 9500: Acc 0.879 | d1:0.88 d2:0.90 d3:0.89 d4:0.90 d5:0.83 d6:0.80
+== Eval 6x6 Schritt 9500: Acc 0.599 | d1:0.59 d2:0.67 d3:0.65 d4:0.70 d5:0.62 d6:0.62 d7:0.58 d8:0.49 d9:0.49 d10:0.53
+Schritt 9550  Stufe 6x6 d<=2  Loss 0.5598  Train-Acc 0.677  0.455 s/Schritt
+Schritt 9600  Stufe 6x6 d<=2  Loss 0.5897  Train-Acc 0.662  0.394 s/Schritt
+Schritt 9650  Stufe 6x6 d<=2  Loss 0.5700  Train-Acc 0.673  0.384 s/Schritt
+Schritt 9700  Stufe 6x6 d<=2  Loss 0.6074  Train-Acc 0.647  0.398 s/Schritt
+Schritt 9750  Stufe 6x6 d<=2  Loss 0.5466  Train-Acc 0.691  0.365 s/Schritt
+Schritt 9800  Stufe 6x6 d<=2  Loss 0.6018  Train-Acc 0.653  0.399 s/Schritt
+Schritt 9850  Stufe 6x6 d<=2  Loss 0.6129  Train-Acc 0.652  0.418 s/Schritt
+Schritt 9900  Stufe 6x6 d<=2  Loss 0.5582  Train-Acc 0.681  0.374 s/Schritt
+Schritt 9950  Stufe 6x6 d<=2  Loss 0.5747  Train-Acc 0.677  0.389 s/Schritt
+Schritt 10000  Stufe 6x6 d<=2  Loss 0.5393  Train-Acc 0.701  0.374 s/Schritt
+== Eval 4x4 Schritt 10000: Acc 0.860 | d1:0.87 d2:0.89 d3:0.89 d4:0.87 d5:0.79 d6:0.71
+== Eval 6x6 Schritt 10000: Acc 0.589 | d1:0.63 d2:0.64 d3:0.63 d4:0.68 d5:0.59 d6:0.58 d7:0.55 d8:0.53 d9:0.48 d10:0.54
+Schritt 10050  Stufe 6x6 d<=2  Loss 0.5793  Train-Acc 0.673  0.468 s/Schritt
+Schritt 10100  Stufe 6x6 d<=2  Loss 0.5756  Train-Acc 0.675  0.394 s/Schritt
+Schritt 10150  Stufe 6x6 d<=2  Loss 0.5991  Train-Acc 0.657  0.404 s/Schritt
+Schritt 10200  Stufe 6x6 d<=2  Loss 0.5982  Train-Acc 0.662  0.399 s/Schritt
+Schritt 10250  Stufe 6x6 d<=2  Loss 0.5689  Train-Acc 0.679  0.389 s/Schritt
+Schritt 10300  Stufe 6x6 d<=2  Loss 0.6116  Train-Acc 0.652  0.413 s/Schritt
+Schritt 10350  Stufe 6x6 d<=2  Loss 0.6014  Train-Acc 0.660  0.408 s/Schritt
+Schritt 10400  Stufe 6x6 d<=2  Loss 0.5588  Train-Acc 0.690  0.384 s/Schritt
+Schritt 10450  Stufe 6x6 d<=2  Loss 0.5287  Train-Acc 0.710  0.360 s/Schritt
+Schritt 10500  Stufe 6x6 d<=2  Loss 0.5838  Train-Acc 0.676  0.394 s/Schritt
+== Eval 4x4 Schritt 10500: Acc 0.875 | d1:0.87 d2:0.91 d3:0.88 d4:0.88 d5:0.82 d6:0.81
+== Eval 6x6 Schritt 10500: Acc 0.589 | d1:0.59 d2:0.71 d3:0.64 d4:0.67 d5:0.62 d6:0.56 d7:0.52 d8:0.51 d9:0.52 d10:0.49
+Schritt 10550  Stufe 6x6 d<=2  Loss 0.5528  Train-Acc 0.704  0.468 s/Schritt
+Schritt 10600  Stufe 6x6 d<=2  Loss 0.5954  Train-Acc 0.662  0.404 s/Schritt
+Schritt 10650  Stufe 6x6 d<=2  Loss 0.5929  Train-Acc 0.662  0.408 s/Schritt
+Schritt 10700  Stufe 6x6 d<=2  Loss 0.5776  Train-Acc 0.679  0.394 s/Schritt
+Schritt 10750  Stufe 6x6 d<=2  Loss 0.5505  Train-Acc 0.703  0.380 s/Schritt
+Schritt 10800  Stufe 6x6 d<=2  Loss 0.5471  Train-Acc 0.700  0.369 s/Schritt
+Schritt 10850  Stufe 6x6 d<=2  Loss 0.5480  Train-Acc 0.703  0.379 s/Schritt
+Schritt 10900  Stufe 6x6 d<=2  Loss 0.5185  Train-Acc 0.725  0.345 s/Schritt
+Schritt 10950  Stufe 6x6 d<=2  Loss 0.5784  Train-Acc 0.677  0.399 s/Schritt
+Schritt 11000  Stufe 6x6 d<=2  Loss 0.5553  Train-Acc 0.691  0.380 s/Schritt
+== Eval 4x4 Schritt 11000: Acc 0.862 | d1:0.85 d2:0.89 d3:0.90 d4:0.88 d5:0.78 d6:0.76
+== Eval 6x6 Schritt 11000: Acc 0.594 | d1:0.59 d2:0.67 d3:0.65 d4:0.70 d5:0.59 d6:0.56 d7:0.56 d8:0.52 d9:0.50 d10:0.57
+Schritt 11050  Stufe 6x6 d<=2  Loss 0.5691  Train-Acc 0.688  0.477 s/Schritt
+Schritt 11100  Stufe 6x6 d<=2  Loss 0.5824  Train-Acc 0.666  0.394 s/Schritt
+Schritt 11150  Stufe 6x6 d<=2  Loss 0.5700  Train-Acc 0.691  0.380 s/Schritt
+Schritt 11200  Stufe 6x6 d<=2  Loss 0.5839  Train-Acc 0.676  0.399 s/Schritt
+Schritt 11250  Stufe 6x6 d<=2  Loss 0.5605  Train-Acc 0.697  0.379 s/Schritt
+Schritt 11300  Stufe 6x6 d<=2  Loss 0.5575  Train-Acc 0.690  0.380 s/Schritt
+Schritt 11350  Stufe 6x6 d<=2  Loss 0.5691  Train-Acc 0.689  0.389 s/Schritt
+Schritt 11400  Stufe 6x6 d<=2  Loss 0.5709  Train-Acc 0.690  0.394 s/Schritt
+Schritt 11450  Stufe 6x6 d<=2  Loss 0.5279  Train-Acc 0.718  0.360 s/Schritt
+Schritt 11500  Stufe 6x6 d<=2  Loss 0.6047  Train-Acc 0.663  0.418 s/Schritt
+== Eval 4x4 Schritt 11500: Acc 0.831 | d1:0.85 d2:0.87 d3:0.84 d4:0.85 d5:0.74 d6:0.72
+== Eval 6x6 Schritt 11500: Acc 0.597 | d1:0.61 d2:0.63 d3:0.65 d4:0.67 d5:0.60 d6:0.58 d7:0.56 d8:0.57 d9:0.49 d10:0.59
+Schritt 11550  Stufe 6x6 d<=2  Loss 0.5608  Train-Acc 0.690  0.463 s/Schritt
+Schritt 11600  Stufe 6x6 d<=2  Loss 0.5803  Train-Acc 0.679  0.413 s/Schritt
+Schritt 11650  Stufe 6x6 d<=2  Loss 0.5400  Train-Acc 0.709  0.369 s/Schritt
+Schritt 11700  Stufe 6x6 d<=2  Loss 0.5809  Train-Acc 0.681  0.403 s/Schritt
+Schritt 11750  Stufe 6x6 d<=2  Loss 0.5760  Train-Acc 0.688  0.409 s/Schritt
+Schritt 11800  Stufe 6x6 d<=2  Loss 0.5577  Train-Acc 0.700  0.399 s/Schritt
+Schritt 11850  Stufe 6x6 d<=2  Loss 0.5766  Train-Acc 0.683  0.399 s/Schritt
+Schritt 11900  Stufe 6x6 d<=2  Loss 0.5604  Train-Acc 0.694  0.394 s/Schritt
+Schritt 11950  Stufe 6x6 d<=2  Loss 0.5559  Train-Acc 0.697  0.389 s/Schritt
+Schritt 12000  Stufe 6x6 d<=2  Loss 0.5436  Train-Acc 0.708  0.379 s/Schritt
+== Eval 4x4 Schritt 12000: Acc 0.870 | d1:0.88 d2:0.89 d3:0.88 d4:0.89 d5:0.81 d6:0.79
+== Eval 6x6 Schritt 12000: Acc 0.575 | d1:0.61 d2:0.64 d3:0.65 d4:0.64 d5:0.60 d6:0.59 d7:0.49 d8:0.51 d9:0.51 d10:0.47
+### Schritt 12001: nächste Stufe 6x6, d_max 4 (Höchstdauer)
+Schritt 12050  Stufe 6x6 d<=4  Loss 0.5654  Train-Acc 0.695  0.478 s/Schritt
+Schritt 12100  Stufe 6x6 d<=4  Loss 0.5464  Train-Acc 0.710  0.384 s/Schritt
+Schritt 12150  Stufe 6x6 d<=4  Loss 0.5843  Train-Acc 0.675  0.413 s/Schritt
+Schritt 12200  Stufe 6x6 d<=4  Loss 0.5588  Train-Acc 0.693  0.394 s/Schritt
+Schritt 12250  Stufe 6x6 d<=4  Loss 0.5703  Train-Acc 0.686  0.398 s/Schritt
+Schritt 12300  Stufe 6x6 d<=4  Loss 0.5706  Train-Acc 0.698  0.399 s/Schritt
+Schritt 12350  Stufe 6x6 d<=4  Loss 0.5901  Train-Acc 0.670  0.408 s/Schritt
+Schritt 12400  Stufe 6x6 d<=4  Loss 0.5616  Train-Acc 0.691  0.394 s/Schritt
+Schritt 12450  Stufe 6x6 d<=4  Loss 0.5452  Train-Acc 0.717  0.385 s/Schritt
+Schritt 12500  Stufe 6x6 d<=4  Loss 0.5600  Train-Acc 0.701  0.404 s/Schritt
+== Eval 4x4 Schritt 12500: Acc 0.865 | d1:0.86 d2:0.92 d3:0.88 d4:0.88 d5:0.80 d6:0.70
+== Eval 6x6 Schritt 12500: Acc 0.599 | d1:0.64 d2:0.63 d3:0.63 d4:0.70 d5:0.61 d6:0.62 d7:0.55 d8:0.54 d9:0.51 d10:0.53
+Schritt 12550  Stufe 6x6 d<=4  Loss 0.5743  Train-Acc 0.692  0.478 s/Schritt
+Schritt 12600  Stufe 6x6 d<=4  Loss 0.5533  Train-Acc 0.705  0.389 s/Schritt
+Schritt 12650  Stufe 6x6 d<=4  Loss 0.5547  Train-Acc 0.700  0.389 s/Schritt
+Schritt 12700  Stufe 6x6 d<=4  Loss 0.5437  Train-Acc 0.711  0.379 s/Schritt
+Schritt 12750  Stufe 6x6 d<=4  Loss 0.5516  Train-Acc 0.706  0.389 s/Schritt
+Schritt 12800  Stufe 6x6 d<=4  Loss 0.5714  Train-Acc 0.697  0.409 s/Schritt
+Schritt 12850  Stufe 6x6 d<=4  Loss 0.5555  Train-Acc 0.702  0.399 s/Schritt
+Schritt 12900  Stufe 6x6 d<=4  Loss 0.5619  Train-Acc 0.704  0.409 s/Schritt
+Schritt 12950  Stufe 6x6 d<=4  Loss 0.5714  Train-Acc 0.691  0.409 s/Schritt
+Schritt 13000  Stufe 6x6 d<=4  Loss 0.5648  Train-Acc 0.695  0.395 s/Schritt
+== Eval 4x4 Schritt 13000: Acc 0.848 | d1:0.84 d2:0.88 d3:0.87 d4:0.88 d5:0.77 d6:0.73
+== Eval 6x6 Schritt 13000: Acc 0.613 | d1:0.62 d2:0.67 d3:0.67 d4:0.74 d5:0.64 d6:0.58 d7:0.59 d8:0.57 d9:0.46 d10:0.52
+Schritt 13050  Stufe 6x6 d<=4  Loss 0.5642  Train-Acc 0.700  0.483 s/Schritt
+Schritt 13100  Stufe 6x6 d<=4  Loss 0.5716  Train-Acc 0.702  0.408 s/Schritt
+Schritt 13150  Stufe 6x6 d<=4  Loss 0.5659  Train-Acc 0.692  0.404 s/Schritt
+Schritt 13200  Stufe 6x6 d<=4  Loss 0.5319  Train-Acc 0.713  0.374 s/Schritt
+Schritt 13250  Stufe 6x6 d<=4  Loss 0.5846  Train-Acc 0.686  0.413 s/Schritt
+Schritt 13300  Stufe 6x6 d<=4  Loss 0.5698  Train-Acc 0.702  0.404 s/Schritt
+Schritt 13350  Stufe 6x6 d<=4  Loss 0.5777  Train-Acc 0.685  0.418 s/Schritt
+Schritt 13400  Stufe 6x6 d<=4  Loss 0.5695  Train-Acc 0.690  0.399 s/Schritt
+Schritt 13450  Stufe 6x6 d<=4  Loss 0.5679  Train-Acc 0.698  0.404 s/Schritt
+Schritt 13500  Stufe 6x6 d<=4  Loss 0.5742  Train-Acc 0.695  0.413 s/Schritt
+== Eval 4x4 Schritt 13500: Acc 0.836 | d1:0.82 d2:0.87 d3:0.85 d4:0.84 d5:0.81 d6:0.74
+== Eval 6x6 Schritt 13500: Acc 0.600 | d1:0.62 d2:0.67 d3:0.66 d4:0.74 d5:0.63 d6:0.63 d7:0.55 d8:0.50 d9:0.42 d10:0.50
+Schritt 13550  Stufe 6x6 d<=4  Loss 0.5566  Train-Acc 0.702  0.487 s/Schritt
+Schritt 13600  Stufe 6x6 d<=4  Loss 0.5701  Train-Acc 0.692  0.404 s/Schritt
+Schritt 13650  Stufe 6x6 d<=4  Loss 0.5594  Train-Acc 0.707  0.395 s/Schritt
+Schritt 13700  Stufe 6x6 d<=4  Loss 0.5711  Train-Acc 0.693  0.408 s/Schritt
+Schritt 13750  Stufe 6x6 d<=4  Loss 0.5529  Train-Acc 0.705  0.395 s/Schritt
+Schritt 13800  Stufe 6x6 d<=4  Loss 0.5780  Train-Acc 0.692  0.418 s/Schritt
+Schritt 13850  Stufe 6x6 d<=4  Loss 0.5461  Train-Acc 0.712  0.399 s/Schritt
+Schritt 13900  Stufe 6x6 d<=4  Loss 0.5598  Train-Acc 0.707  0.400 s/Schritt
+Schritt 13950  Stufe 6x6 d<=4  Loss 0.5296  Train-Acc 0.724  0.374 s/Schritt
+Schritt 14000  Stufe 6x6 d<=4  Loss 0.5538  Train-Acc 0.703  0.394 s/Schritt
+== Eval 4x4 Schritt 14000: Acc 0.845 | d1:0.86 d2:0.87 d3:0.86 d4:0.88 d5:0.77 d6:0.73
+== Eval 6x6 Schritt 14000: Acc 0.592 | d1:0.63 d2:0.65 d3:0.67 d4:0.72 d5:0.62 d6:0.59 d7:0.57 d8:0.49 d9:0.41 d10:0.51
+Schritt 14050  Stufe 6x6 d<=4  Loss 0.5096  Train-Acc 0.734  0.455 s/Schritt
+Schritt 14100  Stufe 6x6 d<=4  Loss 0.5617  Train-Acc 0.703  0.404 s/Schritt
+Schritt 14150  Stufe 6x6 d<=4  Loss 0.5596  Train-Acc 0.700  0.404 s/Schritt
+Schritt 14200  Stufe 6x6 d<=4  Loss 0.5792  Train-Acc 0.689  0.409 s/Schritt
+Schritt 14250  Stufe 6x6 d<=4  Loss 0.5721  Train-Acc 0.693  0.413 s/Schritt
+Schritt 14300  Stufe 6x6 d<=4  Loss 0.5674  Train-Acc 0.701  0.394 s/Schritt
+Schritt 14350  Stufe 6x6 d<=4  Loss 0.5722  Train-Acc 0.691  0.399 s/Schritt
+Schritt 14400  Stufe 6x6 d<=4  Loss 0.5789  Train-Acc 0.683  0.418 s/Schritt
+Schritt 14450  Stufe 6x6 d<=4  Loss 0.5210  Train-Acc 0.726  0.375 s/Schritt
+Schritt 14500  Stufe 6x6 d<=4  Loss 0.5660  Train-Acc 0.701  0.418 s/Schritt
+== Eval 4x4 Schritt 14500: Acc 0.835 | d1:0.83 d2:0.85 d3:0.84 d4:0.87 d5:0.79 d6:0.72
+== Eval 6x6 Schritt 14500: Acc 0.602 | d1:0.63 d2:0.68 d3:0.69 d4:0.72 d5:0.63 d6:0.58 d7:0.53 d8:0.49 d9:0.50 d10:0.51
+Schritt 14550  Stufe 6x6 d<=4  Loss 0.5632  Train-Acc 0.702  0.489 s/Schritt
+Schritt 14600  Stufe 6x6 d<=4  Loss 0.5630  Train-Acc 0.706  0.399 s/Schritt
+Schritt 14650  Stufe 6x6 d<=4  Loss 0.5582  Train-Acc 0.705  0.394 s/Schritt
+Schritt 14700  Stufe 6x6 d<=4  Loss 0.5387  Train-Acc 0.719  0.389 s/Schritt
+Schritt 14750  Stufe 6x6 d<=4  Loss 0.5519  Train-Acc 0.705  0.399 s/Schritt
+Schritt 14800  Stufe 6x6 d<=4  Loss 0.5563  Train-Acc 0.713  0.394 s/Schritt
+Schritt 14850  Stufe 6x6 d<=4  Loss 0.5677  Train-Acc 0.695  0.404 s/Schritt
+Schritt 14900  Stufe 6x6 d<=4  Loss 0.5463  Train-Acc 0.712  0.399 s/Schritt
+Schritt 14950  Stufe 6x6 d<=4  Loss 0.5689  Train-Acc 0.693  0.403 s/Schritt
+Schritt 15000  Stufe 6x6 d<=4  Loss 0.5312  Train-Acc 0.720  0.375 s/Schritt
+== Eval 4x4 Schritt 15000: Acc 0.842 | d1:0.83 d2:0.88 d3:0.86 d4:0.88 d5:0.76 d6:0.73
+== Eval 6x6 Schritt 15000: Acc 0.606 | d1:0.63 d2:0.67 d3:0.69 d4:0.69 d5:0.65 d6:0.57 d7:0.59 d8:0.53 d9:0.46 d10:0.51
+### Schritt 15002: nächste Stufe 6x6, d_max 6 (Höchstdauer)
+Schritt 15050  Stufe 6x6 d<=6  Loss 0.5758  Train-Acc 0.681  0.488 s/Schritt
+Schritt 15100  Stufe 6x6 d<=6  Loss 0.5875  Train-Acc 0.678  0.408 s/Schritt
+Schritt 15150  Stufe 6x6 d<=6  Loss 0.5934  Train-Acc 0.671  0.414 s/Schritt
+Schritt 15200  Stufe 6x6 d<=6  Loss 0.5994  Train-Acc 0.661  0.418 s/Schritt
+Schritt 15250  Stufe 6x6 d<=6  Loss 0.6009  Train-Acc 0.661  0.409 s/Schritt
+Schritt 15300  Stufe 6x6 d<=6  Loss 0.6013  Train-Acc 0.661  0.409 s/Schritt
+Schritt 15350  Stufe 6x6 d<=6  Loss 0.6019  Train-Acc 0.664  0.418 s/Schritt
+Schritt 15400  Stufe 6x6 d<=6  Loss 0.5615  Train-Acc 0.706  0.384 s/Schritt
+Schritt 15450  Stufe 6x6 d<=6  Loss 0.5682  Train-Acc 0.689  0.394 s/Schritt
+Schritt 15500  Stufe 6x6 d<=6  Loss 0.6015  Train-Acc 0.666  0.413 s/Schritt
+== Eval 4x4 Schritt 15500: Acc 0.828 | d1:0.83 d2:0.87 d3:0.85 d4:0.85 d5:0.74 d6:0.72
+== Eval 6x6 Schritt 15500: Acc 0.609 | d1:0.65 d2:0.68 d3:0.68 d4:0.71 d5:0.64 d6:0.63 d7:0.55 d8:0.49 d9:0.51 d10:0.48
+Schritt 15550  Stufe 6x6 d<=6  Loss 0.5704  Train-Acc 0.685  0.477 s/Schritt
+Schritt 15600  Stufe 6x6 d<=6  Loss 0.5726  Train-Acc 0.682  0.399 s/Schritt
+Schritt 15650  Stufe 6x6 d<=6  Loss 0.5983  Train-Acc 0.666  0.418 s/Schritt
+Schritt 15700  Stufe 6x6 d<=6  Loss 0.5955  Train-Acc 0.668  0.423 s/Schritt
+Schritt 15750  Stufe 6x6 d<=6  Loss 0.5999  Train-Acc 0.667  0.418 s/Schritt
+Schritt 15800  Stufe 6x6 d<=6  Loss 0.6053  Train-Acc 0.666  0.419 s/Schritt
+Schritt 15850  Stufe 6x6 d<=6  Loss 0.5992  Train-Acc 0.667  0.414 s/Schritt
+Schritt 15900  Stufe 6x6 d<=6  Loss 0.5951  Train-Acc 0.671  0.413 s/Schritt
+Schritt 15950  Stufe 6x6 d<=6  Loss 0.6059  Train-Acc 0.660  0.419 s/Schritt
+Schritt 16000  Stufe 6x6 d<=6  Loss 0.5951  Train-Acc 0.682  0.428 s/Schritt
+== Eval 4x4 Schritt 16000: Acc 0.820 | d1:0.78 d2:0.85 d3:0.83 d4:0.87 d5:0.78 d6:0.70
+== Eval 6x6 Schritt 16000: Acc 0.604 | d1:0.63 d2:0.66 d3:0.69 d4:0.71 d5:0.64 d6:0.59 d7:0.62 d8:0.47 d9:0.44 d10:0.50
+Schritt 16050  Stufe 6x6 d<=6  Loss 0.5921  Train-Acc 0.675  0.492 s/Schritt
+Schritt 16100  Stufe 6x6 d<=6  Loss 0.5799  Train-Acc 0.678  0.404 s/Schritt
+Schritt 16150  Stufe 6x6 d<=6  Loss 0.5741  Train-Acc 0.688  0.400 s/Schritt
+Schritt 16200  Stufe 6x6 d<=6  Loss 0.5931  Train-Acc 0.677  0.423 s/Schritt
+Schritt 16250  Stufe 6x6 d<=6  Loss 0.5818  Train-Acc 0.684  0.413 s/Schritt
+Schritt 16300  Stufe 6x6 d<=6  Loss 0.5775  Train-Acc 0.679  0.395 s/Schritt
+Schritt 16350  Stufe 6x6 d<=6  Loss 0.5800  Train-Acc 0.680  0.399 s/Schritt
+Schritt 16400  Stufe 6x6 d<=6  Loss 0.5840  Train-Acc 0.672  0.404 s/Schritt
+Schritt 16450  Stufe 6x6 d<=6  Loss 0.5787  Train-Acc 0.675  0.403 s/Schritt
+Schritt 16500  Stufe 6x6 d<=6  Loss 0.5872  Train-Acc 0.677  0.404 s/Schritt
+== Eval 4x4 Schritt 16500: Acc 0.855 | d1:0.85 d2:0.88 d3:0.86 d4:0.90 d5:0.79 d6:0.73
+== Eval 6x6 Schritt 16500: Acc 0.604 | d1:0.64 d2:0.67 d3:0.68 d4:0.72 d5:0.62 d6:0.58 d7:0.58 d8:0.50 d9:0.49 d10:0.48
+Schritt 16550  Stufe 6x6 d<=6  Loss 0.5885  Train-Acc 0.672  0.502 s/Schritt
+Schritt 16600  Stufe 6x6 d<=6  Loss 0.5920  Train-Acc 0.680  0.413 s/Schritt
+Schritt 16650  Stufe 6x6 d<=6  Loss 0.5796  Train-Acc 0.691  0.413 s/Schritt
+Schritt 16700  Stufe 6x6 d<=6  Loss 0.6026  Train-Acc 0.667  0.413 s/Schritt
+Schritt 16750  Stufe 6x6 d<=6  Loss 0.5746  Train-Acc 0.686  0.403 s/Schritt
+Schritt 16800  Stufe 6x6 d<=6  Loss 0.5643  Train-Acc 0.690  0.390 s/Schritt
+Schritt 16850  Stufe 6x6 d<=6  Loss 0.5908  Train-Acc 0.674  0.418 s/Schritt
+Schritt 16900  Stufe 6x6 d<=6  Loss 0.5791  Train-Acc 0.687  0.398 s/Schritt
+Schritt 16950  Stufe 6x6 d<=6  Loss 0.5880  Train-Acc 0.676  0.413 s/Schritt
+Schritt 17000  Stufe 6x6 d<=6  Loss 0.6050  Train-Acc 0.659  0.418 s/Schritt
+== Eval 4x4 Schritt 17000: Acc 0.825 | d1:0.82 d2:0.86 d3:0.84 d4:0.85 d5:0.77 d6:0.67
+== Eval 6x6 Schritt 17000: Acc 0.607 | d1:0.66 d2:0.66 d3:0.69 d4:0.74 d5:0.64 d6:0.61 d7:0.57 d8:0.50 d9:0.44 d10:0.50
+Schritt 17050  Stufe 6x6 d<=6  Loss 0.5564  Train-Acc 0.701  0.467 s/Schritt
+Schritt 17100  Stufe 6x6 d<=6  Loss 0.5883  Train-Acc 0.673  0.398 s/Schritt
+Schritt 17150  Stufe 6x6 d<=6  Loss 0.5805  Train-Acc 0.685  0.403 s/Schritt
+Schritt 17200  Stufe 6x6 d<=6  Loss 0.5978  Train-Acc 0.663  0.408 s/Schritt
+Schritt 17250  Stufe 6x6 d<=6  Loss 0.5934  Train-Acc 0.678  0.413 s/Schritt
+Schritt 17300  Stufe 6x6 d<=6  Loss 0.5760  Train-Acc 0.685  0.408 s/Schritt
+Schritt 17350  Stufe 6x6 d<=6  Loss 0.6152  Train-Acc 0.662  0.432 s/Schritt
+Schritt 17400  Stufe 6x6 d<=6  Loss 0.6003  Train-Acc 0.668  0.422 s/Schritt
+Schritt 17450  Stufe 6x6 d<=6  Loss 0.5912  Train-Acc 0.669  0.408 s/Schritt
+Schritt 17500  Stufe 6x6 d<=6  Loss 0.5898  Train-Acc 0.678  0.418 s/Schritt
+== Eval 4x4 Schritt 17500: Acc 0.809 | d1:0.78 d2:0.87 d3:0.83 d4:0.84 d5:0.73 d6:0.68
+== Eval 6x6 Schritt 17500: Acc 0.613 | d1:0.64 d2:0.67 d3:0.68 d4:0.73 d5:0.65 d6:0.62 d7:0.60 d8:0.53 d9:0.46 d10:0.46
+Schritt 17550  Stufe 6x6 d<=6  Loss 0.5775  Train-Acc 0.692  0.477 s/Schritt
+Schritt 17600  Stufe 6x6 d<=6  Loss 0.6076  Train-Acc 0.662  0.413 s/Schritt
+Schritt 17650  Stufe 6x6 d<=6  Loss 0.6012  Train-Acc 0.674  0.422 s/Schritt
+Schritt 17700  Stufe 6x6 d<=6  Loss 0.5843  Train-Acc 0.682  0.413 s/Schritt
+Schritt 17750  Stufe 6x6 d<=6  Loss 0.5800  Train-Acc 0.679  0.394 s/Schritt
+Schritt 17800  Stufe 6x6 d<=6  Loss 0.5813  Train-Acc 0.690  0.404 s/Schritt
+Schritt 17850  Stufe 6x6 d<=6  Loss 0.5813  Train-Acc 0.680  0.408 s/Schritt
+Schritt 17900  Stufe 6x6 d<=6  Loss 0.5691  Train-Acc 0.697  0.399 s/Schritt
+Schritt 17950  Stufe 6x6 d<=6  Loss 0.5848  Train-Acc 0.679  0.408 s/Schritt
+Schritt 18000  Stufe 6x6 d<=6  Loss 0.5825  Train-Acc 0.682  0.403 s/Schritt
+== Eval 4x4 Schritt 18000: Acc 0.835 | d1:0.80 d2:0.87 d3:0.86 d4:0.85 d5:0.80 d6:0.74
+== Eval 6x6 Schritt 18000: Acc 0.604 | d1:0.60 d2:0.65 d3:0.70 d4:0.74 d5:0.66 d6:0.58 d7:0.58 d8:0.49 d9:0.45 d10:0.48
+### Schritt 18003: nächste Stufe 6x6, d_max 8 (Höchstdauer)
+Schritt 18050  Stufe 6x6 d<=8  Loss 0.5999  Train-Acc 0.656  0.482 s/Schritt
+Schritt 18100  Stufe 6x6 d<=8  Loss 0.6282  Train-Acc 0.638  0.418 s/Schritt
+Schritt 18150  Stufe 6x6 d<=8  Loss 0.6116  Train-Acc 0.651  0.409 s/Schritt
+Schritt 18200  Stufe 6x6 d<=8  Loss 0.6183  Train-Acc 0.650  0.422 s/Schritt
+Schritt 18250  Stufe 6x6 d<=8  Loss 0.5892  Train-Acc 0.669  0.389 s/Schritt
+Schritt 18300  Stufe 6x6 d<=8  Loss 0.6241  Train-Acc 0.646  0.422 s/Schritt
+Schritt 18350  Stufe 6x6 d<=8  Loss 0.6313  Train-Acc 0.640  0.427 s/Schritt
+Schritt 18400  Stufe 6x6 d<=8  Loss 0.6012  Train-Acc 0.661  0.413 s/Schritt
+Schritt 18450  Stufe 6x6 d<=8  Loss 0.6070  Train-Acc 0.649  0.413 s/Schritt
+Schritt 18500  Stufe 6x6 d<=8  Loss 0.6207  Train-Acc 0.642  0.413 s/Schritt
+== Eval 4x4 Schritt 18500: Acc 0.833 | d1:0.80 d2:0.87 d3:0.85 d4:0.89 d5:0.75 d6:0.72
+== Eval 6x6 Schritt 18500: Acc 0.603 | d1:0.63 d2:0.72 d3:0.65 d4:0.71 d5:0.64 d6:0.61 d7:0.55 d8:0.53 d9:0.43 d10:0.51
+Schritt 18550  Stufe 6x6 d<=8  Loss 0.6327  Train-Acc 0.633  0.516 s/Schritt
+Schritt 18600  Stufe 6x6 d<=8  Loss 0.6159  Train-Acc 0.643  0.413 s/Schritt
+Schritt 18650  Stufe 6x6 d<=8  Loss 0.6235  Train-Acc 0.640  0.418 s/Schritt
+Schritt 18700  Stufe 6x6 d<=8  Loss 0.5939  Train-Acc 0.665  0.389 s/Schritt
+Schritt 18750  Stufe 6x6 d<=8  Loss 0.6036  Train-Acc 0.652  0.403 s/Schritt
+Schritt 18800  Stufe 6x6 d<=8  Loss 0.6152  Train-Acc 0.654  0.413 s/Schritt
+Schritt 18850  Stufe 6x6 d<=8  Loss 0.6074  Train-Acc 0.654  0.407 s/Schritt
+Schritt 18900  Stufe 6x6 d<=8  Loss 0.5985  Train-Acc 0.658  0.398 s/Schritt
+Schritt 18950  Stufe 6x6 d<=8  Loss 0.6269  Train-Acc 0.639  0.427 s/Schritt
+Schritt 19000  Stufe 6x6 d<=8  Loss 0.6169  Train-Acc 0.644  0.408 s/Schritt
+== Eval 4x4 Schritt 19000: Acc 0.817 | d1:0.80 d2:0.87 d3:0.83 d4:0.84 d5:0.72 d6:0.70
+== Eval 6x6 Schritt 19000: Acc 0.613 | d1:0.61 d2:0.69 d3:0.66 d4:0.72 d5:0.64 d6:0.62 d7:0.62 d8:0.54 d9:0.43 d10:0.54
+Schritt 19050  Stufe 6x6 d<=8  Loss 0.6168  Train-Acc 0.645  0.497 s/Schritt
+Schritt 19100  Stufe 6x6 d<=8  Loss 0.5967  Train-Acc 0.670  0.403 s/Schritt
+Schritt 19150  Stufe 6x6 d<=8  Loss 0.6100  Train-Acc 0.659  0.412 s/Schritt
+Schritt 19200  Stufe 6x6 d<=8  Loss 0.6135  Train-Acc 0.649  0.403 s/Schritt
+Schritt 19250  Stufe 6x6 d<=8  Loss 0.6008  Train-Acc 0.661  0.403 s/Schritt
+Schritt 19300  Stufe 6x6 d<=8  Loss 0.6327  Train-Acc 0.638  0.422 s/Schritt
+Schritt 19350  Stufe 6x6 d<=8  Loss 0.6160  Train-Acc 0.645  0.418 s/Schritt
+Schritt 19400  Stufe 6x6 d<=8  Loss 0.5943  Train-Acc 0.663  0.403 s/Schritt
+Schritt 19450  Stufe 6x6 d<=8  Loss 0.6370  Train-Acc 0.630  0.432 s/Schritt
+Schritt 19500  Stufe 6x6 d<=8  Loss 0.6281  Train-Acc 0.644  0.427 s/Schritt
+== Eval 4x4 Schritt 19500: Acc 0.816 | d1:0.79 d2:0.85 d3:0.84 d4:0.85 d5:0.75 d6:0.70
+== Eval 6x6 Schritt 19500: Acc 0.591 | d1:0.61 d2:0.66 d3:0.67 d4:0.70 d5:0.63 d6:0.60 d7:0.58 d8:0.47 d9:0.40 d10:0.52
+Schritt 19550  Stufe 6x6 d<=8  Loss 0.6229  Train-Acc 0.643  0.501 s/Schritt
+Schritt 19600  Stufe 6x6 d<=8  Loss 0.6211  Train-Acc 0.644  0.413 s/Schritt
+Schritt 19650  Stufe 6x6 d<=8  Loss 0.6064  Train-Acc 0.658  0.408 s/Schritt
+Schritt 19700  Stufe 6x6 d<=8  Loss 0.5898  Train-Acc 0.665  0.394 s/Schritt
+Schritt 19750  Stufe 6x6 d<=8  Loss 0.6173  Train-Acc 0.649  0.408 s/Schritt
+Schritt 19800  Stufe 6x6 d<=8  Loss 0.5996  Train-Acc 0.660  0.403 s/Schritt
+Schritt 19850  Stufe 6x6 d<=8  Loss 0.6040  Train-Acc 0.655  0.403 s/Schritt
+Schritt 19900  Stufe 6x6 d<=8  Loss 0.6209  Train-Acc 0.645  0.423 s/Schritt
+Schritt 19950  Stufe 6x6 d<=8  Loss 0.6149  Train-Acc 0.647  0.413 s/Schritt
+Schritt 20000  Stufe 6x6 d<=8  Loss 0.5972  Train-Acc 0.667  0.388 s/Schritt
+== Eval 4x4 Schritt 20000: Acc 0.859 | d1:0.86 d2:0.90 d3:0.87 d4:0.88 d5:0.80 d6:0.73
+== Eval 6x6 Schritt 20000: Acc 0.600 | d1:0.64 d2:0.68 d3:0.65 d4:0.71 d5:0.65 d6:0.61 d7:0.58 d8:0.47 d9:0.44 d10:0.49
+Schritt 20050  Stufe 6x6 d<=8  Loss 0.6095  Train-Acc 0.654  0.501 s/Schritt
+Schritt 20100  Stufe 6x6 d<=8  Loss 0.6224  Train-Acc 0.639  0.417 s/Schritt
+Schritt 20150  Stufe 6x6 d<=8  Loss 0.6277  Train-Acc 0.636  0.413 s/Schritt
+Schritt 20200  Stufe 6x6 d<=8  Loss 0.6046  Train-Acc 0.655  0.408 s/Schritt
+Schritt 20250  Stufe 6x6 d<=8  Loss 0.5964  Train-Acc 0.652  0.386 s/Schritt
+Schritt 20300  Stufe 6x6 d<=8  Loss 0.6135  Train-Acc 0.648  0.413 s/Schritt
+Schritt 20350  Stufe 6x6 d<=8  Loss 0.5894  Train-Acc 0.667  0.394 s/Schritt
+Schritt 20400  Stufe 6x6 d<=8  Loss 0.6102  Train-Acc 0.646  0.413 s/Schritt
+Schritt 20450  Stufe 6x6 d<=8  Loss 0.6256  Train-Acc 0.645  0.413 s/Schritt
+Schritt 20500  Stufe 6x6 d<=8  Loss 0.6325  Train-Acc 0.633  0.427 s/Schritt
+== Eval 4x4 Schritt 20500: Acc 0.811 | d1:0.78 d2:0.89 d3:0.81 d4:0.83 d5:0.71 d6:0.78
+== Eval 6x6 Schritt 20500: Acc 0.596 | d1:0.63 d2:0.63 d3:0.65 d4:0.70 d5:0.64 d6:0.61 d7:0.55 d8:0.52 d9:0.49 d10:0.46
+Schritt 20550  Stufe 6x6 d<=8  Loss 0.6305  Train-Acc 0.632  0.511 s/Schritt
+Schritt 20600  Stufe 6x6 d<=8  Loss 0.6148  Train-Acc 0.655  0.417 s/Schritt
+Schritt 20650  Stufe 6x6 d<=8  Loss 0.6178  Train-Acc 0.646  0.408 s/Schritt
+Schritt 20700  Stufe 6x6 d<=8  Loss 0.5900  Train-Acc 0.667  0.394 s/Schritt
+Schritt 20750  Stufe 6x6 d<=8  Loss 0.6168  Train-Acc 0.639  0.412 s/Schritt
+Schritt 20800  Stufe 6x6 d<=8  Loss 0.6057  Train-Acc 0.661  0.403 s/Schritt
+Schritt 20850  Stufe 6x6 d<=8  Loss 0.6213  Train-Acc 0.640  0.418 s/Schritt
+Schritt 20900  Stufe 6x6 d<=8  Loss 0.6165  Train-Acc 0.642  0.413 s/Schritt
+Schritt 20950  Stufe 6x6 d<=8  Loss 0.6154  Train-Acc 0.641  0.417 s/Schritt
+Schritt 21000  Stufe 6x6 d<=8  Loss 0.6268  Train-Acc 0.644  0.422 s/Schritt
+== Eval 4x4 Schritt 21000: Acc 0.788 | d1:0.76 d2:0.84 d3:0.80 d4:0.82 d5:0.71 d6:0.68
+== Eval 6x6 Schritt 21000: Acc 0.604 | d1:0.65 d2:0.67 d3:0.66 d4:0.70 d5:0.67 d6:0.58 d7:0.55 d8:0.49 d9:0.46 d10:0.54
+Schritt 21050  Stufe 6x6 d<=8  Loss 0.6278  Train-Acc 0.638  0.506 s/Schritt
+Schritt 21100  Stufe 6x6 d<=8  Loss 0.5894  Train-Acc 0.670  0.404 s/Schritt
+Schritt 21150  Stufe 6x6 d<=8  Loss 0.6196  Train-Acc 0.651  0.427 s/Schritt
+Schritt 21200  Stufe 6x6 d<=8  Loss 0.6231  Train-Acc 0.640  0.422 s/Schritt
+Schritt 21250  Stufe 6x6 d<=8  Loss 0.5955  Train-Acc 0.667  0.399 s/Schritt
+Schritt 21300  Stufe 6x6 d<=8  Loss 0.6258  Train-Acc 0.638  0.422 s/Schritt
+Schritt 21350  Stufe 6x6 d<=8  Loss 0.6332  Train-Acc 0.636  0.427 s/Schritt
+Schritt 21400  Stufe 6x6 d<=8  Loss 0.6286  Train-Acc 0.636  0.417 s/Schritt
+Schritt 21450  Stufe 6x6 d<=8  Loss 0.6143  Train-Acc 0.645  0.408 s/Schritt
+Schritt 21500  Stufe 6x6 d<=8  Loss 0.6146  Train-Acc 0.653  0.413 s/Schritt
+== Eval 4x4 Schritt 21500: Acc 0.835 | d1:0.83 d2:0.88 d3:0.84 d4:0.87 d5:0.73 d6:0.75
+== Eval 6x6 Schritt 21500: Acc 0.603 | d1:0.65 d2:0.67 d3:0.66 d4:0.74 d5:0.64 d6:0.62 d7:0.55 d8:0.53 d9:0.43 d10:0.48
+Schritt 21550  Stufe 6x6 d<=8  Loss 0.5916  Train-Acc 0.671  0.482 s/Schritt
+Schritt 21600  Stufe 6x6 d<=8  Loss 0.6150  Train-Acc 0.646  0.413 s/Schritt
+Schritt 21650  Stufe 6x6 d<=8  Loss 0.6269  Train-Acc 0.644  0.423 s/Schritt
+Schritt 21700  Stufe 6x6 d<=8  Loss 0.6123  Train-Acc 0.646  0.413 s/Schritt
+Schritt 21750  Stufe 6x6 d<=8  Loss 0.6277  Train-Acc 0.643  0.427 s/Schritt
+Schritt 21800  Stufe 6x6 d<=8  Loss 0.6192  Train-Acc 0.641  0.422 s/Schritt
+Schritt 21850  Stufe 6x6 d<=8  Loss 0.6112  Train-Acc 0.653  0.417 s/Schritt
+Schritt 21900  Stufe 6x6 d<=8  Loss 0.6186  Train-Acc 0.648  0.413 s/Schritt
+Schritt 21950  Stufe 6x6 d<=8  Loss 0.6179  Train-Acc 0.647  0.422 s/Schritt
+Schritt 22000  Stufe 6x6 d<=8  Loss 0.6225  Train-Acc 0.640  0.422 s/Schritt
+== Eval 4x4 Schritt 22000: Acc 0.806 | d1:0.80 d2:0.88 d3:0.81 d4:0.86 d5:0.65 d6:0.67
+== Eval 6x6 Schritt 22000: Acc 0.601 | d1:0.60 d2:0.70 d3:0.66 d4:0.73 d5:0.65 d6:0.63 d7:0.54 d8:0.51 d9:0.43 d10:0.49
+Schritt 22050  Stufe 6x6 d<=8  Loss 0.6053  Train-Acc 0.658  0.502 s/Schritt
+Schritt 22100  Stufe 6x6 d<=8  Loss 0.6006  Train-Acc 0.656  0.403 s/Schritt
+Schritt 22150  Stufe 6x6 d<=8  Loss 0.6089  Train-Acc 0.650  0.413 s/Schritt
+Schritt 22200  Stufe 6x6 d<=8  Loss 0.6210  Train-Acc 0.646  0.423 s/Schritt
+Schritt 22250  Stufe 6x6 d<=8  Loss 0.6022  Train-Acc 0.662  0.413 s/Schritt
+Schritt 22300  Stufe 6x6 d<=8  Loss 0.6130  Train-Acc 0.645  0.413 s/Schritt
+Schritt 22350  Stufe 6x6 d<=8  Loss 0.5982  Train-Acc 0.663  0.408 s/Schritt
+Schritt 22400  Stufe 6x6 d<=8  Loss 0.6122  Train-Acc 0.651  0.408 s/Schritt
+Schritt 22450  Stufe 6x6 d<=8  Loss 0.6064  Train-Acc 0.656  0.408 s/Schritt
+Schritt 22500  Stufe 6x6 d<=8  Loss 0.5846  Train-Acc 0.667  0.393 s/Schritt
+== Eval 4x4 Schritt 22500: Acc 0.827 | d1:0.83 d2:0.87 d3:0.83 d4:0.87 d5:0.73 d6:0.71
+== Eval 6x6 Schritt 22500: Acc 0.603 | d1:0.62 d2:0.69 d3:0.66 d4:0.71 d5:0.64 d6:0.60 d7:0.59 d8:0.54 d9:0.42 d10:0.48
+Schritt 22550  Stufe 6x6 d<=8  Loss 0.5906  Train-Acc 0.666  0.482 s/Schritt
+Schritt 22600  Stufe 6x6 d<=8  Loss 0.6061  Train-Acc 0.663  0.417 s/Schritt
+Schritt 22650  Stufe 6x6 d<=8  Loss 0.6348  Train-Acc 0.635  0.422 s/Schritt
+Schritt 22700  Stufe 6x6 d<=8  Loss 0.5944  Train-Acc 0.662  0.403 s/Schritt
+Schritt 22750  Stufe 6x6 d<=8  Loss 0.6110  Train-Acc 0.653  0.413 s/Schritt
+Schritt 22800  Stufe 6x6 d<=8  Loss 0.6233  Train-Acc 0.641  0.418 s/Schritt
+Schritt 22850  Stufe 6x6 d<=8  Loss 0.5860  Train-Acc 0.673  0.398 s/Schritt
+Schritt 22900  Stufe 6x6 d<=8  Loss 0.6023  Train-Acc 0.660  0.408 s/Schritt
+Schritt 22950  Stufe 6x6 d<=8  Loss 0.6147  Train-Acc 0.652  0.418 s/Schritt
+Schritt 23000  Stufe 6x6 d<=8  Loss 0.5902  Train-Acc 0.672  0.408 s/Schritt
+== Eval 4x4 Schritt 23000: Acc 0.845 | d1:0.84 d2:0.89 d3:0.85 d4:0.86 d5:0.79 d6:0.74
+== Eval 6x6 Schritt 23000: Acc 0.621 | d1:0.63 d2:0.68 d3:0.68 d4:0.68 d5:0.68 d6:0.60 d7:0.63 d8:0.56 d9:0.48 d10:0.51
+Schritt 23050  Stufe 6x6 d<=8  Loss 0.5968  Train-Acc 0.666  0.496 s/Schritt
+Schritt 23100  Stufe 6x6 d<=8  Loss 0.6152  Train-Acc 0.649  0.413 s/Schritt
+Schritt 23150  Stufe 6x6 d<=8  Loss 0.5647  Train-Acc 0.690  0.389 s/Schritt
+Schritt 23200  Stufe 6x6 d<=8  Loss 0.6021  Train-Acc 0.663  0.418 s/Schritt
+Schritt 23250  Stufe 6x6 d<=8  Loss 0.6089  Train-Acc 0.655  0.413 s/Schritt
+Schritt 23300  Stufe 6x6 d<=8  Loss 0.5996  Train-Acc 0.665  0.408 s/Schritt
+Schritt 23350  Stufe 6x6 d<=8  Loss 0.5856  Train-Acc 0.671  0.403 s/Schritt
+Schritt 23400  Stufe 6x6 d<=8  Loss 0.6054  Train-Acc 0.664  0.413 s/Schritt
+Schritt 23450  Stufe 6x6 d<=8  Loss 0.6035  Train-Acc 0.663  0.413 s/Schritt
+Schritt 23500  Stufe 6x6 d<=8  Loss 0.5803  Train-Acc 0.682  0.398 s/Schritt
+== Eval 4x4 Schritt 23500: Acc 0.831 | d1:0.82 d2:0.88 d3:0.83 d4:0.86 d5:0.78 d6:0.72
+== Eval 6x6 Schritt 23500: Acc 0.640 | d1:0.66 d2:0.68 d3:0.69 d4:0.70 d5:0.69 d6:0.66 d7:0.66 d8:0.55 d9:0.49 d10:0.56
+Schritt 23550  Stufe 6x6 d<=8  Loss 0.5907  Train-Acc 0.676  0.502 s/Schritt
+Schritt 23600  Stufe 6x6 d<=8  Loss 0.5955  Train-Acc 0.672  0.418 s/Schritt
+Schritt 23650  Stufe 6x6 d<=8  Loss 0.6028  Train-Acc 0.666  0.427 s/Schritt
+Schritt 23700  Stufe 6x6 d<=8  Loss 0.5919  Train-Acc 0.678  0.418 s/Schritt
+Schritt 23750  Stufe 6x6 d<=8  Loss 0.5884  Train-Acc 0.675  0.413 s/Schritt
+Schritt 23800  Stufe 6x6 d<=8  Loss 0.5948  Train-Acc 0.674  0.423 s/Schritt
+Schritt 23850  Stufe 6x6 d<=8  Loss 0.5782  Train-Acc 0.691  0.413 s/Schritt
+Schritt 23900  Stufe 6x6 d<=8  Loss 0.5843  Train-Acc 0.682  0.408 s/Schritt
+Schritt 23950  Stufe 6x6 d<=8  Loss 0.5800  Train-Acc 0.688  0.408 s/Schritt
+Schritt 24000  Stufe 6x6 d<=8  Loss 0.5757  Train-Acc 0.688  0.398 s/Schritt
+== Eval 4x4 Schritt 24000: Acc 0.847 | d1:0.82 d2:0.87 d3:0.87 d4:0.88 d5:0.80 d6:0.77
+== Eval 6x6 Schritt 24000: Acc 0.661 | d1:0.69 d2:0.69 d3:0.69 d4:0.72 d5:0.72 d6:0.67 d7:0.69 d8:0.56 d9:0.51 d10:0.63
+Schritt 24050  Stufe 6x6 d<=8  Loss 0.5967  Train-Acc 0.674  0.510 s/Schritt
+Schritt 24100  Stufe 6x6 d<=8  Loss 0.5898  Train-Acc 0.682  0.422 s/Schritt
+Schritt 24150  Stufe 6x6 d<=8  Loss 0.5877  Train-Acc 0.676  0.432 s/Schritt
+Schritt 24200  Stufe 6x6 d<=8  Loss 0.5607  Train-Acc 0.693  0.398 s/Schritt
+Schritt 24250  Stufe 6x6 d<=8  Loss 0.5785  Train-Acc 0.685  0.413 s/Schritt
+Schritt 24300  Stufe 6x6 d<=8  Loss 0.5801  Train-Acc 0.692  0.422 s/Schritt
+Schritt 24350  Stufe 6x6 d<=8  Loss 0.5716  Train-Acc 0.690  0.404 s/Schritt
+Schritt 24400  Stufe 6x6 d<=8  Loss 0.5654  Train-Acc 0.700  0.413 s/Schritt
+Schritt 24450  Stufe 6x6 d<=8  Loss 0.5838  Train-Acc 0.687  0.423 s/Schritt
+Schritt 24500  Stufe 6x6 d<=8  Loss 0.5755  Train-Acc 0.690  0.417 s/Schritt
+== Eval 4x4 Schritt 24500: Acc 0.800 | d1:0.80 d2:0.86 d3:0.79 d4:0.83 d5:0.73 d6:0.67
+== Eval 6x6 Schritt 24500: Acc 0.652 | d1:0.65 d2:0.66 d3:0.65 d4:0.70 d5:0.71 d6:0.66 d7:0.69 d8:0.62 d9:0.54 d10:0.58
+Schritt 24550  Stufe 6x6 d<=8  Loss 0.5813  Train-Acc 0.690  0.511 s/Schritt
+Schritt 24600  Stufe 6x6 d<=8  Loss 0.5637  Train-Acc 0.703  0.418 s/Schritt
+Schritt 24650  Stufe 6x6 d<=8  Loss 0.5748  Train-Acc 0.692  0.418 s/Schritt
+Schritt 24700  Stufe 6x6 d<=8  Loss 0.5619  Train-Acc 0.690  0.403 s/Schritt
+Schritt 24750  Stufe 6x6 d<=8  Loss 0.5678  Train-Acc 0.697  0.408 s/Schritt
+Schritt 24800  Stufe 6x6 d<=8  Loss 0.5683  Train-Acc 0.697  0.423 s/Schritt
+Schritt 24850  Stufe 6x6 d<=8  Loss 0.5760  Train-Acc 0.684  0.427 s/Schritt
+Schritt 24900  Stufe 6x6 d<=8  Loss 0.5722  Train-Acc 0.695  0.417 s/Schritt
+Schritt 24950  Stufe 6x6 d<=8  Loss 0.5703  Train-Acc 0.698  0.418 s/Schritt
+Schritt 25000  Stufe 6x6 d<=8  Loss 0.5470  Train-Acc 0.715  0.398 s/Schritt
+== Eval 4x4 Schritt 25000: Acc 0.842 | d1:0.83 d2:0.86 d3:0.85 d4:0.86 d5:0.80 d6:0.77
+== Eval 6x6 Schritt 25000: Acc 0.671 | d1:0.65 d2:0.71 d3:0.66 d4:0.71 d5:0.72 d6:0.67 d7:0.72 d8:0.65 d9:0.56 d10:0.60
+Schritt 25050  Stufe 6x6 d<=8  Loss 0.5548  Train-Acc 0.708  0.496 s/Schritt
+Schritt 25100  Stufe 6x6 d<=8  Loss 0.5635  Train-Acc 0.703  0.423 s/Schritt
+Schritt 25150  Stufe 6x6 d<=8  Loss 0.5682  Train-Acc 0.694  0.418 s/Schritt
+Schritt 25200  Stufe 6x6 d<=8  Loss 0.5539  Train-Acc 0.710  0.408 s/Schritt
+Schritt 25250  Stufe 6x6 d<=8  Loss 0.5795  Train-Acc 0.690  0.418 s/Schritt
+Schritt 25300  Stufe 6x6 d<=8  Loss 0.5676  Train-Acc 0.697  0.427 s/Schritt
+Schritt 25350  Stufe 6x6 d<=8  Loss 0.5736  Train-Acc 0.693  0.417 s/Schritt
+Schritt 25400  Stufe 6x6 d<=8  Loss 0.5680  Train-Acc 0.698  0.418 s/Schritt
+Schritt 25450  Stufe 6x6 d<=8  Loss 0.5521  Train-Acc 0.713  0.414 s/Schritt
+Schritt 25500  Stufe 6x6 d<=8  Loss 0.5663  Train-Acc 0.699  0.423 s/Schritt
+== Eval 4x4 Schritt 25500: Acc 0.857 | d1:0.84 d2:0.88 d3:0.88 d4:0.88 d5:0.80 d6:0.77
+== Eval 6x6 Schritt 25500: Acc 0.680 | d1:0.67 d2:0.72 d3:0.68 d4:0.73 d5:0.74 d6:0.67 d7:0.71 d8:0.65 d9:0.59 d10:0.59
+Schritt 25550  Stufe 6x6 d<=8  Loss 0.5449  Train-Acc 0.713  0.488 s/Schritt
+Schritt 25600  Stufe 6x6 d<=8  Loss 0.5418  Train-Acc 0.716  0.404 s/Schritt
+Schritt 25650  Stufe 6x6 d<=8  Loss 0.5534  Train-Acc 0.712  0.418 s/Schritt
+Schritt 25700  Stufe 6x6 d<=8  Loss 0.5566  Train-Acc 0.704  0.418 s/Schritt
+Schritt 25750  Stufe 6x6 d<=8  Loss 0.5650  Train-Acc 0.698  0.413 s/Schritt
+Schritt 25800  Stufe 6x6 d<=8  Loss 0.5502  Train-Acc 0.722  0.418 s/Schritt
+Schritt 25850  Stufe 6x6 d<=8  Loss 0.5644  Train-Acc 0.699  0.427 s/Schritt
+Schritt 25900  Stufe 6x6 d<=8  Loss 0.5567  Train-Acc 0.702  0.413 s/Schritt
+Schritt 25950  Stufe 6x6 d<=8  Loss 0.5438  Train-Acc 0.717  0.403 s/Schritt
+Schritt 26000  Stufe 6x6 d<=8  Loss 0.5473  Train-Acc 0.712  0.413 s/Schritt
+== Eval 4x4 Schritt 26000: Acc 0.852 | d1:0.86 d2:0.88 d3:0.87 d4:0.89 d5:0.77 d6:0.69
+== Eval 6x6 Schritt 26000: Acc 0.686 | d1:0.68 d2:0.73 d3:0.67 d4:0.75 d5:0.75 d6:0.67 d7:0.70 d8:0.65 d9:0.58 d10:0.63
+Schritt 26050  Stufe 6x6 d<=8  Loss 0.5664  Train-Acc 0.696  0.501 s/Schritt
+Schritt 26100  Stufe 6x6 d<=8  Loss 0.5440  Train-Acc 0.716  0.404 s/Schritt
+Schritt 26150  Stufe 6x6 d<=8  Loss 0.5585  Train-Acc 0.698  0.423 s/Schritt
+Schritt 26200  Stufe 6x6 d<=8  Loss 0.5602  Train-Acc 0.708  0.413 s/Schritt
+Schritt 26250  Stufe 6x6 d<=8  Loss 0.5601  Train-Acc 0.701  0.422 s/Schritt
+Schritt 26300  Stufe 6x6 d<=8  Loss 0.5517  Train-Acc 0.707  0.413 s/Schritt
+Schritt 26350  Stufe 6x6 d<=8  Loss 0.5459  Train-Acc 0.715  0.418 s/Schritt
+Schritt 26400  Stufe 6x6 d<=8  Loss 0.5672  Train-Acc 0.698  0.432 s/Schritt
+Schritt 26450  Stufe 6x6 d<=8  Loss 0.5554  Train-Acc 0.708  0.422 s/Schritt
+Schritt 26500  Stufe 6x6 d<=8  Loss 0.5603  Train-Acc 0.707  0.423 s/Schritt
+== Eval 4x4 Schritt 26500: Acc 0.828 | d1:0.82 d2:0.86 d3:0.83 d4:0.88 d5:0.77 d6:0.70
+== Eval 6x6 Schritt 26500: Acc 0.685 | d1:0.66 d2:0.72 d3:0.66 d4:0.70 d5:0.74 d6:0.67 d7:0.75 d8:0.65 d9:0.60 d10:0.65
+Schritt 26550  Stufe 6x6 d<=8  Loss 0.5568  Train-Acc 0.710  0.492 s/Schritt
+Schritt 26600  Stufe 6x6 d<=8  Loss 0.5764  Train-Acc 0.689  0.432 s/Schritt
+Schritt 26650  Stufe 6x6 d<=8  Loss 0.5484  Train-Acc 0.712  0.418 s/Schritt
+Schritt 26700  Stufe 6x6 d<=8  Loss 0.5578  Train-Acc 0.703  0.413 s/Schritt
+Schritt 26750  Stufe 6x6 d<=8  Loss 0.5599  Train-Acc 0.703  0.423 s/Schritt
+Schritt 26800  Stufe 6x6 d<=8  Loss 0.5425  Train-Acc 0.716  0.403 s/Schritt
+Schritt 26850  Stufe 6x6 d<=8  Loss 0.5406  Train-Acc 0.719  0.408 s/Schritt
+Schritt 26900  Stufe 6x6 d<=8  Loss 0.5296  Train-Acc 0.721  0.403 s/Schritt
+Schritt 26950  Stufe 6x6 d<=8  Loss 0.5435  Train-Acc 0.715  0.407 s/Schritt
+Schritt 27000  Stufe 6x6 d<=8  Loss 0.5488  Train-Acc 0.715  0.423 s/Schritt
+== Eval 4x4 Schritt 27000: Acc 0.822 | d1:0.81 d2:0.86 d3:0.83 d4:0.86 d5:0.74 d6:0.72
+== Eval 6x6 Schritt 27000: Acc 0.675 | d1:0.65 d2:0.73 d3:0.67 d4:0.72 d5:0.75 d6:0.66 d7:0.68 d8:0.66 d9:0.58 d10:0.58
+Schritt 27050  Stufe 6x6 d<=8  Loss 0.5584  Train-Acc 0.705  0.507 s/Schritt
+Schritt 27100  Stufe 6x6 d<=8  Loss 0.5244  Train-Acc 0.730  0.394 s/Schritt
+Schritt 27150  Stufe 6x6 d<=8  Loss 0.5517  Train-Acc 0.714  0.423 s/Schritt
+Schritt 27200  Stufe 6x6 d<=8  Loss 0.5469  Train-Acc 0.708  0.418 s/Schritt
+Schritt 27250  Stufe 6x6 d<=8  Loss 0.5426  Train-Acc 0.718  0.404 s/Schritt
+Schritt 27300  Stufe 6x6 d<=8  Loss 0.5426  Train-Acc 0.717  0.418 s/Schritt
+Schritt 27350  Stufe 6x6 d<=8  Loss 0.5566  Train-Acc 0.700  0.418 s/Schritt
+Schritt 27400  Stufe 6x6 d<=8  Loss 0.5642  Train-Acc 0.697  0.427 s/Schritt
+Schritt 27450  Stufe 6x6 d<=8  Loss 0.5126  Train-Acc 0.744  0.394 s/Schritt
+Schritt 27500  Stufe 6x6 d<=8  Loss 0.5431  Train-Acc 0.715  0.413 s/Schritt
+== Eval 4x4 Schritt 27500: Acc 0.826 | d1:0.82 d2:0.86 d3:0.82 d4:0.86 d5:0.78 d6:0.70
+== Eval 6x6 Schritt 27500: Acc 0.695 | d1:0.68 d2:0.76 d3:0.68 d4:0.72 d5:0.75 d6:0.69 d7:0.73 d8:0.66 d9:0.60 d10:0.63
+Schritt 27550  Stufe 6x6 d<=8  Loss 0.5378  Train-Acc 0.720  0.487 s/Schritt
+Schritt 27600  Stufe 6x6 d<=8  Loss 0.5327  Train-Acc 0.721  0.413 s/Schritt
+Schritt 27650  Stufe 6x6 d<=8  Loss 0.5403  Train-Acc 0.717  0.403 s/Schritt
+Schritt 27700  Stufe 6x6 d<=8  Loss 0.5264  Train-Acc 0.725  0.404 s/Schritt
+Schritt 27750  Stufe 6x6 d<=8  Loss 0.5436  Train-Acc 0.715  0.409 s/Schritt
+Schritt 27800  Stufe 6x6 d<=8  Loss 0.5280  Train-Acc 0.729  0.389 s/Schritt
+Schritt 27850  Stufe 6x6 d<=8  Loss 0.5428  Train-Acc 0.709  0.403 s/Schritt
+Schritt 27900  Stufe 6x6 d<=8  Loss 0.5432  Train-Acc 0.717  0.413 s/Schritt
+Schritt 27950  Stufe 6x6 d<=8  Loss 0.5478  Train-Acc 0.708  0.403 s/Schritt
+Schritt 28000  Stufe 6x6 d<=8  Loss 0.5336  Train-Acc 0.717  0.418 s/Schritt
+== Eval 4x4 Schritt 28000: Acc 0.836 | d1:0.80 d2:0.86 d3:0.86 d4:0.87 d5:0.78 d6:0.73
+== Eval 6x6 Schritt 28000: Acc 0.686 | d1:0.68 d2:0.74 d3:0.66 d4:0.72 d5:0.78 d6:0.70 d7:0.68 d8:0.67 d9:0.55 d10:0.63
+Schritt 28050  Stufe 6x6 d<=8  Loss 0.5368  Train-Acc 0.721  0.506 s/Schritt
+Schritt 28100  Stufe 6x6 d<=8  Loss 0.5472  Train-Acc 0.715  0.418 s/Schritt
+Schritt 28150  Stufe 6x6 d<=8  Loss 0.5354  Train-Acc 0.721  0.417 s/Schritt
+Schritt 28200  Stufe 6x6 d<=8  Loss 0.5465  Train-Acc 0.705  0.422 s/Schritt
+Schritt 28250  Stufe 6x6 d<=8  Loss 0.5288  Train-Acc 0.723  0.394 s/Schritt
+Schritt 28300  Stufe 6x6 d<=8  Loss 0.5441  Train-Acc 0.715  0.413 s/Schritt
+Schritt 28350  Stufe 6x6 d<=8  Loss 0.5415  Train-Acc 0.724  0.418 s/Schritt
+Schritt 28400  Stufe 6x6 d<=8  Loss 0.5547  Train-Acc 0.708  0.428 s/Schritt
+Schritt 28450  Stufe 6x6 d<=8  Loss 0.5509  Train-Acc 0.709  0.427 s/Schritt
+Schritt 28500  Stufe 6x6 d<=8  Loss 0.5344  Train-Acc 0.724  0.409 s/Schritt
+== Eval 4x4 Schritt 28500: Acc 0.851 | d1:0.86 d2:0.89 d3:0.86 d4:0.89 d5:0.76 d6:0.74
+== Eval 6x6 Schritt 28500: Acc 0.677 | d1:0.68 d2:0.71 d3:0.65 d4:0.70 d5:0.74 d6:0.67 d7:0.72 d8:0.67 d9:0.57 d10:0.60
+Schritt 28550  Stufe 6x6 d<=8  Loss 0.5423  Train-Acc 0.716  0.502 s/Schritt
+Schritt 28600  Stufe 6x6 d<=8  Loss 0.5351  Train-Acc 0.719  0.418 s/Schritt
+Schritt 28650  Stufe 6x6 d<=8  Loss 0.5396  Train-Acc 0.717  0.413 s/Schritt
+Schritt 28700  Stufe 6x6 d<=8  Loss 0.5470  Train-Acc 0.717  0.418 s/Schritt
+Schritt 28750  Stufe 6x6 d<=8  Loss 0.5263  Train-Acc 0.720  0.408 s/Schritt
+Schritt 28800  Stufe 6x6 d<=8  Loss 0.5000  Train-Acc 0.747  0.379 s/Schritt
+Schritt 28850  Stufe 6x6 d<=8  Loss 0.5161  Train-Acc 0.731  0.399 s/Schritt
+Schritt 28900  Stufe 6x6 d<=8  Loss 0.5119  Train-Acc 0.733  0.388 s/Schritt
+Schritt 28950  Stufe 6x6 d<=8  Loss 0.5395  Train-Acc 0.726  0.427 s/Schritt
+Schritt 29000  Stufe 6x6 d<=8  Loss 0.5231  Train-Acc 0.734  0.399 s/Schritt
+== Eval 4x4 Schritt 29000: Acc 0.864 | d1:0.86 d2:0.89 d3:0.87 d4:0.90 d5:0.78 d6:0.78
+== Eval 6x6 Schritt 29000: Acc 0.692 | d1:0.64 d2:0.70 d3:0.67 d4:0.72 d5:0.76 d6:0.71 d7:0.71 d8:0.66 d9:0.64 d10:0.65
+Schritt 29050  Stufe 6x6 d<=8  Loss 0.5346  Train-Acc 0.718  0.497 s/Schritt
+Schritt 29100  Stufe 6x6 d<=8  Loss 0.5311  Train-Acc 0.723  0.418 s/Schritt
+Schritt 29150  Stufe 6x6 d<=8  Loss 0.5305  Train-Acc 0.728  0.418 s/Schritt
+Schritt 29200  Stufe 6x6 d<=8  Loss 0.5137  Train-Acc 0.733  0.404 s/Schritt
+Schritt 29250  Stufe 6x6 d<=8  Loss 0.5227  Train-Acc 0.735  0.403 s/Schritt
+Schritt 29300  Stufe 6x6 d<=8  Loss 0.5292  Train-Acc 0.728  0.418 s/Schritt
+Schritt 29350  Stufe 6x6 d<=8  Loss 0.5385  Train-Acc 0.722  0.413 s/Schritt
+Schritt 29400  Stufe 6x6 d<=8  Loss 0.5335  Train-Acc 0.721  0.413 s/Schritt
+Schritt 29450  Stufe 6x6 d<=8  Loss 0.5312  Train-Acc 0.723  0.413 s/Schritt
+Schritt 29500  Stufe 6x6 d<=8  Loss 0.5277  Train-Acc 0.728  0.422 s/Schritt
+== Eval 4x4 Schritt 29500: Acc 0.845 | d1:0.84 d2:0.89 d3:0.87 d4:0.87 d5:0.74 d6:0.76
+== Eval 6x6 Schritt 29500: Acc 0.673 | d1:0.66 d2:0.71 d3:0.65 d4:0.72 d5:0.71 d6:0.67 d7:0.74 d8:0.66 d9:0.55 d10:0.62
+Schritt 29550  Stufe 6x6 d<=8  Loss 0.5292  Train-Acc 0.729  0.496 s/Schritt
+Schritt 29600  Stufe 6x6 d<=8  Loss 0.5448  Train-Acc 0.720  0.422 s/Schritt
+Schritt 29650  Stufe 6x6 d<=8  Loss 0.5198  Train-Acc 0.736  0.403 s/Schritt
+Schritt 29700  Stufe 6x6 d<=8  Loss 0.5306  Train-Acc 0.724  0.418 s/Schritt
+Schritt 29750  Stufe 6x6 d<=8  Loss 0.5109  Train-Acc 0.735  0.398 s/Schritt
+Schritt 29800  Stufe 6x6 d<=8  Loss 0.5507  Train-Acc 0.710  0.432 s/Schritt
+Schritt 29850  Stufe 6x6 d<=8  Loss 0.5154  Train-Acc 0.727  0.394 s/Schritt
+Schritt 29900  Stufe 6x6 d<=8  Loss 0.5257  Train-Acc 0.725  0.418 s/Schritt
+Schritt 29950  Stufe 6x6 d<=8  Loss 0.5081  Train-Acc 0.742  0.389 s/Schritt
+Schritt 30000  Stufe 6x6 d<=8  Loss 0.5371  Train-Acc 0.724  0.427 s/Schritt
+== Eval 4x4 Schritt 30000: Acc 0.857 | d1:0.87 d2:0.89 d3:0.86 d4:0.89 d5:0.77 d6:0.77
+== Eval 6x6 Schritt 30000: Acc 0.697 | d1:0.70 d2:0.73 d3:0.69 d4:0.72 d5:0.78 d6:0.67 d7:0.69 d8:0.66 d9:0.62 d10:0.64
+wandb: 
+wandb: Run history:
+wandb:             train/acc ▂▄▅▆▆▇▇▇▆▇▇███▂▂▂▂▃▃▃▂▂▂▂▁▂▁▂▁▂▂▂▃▃▃▄▃▄▃
+wandb:            train/loss ▇▅▅▄▃▃▃▂▂▂▂▂▁▇▇▇▇▇▇▇▇▇▇█▇█▇█▇██▇█▇▇▆▆▆▆▆
+wandb: train/sek_pro_schritt ▁▁▁▁▁▃▁▁▁▁▁▆▅▆▅▆▆▆▅▆▆▆▆▆▆▆▆▆▆██▆▆▆▆▆▆▆▆▆
+wandb:           train/stufe ▁▁▁▁▁▁▁▂▂▂▅▅▅▅▅▆▆▆▆▆▇▇▇▇▇▇██████████████
+wandb:           val/4x4_acc ▁▂▂▂▂▆▇▇▇▇█████▇▇█▇▇▇▇▇▇▇▆▆▇▆▇▇▇▆▇▇▇▇▇▇▇
+wandb:            val/4x4_d1 ▁▂▂▃▅▅▇▆▅▆█▇▇▆▆▇▆▅▇▆▆▆▆▄▅▅▇▄▆▅▆▅▅▆▆▅▅▅▇▇
+wandb:            val/4x4_d2 ▁▃▅▆▇▇▆▇▇▇▇███▇▇▆█▇▆▆▆▇▆▆▆▆▇▇▇▇▆▆▆▇▆▆▆▇▇
+wandb:            val/4x4_d3 ▂▂▂▂▁▆▇▇▇█▇██████▇▇▇▇▇▇▇▇▆▆▇▆▇▆▇█▇▇▇▇▇▇▇
+wandb:            val/4x4_d4 ▁▁▂▂▇█▇████▇▇▇█▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇█▇▇███
+wandb:            val/4x4_d5 ▂▁▂▂▁▅▅▆▆▇██▇▇▇▆▇▇▇▆▆▆▇▆▆▆▆▆▇▆▆▇▇▇▇▇▆▆▇▆
+wandb:                   +13 ...
+wandb: 
+wandb: Run summary:
+wandb:             train/acc 0.72422
+wandb:            train/loss 0.53707
+wandb: train/sek_pro_schritt 0.42706
+wandb:           train/stufe 6
+wandb:           val/4x4_acc 0.857
+wandb:            val/4x4_d1 0.86686
+wandb:            val/4x4_d2 0.88941
+wandb:            val/4x4_d3 0.85921
+wandb:            val/4x4_d4 0.88861
+wandb:            val/4x4_d5 0.77366
+wandb:                   +13 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /Users/paulwarta/Documents/Universität/DeepLearningSeminar.nosync/latent-reasoning/labyrinth/wandb/offline-run-20261201_035544-pause_v3_s0
+wandb: Find logs at: ./wandb/offline-run-20261201_035544-pause_v3_s0/logs
+Config: {'name': 'ohne_v3_s0', 'modus': 'ohne', 'gedanken': 8, 'loss': 'zwei', 'groessen': {4: {'train_anzahl': 100000, 'd_train_max': 6, 'd_test_max': 6}, 6: {'train_anzahl': 200000, 'd_train_max': 8, 'd_test_max': 10}}, 'val_anzahl': 2000, 'daten_seed': 0, 'seed': 0, 'curriculum_stufen': [[4, 2], [4, 4], [4, 6], [6, 2], [6, 4], [6, 6], [6, 8]], 'stufe_schwelle': 0.9, 'stufe_fenster': 500, 'stufe_min_schritte': 500, 'stufe_max_schritte': 3000, 'alt_anteil': 0.2, 'schritte': 30000, 'batch': 128, 'lr': 0.0003, 'warmup': 500, 'weight_decay': 0.01, 'n_layer': 2, 'n_head': 8, 'n_embd': 768, 'log_alle': 50, 'eval_alle': 500, 'save_path': 'laeufe', 'wandb': True, 'wandb_project': 'labyrinth-latent'}
+Gerät: mps
+Parameter: 14.4 M
+wandb: Tracking run with wandb version 0.31.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /Users/paulwarta/Documents/Universität/DeepLearningSeminar.nosync/latent-reasoning/labyrinth/wandb/offline-run-20261201_065118-ohne_v3_s0
+wandb: View this run in the terminal with `wandb leet`
+Schritt 50  Stufe 4x4 d<=2  Loss 0.6737  Train-Acc 0.618  0.183 s/Schritt
+Schritt 100  Stufe 4x4 d<=2  Loss 0.6256  Train-Acc 0.662  0.176 s/Schritt
+Schritt 150  Stufe 4x4 d<=2  Loss 0.5880  Train-Acc 0.689  0.176 s/Schritt
+Schritt 200  Stufe 4x4 d<=2  Loss 0.5700  Train-Acc 0.706  0.176 s/Schritt
+Schritt 250  Stufe 4x4 d<=2  Loss 0.5773  Train-Acc 0.698  0.176 s/Schritt
+Schritt 300  Stufe 4x4 d<=2  Loss 0.5639  Train-Acc 0.709  0.176 s/Schritt
+Schritt 350  Stufe 4x4 d<=2  Loss 0.5618  Train-Acc 0.709  0.176 s/Schritt
+Schritt 400  Stufe 4x4 d<=2  Loss 0.5693  Train-Acc 0.706  0.176 s/Schritt
+Schritt 450  Stufe 4x4 d<=2  Loss 0.5682  Train-Acc 0.710  0.176 s/Schritt
+Schritt 500  Stufe 4x4 d<=2  Loss 0.5813  Train-Acc 0.697  0.176 s/Schritt
+== Eval 4x4 Schritt 500: Acc 0.575 | d1:0.66 d2:0.72 d3:0.59 d4:0.48 d5:0.42 d6:0.35
+== Eval 6x6 Schritt 500: Acc 0.512 | d1:0.48 d2:0.49 d3:0.50 d4:0.55 d5:0.50 d6:0.52 d7:0.50 d8:0.53 d9:0.55 d10:0.52
+Schritt 550  Stufe 4x4 d<=2  Loss 0.5615  Train-Acc 0.712  0.261 s/Schritt
+Schritt 600  Stufe 4x4 d<=2  Loss 0.5548  Train-Acc 0.714  0.176 s/Schritt
+Schritt 650  Stufe 4x4 d<=2  Loss 0.5540  Train-Acc 0.706  0.176 s/Schritt
+Schritt 700  Stufe 4x4 d<=2  Loss 0.5580  Train-Acc 0.710  0.176 s/Schritt
+Schritt 750  Stufe 4x4 d<=2  Loss 0.5459  Train-Acc 0.714  0.176 s/Schritt
+Schritt 800  Stufe 4x4 d<=2  Loss 0.5437  Train-Acc 0.717  0.176 s/Schritt
+Schritt 850  Stufe 4x4 d<=2  Loss 0.5217  Train-Acc 0.734  0.176 s/Schritt
+Schritt 900  Stufe 4x4 d<=2  Loss 0.5216  Train-Acc 0.722  0.176 s/Schritt
+Schritt 950  Stufe 4x4 d<=2  Loss 0.5149  Train-Acc 0.737  0.176 s/Schritt
+Schritt 1000  Stufe 4x4 d<=2  Loss 0.5135  Train-Acc 0.735  0.176 s/Schritt
+== Eval 4x4 Schritt 1000: Acc 0.557 | d1:0.67 d2:0.74 d3:0.52 d4:0.43 d5:0.41 d6:0.46
+== Eval 6x6 Schritt 1000: Acc 0.515 | d1:0.46 d2:0.49 d3:0.51 d4:0.54 d5:0.55 d6:0.53 d7:0.46 d8:0.53 d9:0.55 d10:0.51
+Schritt 1050  Stufe 4x4 d<=2  Loss 0.4935  Train-Acc 0.747  0.256 s/Schritt
+Schritt 1100  Stufe 4x4 d<=2  Loss 0.4903  Train-Acc 0.753  0.176 s/Schritt
+Schritt 1150  Stufe 4x4 d<=2  Loss 0.4778  Train-Acc 0.759  0.176 s/Schritt
+Schritt 1200  Stufe 4x4 d<=2  Loss 0.5021  Train-Acc 0.738  0.176 s/Schritt
+Schritt 1250  Stufe 4x4 d<=2  Loss 0.4863  Train-Acc 0.752  0.176 s/Schritt
+Schritt 1300  Stufe 4x4 d<=2  Loss 0.4782  Train-Acc 0.758  0.176 s/Schritt
+Schritt 1350  Stufe 4x4 d<=2  Loss 0.4747  Train-Acc 0.764  0.176 s/Schritt
+Schritt 1400  Stufe 4x4 d<=2  Loss 0.4595  Train-Acc 0.765  0.176 s/Schritt
+Schritt 1450  Stufe 4x4 d<=2  Loss 0.4638  Train-Acc 0.768  0.176 s/Schritt
+Schritt 1500  Stufe 4x4 d<=2  Loss 0.4671  Train-Acc 0.774  0.176 s/Schritt
+== Eval 4x4 Schritt 1500: Acc 0.608 | d1:0.75 d2:0.82 d3:0.58 d4:0.45 d5:0.41 d6:0.47
+== Eval 6x6 Schritt 1500: Acc 0.511 | d1:0.51 d2:0.46 d3:0.51 d4:0.52 d5:0.48 d6:0.58 d7:0.47 d8:0.52 d9:0.54 d10:0.52
+Schritt 1550  Stufe 4x4 d<=2  Loss 0.4378  Train-Acc 0.780  0.256 s/Schritt
+Schritt 1600  Stufe 4x4 d<=2  Loss 0.4442  Train-Acc 0.776  0.176 s/Schritt
+Schritt 1650  Stufe 4x4 d<=2  Loss 0.4382  Train-Acc 0.782  0.176 s/Schritt
+Schritt 1700  Stufe 4x4 d<=2  Loss 0.4360  Train-Acc 0.782  0.176 s/Schritt
+Schritt 1750  Stufe 4x4 d<=2  Loss 0.4371  Train-Acc 0.796  0.177 s/Schritt
+Schritt 1800  Stufe 4x4 d<=2  Loss 0.4207  Train-Acc 0.794  0.176 s/Schritt
+Schritt 1850  Stufe 4x4 d<=2  Loss 0.4233  Train-Acc 0.795  0.176 s/Schritt
+Schritt 1900  Stufe 4x4 d<=2  Loss 0.4244  Train-Acc 0.791  0.176 s/Schritt
+Schritt 1950  Stufe 4x4 d<=2  Loss 0.4168  Train-Acc 0.794  0.176 s/Schritt
+Schritt 2000  Stufe 4x4 d<=2  Loss 0.4255  Train-Acc 0.794  0.176 s/Schritt
+== Eval 4x4 Schritt 2000: Acc 0.614 | d1:0.75 d2:0.84 d3:0.55 d4:0.50 d5:0.43 d6:0.45
+== Eval 6x6 Schritt 2000: Acc 0.483 | d1:0.58 d2:0.44 d3:0.43 d4:0.51 d5:0.49 d6:0.50 d7:0.44 d8:0.49 d9:0.53 d10:0.44
+Schritt 2050  Stufe 4x4 d<=2  Loss 0.4208  Train-Acc 0.790  0.256 s/Schritt
+Schritt 2100  Stufe 4x4 d<=2  Loss 0.4238  Train-Acc 0.791  0.176 s/Schritt
+Schritt 2150  Stufe 4x4 d<=2  Loss 0.4012  Train-Acc 0.804  0.176 s/Schritt
+Schritt 2200  Stufe 4x4 d<=2  Loss 0.3896  Train-Acc 0.812  0.176 s/Schritt
+Schritt 2250  Stufe 4x4 d<=2  Loss 0.4037  Train-Acc 0.808  0.176 s/Schritt
+Schritt 2300  Stufe 4x4 d<=2  Loss 0.4044  Train-Acc 0.805  0.176 s/Schritt
+Schritt 2350  Stufe 4x4 d<=2  Loss 0.3714  Train-Acc 0.825  0.176 s/Schritt
+Schritt 2400  Stufe 4x4 d<=2  Loss 0.3879  Train-Acc 0.810  0.176 s/Schritt
+Schritt 2450  Stufe 4x4 d<=2  Loss 0.3884  Train-Acc 0.815  0.176 s/Schritt
+Schritt 2500  Stufe 4x4 d<=2  Loss 0.3838  Train-Acc 0.812  0.176 s/Schritt
+== Eval 4x4 Schritt 2500: Acc 0.645 | d1:0.81 d2:0.86 d3:0.56 d4:0.54 d5:0.47 d6:0.45
+== Eval 6x6 Schritt 2500: Acc 0.523 | d1:0.50 d2:0.50 d3:0.52 d4:0.55 d5:0.54 d6:0.55 d7:0.48 d8:0.52 d9:0.52 d10:0.53
+Schritt 2550  Stufe 4x4 d<=2  Loss 0.3835  Train-Acc 0.818  0.256 s/Schritt
+Schritt 2600  Stufe 4x4 d<=2  Loss 0.3697  Train-Acc 0.824  0.176 s/Schritt
+Schritt 2650  Stufe 4x4 d<=2  Loss 0.3737  Train-Acc 0.821  0.176 s/Schritt
+Schritt 2700  Stufe 4x4 d<=2  Loss 0.3601  Train-Acc 0.827  0.176 s/Schritt
+Schritt 2750  Stufe 4x4 d<=2  Loss 0.3654  Train-Acc 0.829  0.176 s/Schritt
+Schritt 2800  Stufe 4x4 d<=2  Loss 0.3606  Train-Acc 0.829  0.176 s/Schritt
+Schritt 2850  Stufe 4x4 d<=2  Loss 0.3519  Train-Acc 0.835  0.176 s/Schritt
+Schritt 2900  Stufe 4x4 d<=2  Loss 0.3599  Train-Acc 0.832  0.176 s/Schritt
+Schritt 2950  Stufe 4x4 d<=2  Loss 0.3651  Train-Acc 0.825  0.176 s/Schritt
+### Schritt 3000: nächste Stufe 4x4, d_max 4 (Höchstdauer)
+Schritt 3000  Stufe 4x4 d<=4  Loss 0.3474  Train-Acc 0.836  0.176 s/Schritt
+== Eval 4x4 Schritt 3000: Acc 0.647 | d1:0.81 d2:0.87 d3:0.60 d4:0.56 d5:0.38 d6:0.43
+== Eval 6x6 Schritt 3000: Acc 0.509 | d1:0.45 d2:0.50 d3:0.50 d4:0.52 d5:0.54 d6:0.49 d7:0.48 d8:0.54 d9:0.51 d10:0.56
+Schritt 3050  Stufe 4x4 d<=4  Loss 0.5088  Train-Acc 0.750  0.256 s/Schritt
+Schritt 3100  Stufe 4x4 d<=4  Loss 0.4442  Train-Acc 0.789  0.176 s/Schritt
+Schritt 3150  Stufe 4x4 d<=4  Loss 0.4307  Train-Acc 0.796  0.176 s/Schritt
+Schritt 3200  Stufe 4x4 d<=4  Loss 0.4206  Train-Acc 0.795  0.176 s/Schritt
+Schritt 3250  Stufe 4x4 d<=4  Loss 0.3962  Train-Acc 0.810  0.176 s/Schritt
+Schritt 3300  Stufe 4x4 d<=4  Loss 0.4179  Train-Acc 0.803  0.176 s/Schritt
+Schritt 3350  Stufe 4x4 d<=4  Loss 0.4052  Train-Acc 0.810  0.176 s/Schritt
+Schritt 3400  Stufe 4x4 d<=4  Loss 0.4048  Train-Acc 0.808  0.176 s/Schritt
+Schritt 3450  Stufe 4x4 d<=4  Loss 0.3832  Train-Acc 0.822  0.176 s/Schritt
+Schritt 3500  Stufe 4x4 d<=4  Loss 0.3983  Train-Acc 0.813  0.176 s/Schritt
+== Eval 4x4 Schritt 3500: Acc 0.777 | d1:0.76 d2:0.84 d3:0.81 d4:0.83 d5:0.63 d6:0.61
+== Eval 6x6 Schritt 3500: Acc 0.526 | d1:0.48 d2:0.55 d3:0.54 d4:0.55 d5:0.57 d6:0.52 d7:0.50 d8:0.46 d9:0.51 d10:0.58
+Schritt 3550  Stufe 4x4 d<=4  Loss 0.3831  Train-Acc 0.819  0.256 s/Schritt
+Schritt 3600  Stufe 4x4 d<=4  Loss 0.3667  Train-Acc 0.830  0.176 s/Schritt
+Schritt 3650  Stufe 4x4 d<=4  Loss 0.3680  Train-Acc 0.831  0.176 s/Schritt
+Schritt 3700  Stufe 4x4 d<=4  Loss 0.3674  Train-Acc 0.833  0.176 s/Schritt
+Schritt 3750  Stufe 4x4 d<=4  Loss 0.3754  Train-Acc 0.828  0.176 s/Schritt
+Schritt 3800  Stufe 4x4 d<=4  Loss 0.3609  Train-Acc 0.837  0.176 s/Schritt
+Schritt 3850  Stufe 4x4 d<=4  Loss 0.3662  Train-Acc 0.828  0.176 s/Schritt
+Schritt 3900  Stufe 4x4 d<=4  Loss 0.3624  Train-Acc 0.831  0.176 s/Schritt
+Schritt 3950  Stufe 4x4 d<=4  Loss 0.3484  Train-Acc 0.840  0.176 s/Schritt
+Schritt 4000  Stufe 4x4 d<=4  Loss 0.3339  Train-Acc 0.843  0.176 s/Schritt
+== Eval 4x4 Schritt 4000: Acc 0.790 | d1:0.80 d2:0.86 d3:0.82 d4:0.84 d5:0.62 d6:0.60
+== Eval 6x6 Schritt 4000: Acc 0.519 | d1:0.49 d2:0.53 d3:0.51 d4:0.56 d5:0.55 d6:0.51 d7:0.52 d8:0.48 d9:0.50 d10:0.53
+Schritt 4050  Stufe 4x4 d<=4  Loss 0.3562  Train-Acc 0.835  0.256 s/Schritt
+Schritt 4100  Stufe 4x4 d<=4  Loss 0.3476  Train-Acc 0.839  0.176 s/Schritt
+Schritt 4150  Stufe 4x4 d<=4  Loss 0.3376  Train-Acc 0.850  0.176 s/Schritt
+Schritt 4200  Stufe 4x4 d<=4  Loss 0.3260  Train-Acc 0.853  0.176 s/Schritt
+Schritt 4250  Stufe 4x4 d<=4  Loss 0.3289  Train-Acc 0.853  0.176 s/Schritt
+Schritt 4300  Stufe 4x4 d<=4  Loss 0.3464  Train-Acc 0.846  0.176 s/Schritt
+Schritt 4350  Stufe 4x4 d<=4  Loss 0.3387  Train-Acc 0.845  0.176 s/Schritt
+Schritt 4400  Stufe 4x4 d<=4  Loss 0.3260  Train-Acc 0.855  0.176 s/Schritt
+Schritt 4450  Stufe 4x4 d<=4  Loss 0.3226  Train-Acc 0.858  0.176 s/Schritt
+Schritt 4500  Stufe 4x4 d<=4  Loss 0.3199  Train-Acc 0.861  0.176 s/Schritt
+== Eval 4x4 Schritt 4500: Acc 0.826 | d1:0.83 d2:0.88 d3:0.85 d4:0.87 d5:0.69 d6:0.64
+== Eval 6x6 Schritt 4500: Acc 0.505 | d1:0.50 d2:0.50 d3:0.50 d4:0.53 d5:0.56 d6:0.51 d7:0.46 d8:0.53 d9:0.49 d10:0.44
+Schritt 4550  Stufe 4x4 d<=4  Loss 0.3207  Train-Acc 0.858  0.256 s/Schritt
+Schritt 4600  Stufe 4x4 d<=4  Loss 0.3167  Train-Acc 0.859  0.176 s/Schritt
+Schritt 4650  Stufe 4x4 d<=4  Loss 0.3192  Train-Acc 0.853  0.176 s/Schritt
+Schritt 4700  Stufe 4x4 d<=4  Loss 0.3145  Train-Acc 0.859  0.176 s/Schritt
+Schritt 4750  Stufe 4x4 d<=4  Loss 0.3209  Train-Acc 0.857  0.176 s/Schritt
+Schritt 4800  Stufe 4x4 d<=4  Loss 0.3206  Train-Acc 0.855  0.176 s/Schritt
+Schritt 4850  Stufe 4x4 d<=4  Loss 0.3065  Train-Acc 0.865  0.176 s/Schritt
+Schritt 4900  Stufe 4x4 d<=4  Loss 0.3073  Train-Acc 0.860  0.176 s/Schritt
+Schritt 4950  Stufe 4x4 d<=4  Loss 0.2938  Train-Acc 0.871  0.176 s/Schritt
+Schritt 5000  Stufe 4x4 d<=4  Loss 0.2956  Train-Acc 0.869  0.176 s/Schritt
+== Eval 4x4 Schritt 5000: Acc 0.837 | d1:0.83 d2:0.88 d3:0.88 d4:0.89 d5:0.69 d6:0.66
+== Eval 6x6 Schritt 5000: Acc 0.499 | d1:0.45 d2:0.49 d3:0.50 d4:0.52 d5:0.53 d6:0.53 d7:0.50 d8:0.42 d9:0.51 d10:0.51
+Schritt 5050  Stufe 4x4 d<=4  Loss 0.3255  Train-Acc 0.857  0.257 s/Schritt
+Schritt 5100  Stufe 4x4 d<=4  Loss 0.3089  Train-Acc 0.865  0.176 s/Schritt
+Schritt 5150  Stufe 4x4 d<=4  Loss 0.3085  Train-Acc 0.860  0.176 s/Schritt
+Schritt 5200  Stufe 4x4 d<=4  Loss 0.2951  Train-Acc 0.873  0.176 s/Schritt
+Schritt 5250  Stufe 4x4 d<=4  Loss 0.2898  Train-Acc 0.876  0.176 s/Schritt
+Schritt 5300  Stufe 4x4 d<=4  Loss 0.2996  Train-Acc 0.865  0.176 s/Schritt
+Schritt 5350  Stufe 4x4 d<=4  Loss 0.2985  Train-Acc 0.871  0.176 s/Schritt
+Schritt 5400  Stufe 4x4 d<=4  Loss 0.2935  Train-Acc 0.872  0.176 s/Schritt
+Schritt 5450  Stufe 4x4 d<=4  Loss 0.2933  Train-Acc 0.869  0.176 s/Schritt
+Schritt 5500  Stufe 4x4 d<=4  Loss 0.2947  Train-Acc 0.868  0.176 s/Schritt
+== Eval 4x4 Schritt 5500: Acc 0.855 | d1:0.86 d2:0.89 d3:0.88 d4:0.89 d5:0.76 d6:0.68
+== Eval 6x6 Schritt 5500: Acc 0.507 | d1:0.52 d2:0.46 d3:0.51 d4:0.52 d5:0.52 d6:0.57 d7:0.48 d8:0.43 d9:0.50 d10:0.56
+Schritt 5550  Stufe 4x4 d<=4  Loss 0.2864  Train-Acc 0.871  0.257 s/Schritt
+Schritt 5600  Stufe 4x4 d<=4  Loss 0.2952  Train-Acc 0.873  0.177 s/Schritt
+Schritt 5650  Stufe 4x4 d<=4  Loss 0.2766  Train-Acc 0.879  0.176 s/Schritt
+Schritt 5700  Stufe 4x4 d<=4  Loss 0.2824  Train-Acc 0.877  0.176 s/Schritt
+Schritt 5750  Stufe 4x4 d<=4  Loss 0.2873  Train-Acc 0.873  0.176 s/Schritt
+Schritt 5800  Stufe 4x4 d<=4  Loss 0.2842  Train-Acc 0.875  0.177 s/Schritt
+Schritt 5850  Stufe 4x4 d<=4  Loss 0.2762  Train-Acc 0.880  0.177 s/Schritt
+Schritt 5900  Stufe 4x4 d<=4  Loss 0.2889  Train-Acc 0.875  0.176 s/Schritt
+Schritt 5950  Stufe 4x4 d<=4  Loss 0.2745  Train-Acc 0.877  0.177 s/Schritt
+### Schritt 6000: nächste Stufe 4x4, d_max 6 (Höchstdauer)
+Schritt 6000  Stufe 4x4 d<=6  Loss 0.2671  Train-Acc 0.883  0.176 s/Schritt
+== Eval 4x4 Schritt 6000: Acc 0.850 | d1:0.86 d2:0.89 d3:0.89 d4:0.89 d5:0.67 d6:0.69
+== Eval 6x6 Schritt 6000: Acc 0.526 | d1:0.53 d2:0.54 d3:0.54 d4:0.54 d5:0.56 d6:0.53 d7:0.51 d8:0.48 d9:0.51 d10:0.51
+Schritt 6050  Stufe 4x4 d<=6  Loss 0.3289  Train-Acc 0.853  0.256 s/Schritt
+Schritt 6100  Stufe 4x4 d<=6  Loss 0.3255  Train-Acc 0.858  0.176 s/Schritt
+Schritt 6150  Stufe 4x4 d<=6  Loss 0.3310  Train-Acc 0.854  0.176 s/Schritt
+Schritt 6200  Stufe 4x4 d<=6  Loss 0.3089  Train-Acc 0.862  0.176 s/Schritt
+Schritt 6250  Stufe 4x4 d<=6  Loss 0.3187  Train-Acc 0.858  0.176 s/Schritt
+Schritt 6300  Stufe 4x4 d<=6  Loss 0.3180  Train-Acc 0.864  0.176 s/Schritt
+Schritt 6350  Stufe 4x4 d<=6  Loss 0.3032  Train-Acc 0.866  0.176 s/Schritt
+Schritt 6400  Stufe 4x4 d<=6  Loss 0.2933  Train-Acc 0.871  0.176 s/Schritt
+Schritt 6450  Stufe 4x4 d<=6  Loss 0.3014  Train-Acc 0.868  0.176 s/Schritt
+Schritt 6500  Stufe 4x4 d<=6  Loss 0.3050  Train-Acc 0.867  0.176 s/Schritt
+== Eval 4x4 Schritt 6500: Acc 0.855 | d1:0.84 d2:0.89 d3:0.87 d4:0.88 d5:0.78 d6:0.77
+== Eval 6x6 Schritt 6500: Acc 0.508 | d1:0.52 d2:0.51 d3:0.48 d4:0.52 d5:0.53 d6:0.57 d7:0.49 d8:0.43 d9:0.50 d10:0.52
+Schritt 6550  Stufe 4x4 d<=6  Loss 0.3006  Train-Acc 0.871  0.256 s/Schritt
+Schritt 6600  Stufe 4x4 d<=6  Loss 0.2944  Train-Acc 0.874  0.176 s/Schritt
+Schritt 6650  Stufe 4x4 d<=6  Loss 0.2872  Train-Acc 0.874  0.176 s/Schritt
+Schritt 6700  Stufe 4x4 d<=6  Loss 0.3011  Train-Acc 0.868  0.176 s/Schritt
+Schritt 6750  Stufe 4x4 d<=6  Loss 0.3149  Train-Acc 0.867  0.176 s/Schritt
+Schritt 6800  Stufe 4x4 d<=6  Loss 0.2891  Train-Acc 0.876  0.176 s/Schritt
+Schritt 6850  Stufe 4x4 d<=6  Loss 0.2923  Train-Acc 0.873  0.176 s/Schritt
+Schritt 6900  Stufe 4x4 d<=6  Loss 0.2812  Train-Acc 0.878  0.176 s/Schritt
+Schritt 6950  Stufe 4x4 d<=6  Loss 0.2809  Train-Acc 0.878  0.176 s/Schritt
+Schritt 7000  Stufe 4x4 d<=6  Loss 0.2949  Train-Acc 0.873  0.176 s/Schritt
+== Eval 4x4 Schritt 7000: Acc 0.883 | d1:0.87 d2:0.90 d3:0.89 d4:0.93 d5:0.84 d6:0.78
+== Eval 6x6 Schritt 7000: Acc 0.504 | d1:0.48 d2:0.50 d3:0.49 d4:0.52 d5:0.50 d6:0.54 d7:0.51 d8:0.48 d9:0.52 d10:0.49
+Schritt 7050  Stufe 4x4 d<=6  Loss 0.2917  Train-Acc 0.873  0.257 s/Schritt
+Schritt 7100  Stufe 4x4 d<=6  Loss 0.2801  Train-Acc 0.879  0.176 s/Schritt
+Schritt 7150  Stufe 4x4 d<=6  Loss 0.2953  Train-Acc 0.875  0.176 s/Schritt
+Schritt 7200  Stufe 4x4 d<=6  Loss 0.2708  Train-Acc 0.884  0.176 s/Schritt
+Schritt 7250  Stufe 4x4 d<=6  Loss 0.2762  Train-Acc 0.878  0.176 s/Schritt
+Schritt 7300  Stufe 4x4 d<=6  Loss 0.2764  Train-Acc 0.880  0.176 s/Schritt
+Schritt 7350  Stufe 4x4 d<=6  Loss 0.2870  Train-Acc 0.877  0.176 s/Schritt
+Schritt 7400  Stufe 4x4 d<=6  Loss 0.2883  Train-Acc 0.870  0.176 s/Schritt
+Schritt 7450  Stufe 4x4 d<=6  Loss 0.2681  Train-Acc 0.884  0.176 s/Schritt
+Schritt 7500  Stufe 4x4 d<=6  Loss 0.2699  Train-Acc 0.885  0.176 s/Schritt
+== Eval 4x4 Schritt 7500: Acc 0.896 | d1:0.91 d2:0.92 d3:0.90 d4:0.92 d5:0.86 d6:0.80
+== Eval 6x6 Schritt 7500: Acc 0.509 | d1:0.54 d2:0.50 d3:0.47 d4:0.51 d5:0.53 d6:0.54 d7:0.50 d8:0.47 d9:0.53 d10:0.53
+Schritt 7550  Stufe 4x4 d<=6  Loss 0.2662  Train-Acc 0.885  0.257 s/Schritt
+Schritt 7600  Stufe 4x4 d<=6  Loss 0.2669  Train-Acc 0.882  0.177 s/Schritt
+Schritt 7650  Stufe 4x4 d<=6  Loss 0.2715  Train-Acc 0.882  0.176 s/Schritt
+Schritt 7700  Stufe 4x4 d<=6  Loss 0.2629  Train-Acc 0.890  0.176 s/Schritt
+Schritt 7750  Stufe 4x4 d<=6  Loss 0.2749  Train-Acc 0.884  0.176 s/Schritt
+Schritt 7800  Stufe 4x4 d<=6  Loss 0.2615  Train-Acc 0.885  0.176 s/Schritt
+Schritt 7850  Stufe 4x4 d<=6  Loss 0.2649  Train-Acc 0.885  0.177 s/Schritt
+Schritt 7900  Stufe 4x4 d<=6  Loss 0.2501  Train-Acc 0.892  0.176 s/Schritt
+Schritt 7950  Stufe 4x4 d<=6  Loss 0.2600  Train-Acc 0.889  0.176 s/Schritt
+Schritt 8000  Stufe 4x4 d<=6  Loss 0.2471  Train-Acc 0.895  0.176 s/Schritt
+== Eval 4x4 Schritt 8000: Acc 0.883 | d1:0.88 d2:0.89 d3:0.88 d4:0.92 d5:0.86 d6:0.81
+== Eval 6x6 Schritt 8000: Acc 0.513 | d1:0.50 d2:0.51 d3:0.51 d4:0.55 d5:0.51 d6:0.58 d7:0.48 d8:0.45 d9:0.51 d10:0.54
+Schritt 8050  Stufe 4x4 d<=6  Loss 0.2714  Train-Acc 0.881  0.257 s/Schritt
+Schritt 8100  Stufe 4x4 d<=6  Loss 0.2589  Train-Acc 0.889  0.176 s/Schritt
+Schritt 8150  Stufe 4x4 d<=6  Loss 0.2599  Train-Acc 0.891  0.176 s/Schritt
+Schritt 8200  Stufe 4x4 d<=6  Loss 0.2689  Train-Acc 0.885  0.176 s/Schritt
+Schritt 8250  Stufe 4x4 d<=6  Loss 0.2582  Train-Acc 0.889  0.176 s/Schritt
+Schritt 8300  Stufe 4x4 d<=6  Loss 0.2464  Train-Acc 0.896  0.176 s/Schritt
+Schritt 8350  Stufe 4x4 d<=6  Loss 0.2463  Train-Acc 0.896  0.176 s/Schritt
+Schritt 8400  Stufe 4x4 d<=6  Loss 0.2398  Train-Acc 0.900  0.177 s/Schritt
+Schritt 8450  Stufe 4x4 d<=6  Loss 0.2516  Train-Acc 0.889  0.176 s/Schritt
+Schritt 8500  Stufe 4x4 d<=6  Loss 0.2449  Train-Acc 0.896  0.176 s/Schritt
+== Eval 4x4 Schritt 8500: Acc 0.896 | d1:0.91 d2:0.92 d3:0.90 d4:0.92 d5:0.84 d6:0.80
+== Eval 6x6 Schritt 8500: Acc 0.518 | d1:0.49 d2:0.51 d3:0.50 d4:0.52 d5:0.54 d6:0.55 d7:0.50 d8:0.46 d9:0.54 d10:0.54
+Schritt 8550  Stufe 4x4 d<=6  Loss 0.2483  Train-Acc 0.895  0.257 s/Schritt
+Schritt 8600  Stufe 4x4 d<=6  Loss 0.2268  Train-Acc 0.903  0.176 s/Schritt
+Schritt 8650  Stufe 4x4 d<=6  Loss 0.2409  Train-Acc 0.901  0.176 s/Schritt
+Schritt 8700  Stufe 4x4 d<=6  Loss 0.2490  Train-Acc 0.892  0.176 s/Schritt
+Schritt 8750  Stufe 4x4 d<=6  Loss 0.2387  Train-Acc 0.899  0.176 s/Schritt
+Schritt 8800  Stufe 4x4 d<=6  Loss 0.2279  Train-Acc 0.899  0.176 s/Schritt
+Schritt 8850  Stufe 4x4 d<=6  Loss 0.2431  Train-Acc 0.900  0.176 s/Schritt
+Schritt 8900  Stufe 4x4 d<=6  Loss 0.2270  Train-Acc 0.902  0.176 s/Schritt
+Schritt 8950  Stufe 4x4 d<=6  Loss 0.2438  Train-Acc 0.900  0.176 s/Schritt
+### Schritt 9000: nächste Stufe 6x6, d_max 2 (Höchstdauer)
+Schritt 9000  Stufe 6x6 d<=2  Loss 0.2310  Train-Acc 0.900  0.177 s/Schritt
+== Eval 4x4 Schritt 9000: Acc 0.914 | d1:0.90 d2:0.93 d3:0.92 d4:0.94 d5:0.88 d6:0.86
+== Eval 6x6 Schritt 9000: Acc 0.500 | d1:0.48 d2:0.51 d3:0.50 d4:0.49 d5:0.53 d6:0.54 d7:0.47 d8:0.40 d9:0.54 d10:0.54
+Schritt 9050  Stufe 6x6 d<=2  Loss 0.6123  Train-Acc 0.641  0.452 s/Schritt
+Schritt 9100  Stufe 6x6 d<=2  Loss 0.5939  Train-Acc 0.650  0.370 s/Schritt
+Schritt 9150  Stufe 6x6 d<=2  Loss 0.5758  Train-Acc 0.659  0.360 s/Schritt
+Schritt 9200  Stufe 6x6 d<=2  Loss 0.6162  Train-Acc 0.635  0.395 s/Schritt
+Schritt 9250  Stufe 6x6 d<=2  Loss 0.5928  Train-Acc 0.645  0.380 s/Schritt
+Schritt 9300  Stufe 6x6 d<=2  Loss 0.6212  Train-Acc 0.630  0.390 s/Schritt
+Schritt 9350  Stufe 6x6 d<=2  Loss 0.5750  Train-Acc 0.664  0.365 s/Schritt
+Schritt 9400  Stufe 6x6 d<=2  Loss 0.5727  Train-Acc 0.669  0.370 s/Schritt
+Schritt 9450  Stufe 6x6 d<=2  Loss 0.6054  Train-Acc 0.646  0.390 s/Schritt
+Schritt 9500  Stufe 6x6 d<=2  Loss 0.6214  Train-Acc 0.632  0.395 s/Schritt
+== Eval 4x4 Schritt 9500: Acc 0.902 | d1:0.91 d2:0.94 d3:0.89 d4:0.92 d5:0.86 d6:0.83
+== Eval 6x6 Schritt 9500: Acc 0.598 | d1:0.57 d2:0.68 d3:0.63 d4:0.71 d5:0.61 d6:0.65 d7:0.59 d8:0.52 d9:0.44 d10:0.51
+Schritt 9550  Stufe 6x6 d<=2  Loss 0.5504  Train-Acc 0.682  0.435 s/Schritt
+Schritt 9600  Stufe 6x6 d<=2  Loss 0.5894  Train-Acc 0.654  0.379 s/Schritt
+Schritt 9650  Stufe 6x6 d<=2  Loss 0.5708  Train-Acc 0.670  0.370 s/Schritt
+Schritt 9700  Stufe 6x6 d<=2  Loss 0.6030  Train-Acc 0.642  0.384 s/Schritt
+Schritt 9750  Stufe 6x6 d<=2  Loss 0.5501  Train-Acc 0.685  0.350 s/Schritt
+Schritt 9800  Stufe 6x6 d<=2  Loss 0.6025  Train-Acc 0.639  0.385 s/Schritt
+Schritt 9850  Stufe 6x6 d<=2  Loss 0.6234  Train-Acc 0.630  0.405 s/Schritt
+Schritt 9900  Stufe 6x6 d<=2  Loss 0.5537  Train-Acc 0.682  0.360 s/Schritt
+Schritt 9950  Stufe 6x6 d<=2  Loss 0.5847  Train-Acc 0.662  0.375 s/Schritt
+Schritt 10000  Stufe 6x6 d<=2  Loss 0.5456  Train-Acc 0.690  0.360 s/Schritt
+== Eval 4x4 Schritt 10000: Acc 0.856 | d1:0.87 d2:0.89 d3:0.86 d4:0.88 d5:0.77 d6:0.75
+== Eval 6x6 Schritt 10000: Acc 0.566 | d1:0.56 d2:0.63 d3:0.63 d4:0.61 d5:0.58 d6:0.56 d7:0.54 d8:0.53 d9:0.47 d10:0.49
+Schritt 10050  Stufe 6x6 d<=2  Loss 0.5901  Train-Acc 0.655  0.449 s/Schritt
+Schritt 10100  Stufe 6x6 d<=2  Loss 0.5945  Train-Acc 0.651  0.379 s/Schritt
+Schritt 10150  Stufe 6x6 d<=2  Loss 0.6055  Train-Acc 0.647  0.389 s/Schritt
+Schritt 10200  Stufe 6x6 d<=2  Loss 0.6073  Train-Acc 0.646  0.384 s/Schritt
+Schritt 10250  Stufe 6x6 d<=2  Loss 0.5783  Train-Acc 0.673  0.374 s/Schritt
+Schritt 10300  Stufe 6x6 d<=2  Loss 0.6216  Train-Acc 0.634  0.399 s/Schritt
+Schritt 10350  Stufe 6x6 d<=2  Loss 0.6060  Train-Acc 0.646  0.394 s/Schritt
+Schritt 10400  Stufe 6x6 d<=2  Loss 0.5672  Train-Acc 0.677  0.369 s/Schritt
+Schritt 10450  Stufe 6x6 d<=2  Loss 0.5337  Train-Acc 0.698  0.345 s/Schritt
+Schritt 10500  Stufe 6x6 d<=2  Loss 0.5958  Train-Acc 0.652  0.379 s/Schritt
+== Eval 4x4 Schritt 10500: Acc 0.849 | d1:0.84 d2:0.87 d3:0.88 d4:0.88 d5:0.77 d6:0.76
+== Eval 6x6 Schritt 10500: Acc 0.576 | d1:0.50 d2:0.63 d3:0.62 d4:0.65 d5:0.60 d6:0.59 d7:0.55 d8:0.54 d9:0.49 d10:0.52
+Schritt 10550  Stufe 6x6 d<=2  Loss 0.5694  Train-Acc 0.677  0.450 s/Schritt
+Schritt 10600  Stufe 6x6 d<=2  Loss 0.6013  Train-Acc 0.657  0.389 s/Schritt
+Schritt 10650  Stufe 6x6 d<=2  Loss 0.6088  Train-Acc 0.647  0.394 s/Schritt
+Schritt 10700  Stufe 6x6 d<=2  Loss 0.5923  Train-Acc 0.657  0.379 s/Schritt
+Schritt 10750  Stufe 6x6 d<=2  Loss 0.5638  Train-Acc 0.680  0.364 s/Schritt
+Schritt 10800  Stufe 6x6 d<=2  Loss 0.5619  Train-Acc 0.680  0.354 s/Schritt
+Schritt 10850  Stufe 6x6 d<=2  Loss 0.5698  Train-Acc 0.677  0.364 s/Schritt
+Schritt 10900  Stufe 6x6 d<=2  Loss 0.5119  Train-Acc 0.719  0.330 s/Schritt
+Schritt 10950  Stufe 6x6 d<=2  Loss 0.6017  Train-Acc 0.644  0.384 s/Schritt
+Schritt 11000  Stufe 6x6 d<=2  Loss 0.5712  Train-Acc 0.676  0.365 s/Schritt
+== Eval 4x4 Schritt 11000: Acc 0.874 | d1:0.86 d2:0.91 d3:0.89 d4:0.91 d5:0.79 d6:0.78
+== Eval 6x6 Schritt 11000: Acc 0.578 | d1:0.55 d2:0.66 d3:0.63 d4:0.64 d5:0.59 d6:0.57 d7:0.56 d8:0.51 d9:0.48 d10:0.57
+Schritt 11050  Stufe 6x6 d<=2  Loss 0.5861  Train-Acc 0.666  0.460 s/Schritt
+Schritt 11100  Stufe 6x6 d<=2  Loss 0.5910  Train-Acc 0.657  0.379 s/Schritt
+Schritt 11150  Stufe 6x6 d<=2  Loss 0.5785  Train-Acc 0.674  0.364 s/Schritt
+Schritt 11200  Stufe 6x6 d<=2  Loss 0.5941  Train-Acc 0.655  0.384 s/Schritt
+Schritt 11250  Stufe 6x6 d<=2  Loss 0.5781  Train-Acc 0.676  0.364 s/Schritt
+Schritt 11300  Stufe 6x6 d<=2  Loss 0.5608  Train-Acc 0.680  0.365 s/Schritt
+Schritt 11350  Stufe 6x6 d<=2  Loss 0.5897  Train-Acc 0.666  0.375 s/Schritt
+Schritt 11400  Stufe 6x6 d<=2  Loss 0.5817  Train-Acc 0.671  0.380 s/Schritt
+Schritt 11450  Stufe 6x6 d<=2  Loss 0.5277  Train-Acc 0.706  0.345 s/Schritt
+Schritt 11500  Stufe 6x6 d<=2  Loss 0.6320  Train-Acc 0.638  0.405 s/Schritt
+== Eval 4x4 Schritt 11500: Acc 0.860 | d1:0.88 d2:0.89 d3:0.88 d4:0.88 d5:0.77 d6:0.73
+== Eval 6x6 Schritt 11500: Acc 0.583 | d1:0.59 d2:0.63 d3:0.63 d4:0.66 d5:0.61 d6:0.60 d7:0.55 d8:0.52 d9:0.47 d10:0.51
+Schritt 11550  Stufe 6x6 d<=2  Loss 0.5754  Train-Acc 0.676  0.445 s/Schritt
+Schritt 11600  Stufe 6x6 d<=2  Loss 0.6092  Train-Acc 0.648  0.399 s/Schritt
+Schritt 11650  Stufe 6x6 d<=2  Loss 0.5550  Train-Acc 0.688  0.354 s/Schritt
+Schritt 11700  Stufe 6x6 d<=2  Loss 0.5932  Train-Acc 0.668  0.389 s/Schritt
+Schritt 11750  Stufe 6x6 d<=2  Loss 0.5939  Train-Acc 0.660  0.394 s/Schritt
+Schritt 11800  Stufe 6x6 d<=2  Loss 0.5887  Train-Acc 0.664  0.384 s/Schritt
+Schritt 11850  Stufe 6x6 d<=2  Loss 0.5925  Train-Acc 0.676  0.384 s/Schritt
+Schritt 11900  Stufe 6x6 d<=2  Loss 0.5751  Train-Acc 0.677  0.379 s/Schritt
+Schritt 11950  Stufe 6x6 d<=2  Loss 0.5766  Train-Acc 0.687  0.374 s/Schritt
+Schritt 12000  Stufe 6x6 d<=2  Loss 0.5715  Train-Acc 0.679  0.364 s/Schritt
+== Eval 4x4 Schritt 12000: Acc 0.853 | d1:0.86 d2:0.87 d3:0.88 d4:0.90 d5:0.74 d6:0.73
+== Eval 6x6 Schritt 12000: Acc 0.580 | d1:0.55 d2:0.65 d3:0.65 d4:0.66 d5:0.62 d6:0.54 d7:0.58 d8:0.51 d9:0.45 d10:0.51
+### Schritt 12001: nächste Stufe 6x6, d_max 4 (Höchstdauer)
+Schritt 12050  Stufe 6x6 d<=4  Loss 0.5878  Train-Acc 0.685  0.460 s/Schritt
+Schritt 12100  Stufe 6x6 d<=4  Loss 0.5544  Train-Acc 0.698  0.369 s/Schritt
+Schritt 12150  Stufe 6x6 d<=4  Loss 0.6055  Train-Acc 0.665  0.399 s/Schritt
+Schritt 12200  Stufe 6x6 d<=4  Loss 0.5661  Train-Acc 0.690  0.379 s/Schritt
+Schritt 12250  Stufe 6x6 d<=4  Loss 0.5833  Train-Acc 0.675  0.384 s/Schritt
+Schritt 12300  Stufe 6x6 d<=4  Loss 0.5827  Train-Acc 0.675  0.384 s/Schritt
+Schritt 12350  Stufe 6x6 d<=4  Loss 0.5978  Train-Acc 0.666  0.394 s/Schritt
+Schritt 12400  Stufe 6x6 d<=4  Loss 0.5845  Train-Acc 0.678  0.379 s/Schritt
+Schritt 12450  Stufe 6x6 d<=4  Loss 0.5572  Train-Acc 0.698  0.370 s/Schritt
+Schritt 12500  Stufe 6x6 d<=4  Loss 0.5814  Train-Acc 0.682  0.389 s/Schritt
+== Eval 4x4 Schritt 12500: Acc 0.807 | d1:0.82 d2:0.85 d3:0.82 d4:0.81 d5:0.73 d6:0.70
+== Eval 6x6 Schritt 12500: Acc 0.593 | d1:0.59 d2:0.63 d3:0.63 d4:0.67 d5:0.60 d6:0.60 d7:0.57 d8:0.53 d9:0.52 d10:0.56
+Schritt 12550  Stufe 6x6 d<=4  Loss 0.5782  Train-Acc 0.676  0.460 s/Schritt
+Schritt 12600  Stufe 6x6 d<=4  Loss 0.5594  Train-Acc 0.692  0.375 s/Schritt
+Schritt 12650  Stufe 6x6 d<=4  Loss 0.5672  Train-Acc 0.693  0.375 s/Schritt
+Schritt 12700  Stufe 6x6 d<=4  Loss 0.5653  Train-Acc 0.692  0.365 s/Schritt
+Schritt 12750  Stufe 6x6 d<=4  Loss 0.5803  Train-Acc 0.683  0.375 s/Schritt
+Schritt 12800  Stufe 6x6 d<=4  Loss 0.5920  Train-Acc 0.674  0.396 s/Schritt
+Schritt 12850  Stufe 6x6 d<=4  Loss 0.5832  Train-Acc 0.682  0.384 s/Schritt
+Schritt 12900  Stufe 6x6 d<=4  Loss 0.5831  Train-Acc 0.675  0.394 s/Schritt
+Schritt 12950  Stufe 6x6 d<=4  Loss 0.5812  Train-Acc 0.680  0.394 s/Schritt
+Schritt 13000  Stufe 6x6 d<=4  Loss 0.5851  Train-Acc 0.678  0.380 s/Schritt
+== Eval 4x4 Schritt 13000: Acc 0.793 | d1:0.80 d2:0.81 d3:0.82 d4:0.83 d5:0.69 d6:0.69
+== Eval 6x6 Schritt 13000: Acc 0.601 | d1:0.58 d2:0.66 d3:0.67 d4:0.74 d5:0.60 d6:0.56 d7:0.61 d8:0.54 d9:0.48 d10:0.48
+Schritt 13050  Stufe 6x6 d<=4  Loss 0.5905  Train-Acc 0.679  0.464 s/Schritt
+Schritt 13100  Stufe 6x6 d<=4  Loss 0.5948  Train-Acc 0.673  0.394 s/Schritt
+Schritt 13150  Stufe 6x6 d<=4  Loss 0.5797  Train-Acc 0.680  0.389 s/Schritt
+Schritt 13200  Stufe 6x6 d<=4  Loss 0.5391  Train-Acc 0.713  0.359 s/Schritt
+Schritt 13250  Stufe 6x6 d<=4  Loss 0.5951  Train-Acc 0.677  0.399 s/Schritt
+Schritt 13300  Stufe 6x6 d<=4  Loss 0.5871  Train-Acc 0.678  0.389 s/Schritt
+Schritt 13350  Stufe 6x6 d<=4  Loss 0.5930  Train-Acc 0.679  0.404 s/Schritt
+Schritt 13400  Stufe 6x6 d<=4  Loss 0.5754  Train-Acc 0.680  0.384 s/Schritt
+Schritt 13450  Stufe 6x6 d<=4  Loss 0.5757  Train-Acc 0.679  0.389 s/Schritt
+Schritt 13500  Stufe 6x6 d<=4  Loss 0.5920  Train-Acc 0.681  0.399 s/Schritt
+== Eval 4x4 Schritt 13500: Acc 0.851 | d1:0.83 d2:0.89 d3:0.86 d4:0.88 d5:0.79 d6:0.75
+== Eval 6x6 Schritt 13500: Acc 0.602 | d1:0.60 d2:0.69 d3:0.70 d4:0.71 d5:0.64 d6:0.60 d7:0.51 d8:0.52 d9:0.48 d10:0.49
+Schritt 13550  Stufe 6x6 d<=4  Loss 0.5643  Train-Acc 0.691  0.470 s/Schritt
+Schritt 13600  Stufe 6x6 d<=4  Loss 0.5838  Train-Acc 0.678  0.389 s/Schritt
+Schritt 13650  Stufe 6x6 d<=4  Loss 0.5656  Train-Acc 0.690  0.379 s/Schritt
+Schritt 13700  Stufe 6x6 d<=4  Loss 0.5828  Train-Acc 0.680  0.394 s/Schritt
+Schritt 13750  Stufe 6x6 d<=4  Loss 0.5616  Train-Acc 0.700  0.379 s/Schritt
+Schritt 13800  Stufe 6x6 d<=4  Loss 0.5822  Train-Acc 0.679  0.404 s/Schritt
+Schritt 13850  Stufe 6x6 d<=4  Loss 0.5645  Train-Acc 0.699  0.384 s/Schritt
+Schritt 13900  Stufe 6x6 d<=4  Loss 0.5640  Train-Acc 0.690  0.384 s/Schritt
+Schritt 13950  Stufe 6x6 d<=4  Loss 0.5373  Train-Acc 0.713  0.359 s/Schritt
+Schritt 14000  Stufe 6x6 d<=4  Loss 0.5538  Train-Acc 0.698  0.379 s/Schritt
+== Eval 4x4 Schritt 14000: Acc 0.856 | d1:0.88 d2:0.90 d3:0.83 d4:0.89 d5:0.79 d6:0.76
+== Eval 6x6 Schritt 14000: Acc 0.602 | d1:0.63 d2:0.69 d3:0.70 d4:0.71 d5:0.64 d6:0.57 d7:0.54 d8:0.48 d9:0.48 d10:0.50
+Schritt 14050  Stufe 6x6 d<=4  Loss 0.5154  Train-Acc 0.726  0.435 s/Schritt
+Schritt 14100  Stufe 6x6 d<=4  Loss 0.5537  Train-Acc 0.704  0.389 s/Schritt
+Schritt 14150  Stufe 6x6 d<=4  Loss 0.5595  Train-Acc 0.692  0.389 s/Schritt
+Schritt 14200  Stufe 6x6 d<=4  Loss 0.5763  Train-Acc 0.686  0.394 s/Schritt
+Schritt 14250  Stufe 6x6 d<=4  Loss 0.5732  Train-Acc 0.686  0.399 s/Schritt
+Schritt 14300  Stufe 6x6 d<=4  Loss 0.5510  Train-Acc 0.699  0.379 s/Schritt
+Schritt 14350  Stufe 6x6 d<=4  Loss 0.5750  Train-Acc 0.687  0.384 s/Schritt
+Schritt 14400  Stufe 6x6 d<=4  Loss 0.5767  Train-Acc 0.687  0.404 s/Schritt
+Schritt 14450  Stufe 6x6 d<=4  Loss 0.5317  Train-Acc 0.719  0.360 s/Schritt
+Schritt 14500  Stufe 6x6 d<=4  Loss 0.5562  Train-Acc 0.700  0.404 s/Schritt
+== Eval 4x4 Schritt 14500: Acc 0.867 | d1:0.86 d2:0.89 d3:0.87 d4:0.91 d5:0.81 d6:0.77
+== Eval 6x6 Schritt 14500: Acc 0.598 | d1:0.61 d2:0.67 d3:0.71 d4:0.72 d5:0.64 d6:0.57 d7:0.56 d8:0.46 d9:0.44 d10:0.49
+Schritt 14550  Stufe 6x6 d<=4  Loss 0.5571  Train-Acc 0.702  0.470 s/Schritt
+Schritt 14600  Stufe 6x6 d<=4  Loss 0.5611  Train-Acc 0.701  0.384 s/Schritt
+Schritt 14650  Stufe 6x6 d<=4  Loss 0.5473  Train-Acc 0.703  0.379 s/Schritt
+Schritt 14700  Stufe 6x6 d<=4  Loss 0.5326  Train-Acc 0.711  0.375 s/Schritt
+Schritt 14750  Stufe 6x6 d<=4  Loss 0.5494  Train-Acc 0.699  0.384 s/Schritt
+Schritt 14800  Stufe 6x6 d<=4  Loss 0.5462  Train-Acc 0.710  0.379 s/Schritt
+Schritt 14850  Stufe 6x6 d<=4  Loss 0.5529  Train-Acc 0.693  0.390 s/Schritt
+Schritt 14900  Stufe 6x6 d<=4  Loss 0.5419  Train-Acc 0.709  0.385 s/Schritt
+Schritt 14950  Stufe 6x6 d<=4  Loss 0.5712  Train-Acc 0.684  0.389 s/Schritt
+Schritt 15000  Stufe 6x6 d<=4  Loss 0.5249  Train-Acc 0.716  0.360 s/Schritt
+== Eval 4x4 Schritt 15000: Acc 0.866 | d1:0.86 d2:0.92 d3:0.87 d4:0.89 d5:0.77 d6:0.80
+== Eval 6x6 Schritt 15000: Acc 0.614 | d1:0.65 d2:0.71 d3:0.70 d4:0.74 d5:0.63 d6:0.61 d7:0.60 d8:0.49 d9:0.44 d10:0.50
+### Schritt 15002: nächste Stufe 6x6, d_max 6 (Höchstdauer)
+Schritt 15050  Stufe 6x6 d<=6  Loss 0.5811  Train-Acc 0.680  0.465 s/Schritt
+Schritt 15100  Stufe 6x6 d<=6  Loss 0.5851  Train-Acc 0.675  0.395 s/Schritt
+Schritt 15150  Stufe 6x6 d<=6  Loss 0.5878  Train-Acc 0.674  0.400 s/Schritt
+Schritt 15200  Stufe 6x6 d<=6  Loss 0.5918  Train-Acc 0.671  0.405 s/Schritt
+Schritt 15250  Stufe 6x6 d<=6  Loss 0.5901  Train-Acc 0.672  0.395 s/Schritt
+Schritt 15300  Stufe 6x6 d<=6  Loss 0.5931  Train-Acc 0.666  0.395 s/Schritt
+Schritt 15350  Stufe 6x6 d<=6  Loss 0.5829  Train-Acc 0.676  0.405 s/Schritt
+Schritt 15400  Stufe 6x6 d<=6  Loss 0.5365  Train-Acc 0.713  0.370 s/Schritt
+Schritt 15450  Stufe 6x6 d<=6  Loss 0.5621  Train-Acc 0.698  0.380 s/Schritt
+Schritt 15500  Stufe 6x6 d<=6  Loss 0.5781  Train-Acc 0.683  0.400 s/Schritt
+== Eval 4x4 Schritt 15500: Acc 0.813 | d1:0.83 d2:0.84 d3:0.84 d4:0.82 d5:0.73 d6:0.72
+== Eval 6x6 Schritt 15500: Acc 0.620 | d1:0.63 d2:0.68 d3:0.67 d4:0.74 d5:0.67 d6:0.66 d7:0.60 d8:0.50 d9:0.46 d10:0.50
+Schritt 15550  Stufe 6x6 d<=6  Loss 0.5634  Train-Acc 0.695  0.461 s/Schritt
+Schritt 15600  Stufe 6x6 d<=6  Loss 0.5610  Train-Acc 0.697  0.385 s/Schritt
+Schritt 15650  Stufe 6x6 d<=6  Loss 0.5864  Train-Acc 0.680  0.405 s/Schritt
+Schritt 15700  Stufe 6x6 d<=6  Loss 0.5747  Train-Acc 0.690  0.410 s/Schritt
+Schritt 15750  Stufe 6x6 d<=6  Loss 0.5826  Train-Acc 0.683  0.405 s/Schritt
+Schritt 15800  Stufe 6x6 d<=6  Loss 0.5808  Train-Acc 0.685  0.405 s/Schritt
+Schritt 15850  Stufe 6x6 d<=6  Loss 0.5769  Train-Acc 0.682  0.400 s/Schritt
+Schritt 15900  Stufe 6x6 d<=6  Loss 0.5769  Train-Acc 0.690  0.400 s/Schritt
+Schritt 15950  Stufe 6x6 d<=6  Loss 0.5838  Train-Acc 0.685  0.405 s/Schritt
+Schritt 16000  Stufe 6x6 d<=6  Loss 0.5763  Train-Acc 0.682  0.415 s/Schritt
+== Eval 4x4 Schritt 16000: Acc 0.731 | d1:0.80 d2:0.74 d3:0.75 d4:0.73 d5:0.65 d6:0.59
+== Eval 6x6 Schritt 16000: Acc 0.642 | d1:0.66 d2:0.68 d3:0.69 d4:0.74 d5:0.72 d6:0.64 d7:0.64 d8:0.54 d9:0.50 d10:0.52
+Schritt 16050  Stufe 6x6 d<=6  Loss 0.5746  Train-Acc 0.698  0.476 s/Schritt
+Schritt 16100  Stufe 6x6 d<=6  Loss 0.5668  Train-Acc 0.701  0.390 s/Schritt
+Schritt 16150  Stufe 6x6 d<=6  Loss 0.5496  Train-Acc 0.713  0.385 s/Schritt
+Schritt 16200  Stufe 6x6 d<=6  Loss 0.5692  Train-Acc 0.699  0.409 s/Schritt
+Schritt 16250  Stufe 6x6 d<=6  Loss 0.5675  Train-Acc 0.698  0.400 s/Schritt
+Schritt 16300  Stufe 6x6 d<=6  Loss 0.5553  Train-Acc 0.701  0.380 s/Schritt
+Schritt 16350  Stufe 6x6 d<=6  Loss 0.5570  Train-Acc 0.708  0.385 s/Schritt
+Schritt 16400  Stufe 6x6 d<=6  Loss 0.5596  Train-Acc 0.700  0.390 s/Schritt
+Schritt 16450  Stufe 6x6 d<=6  Loss 0.5513  Train-Acc 0.710  0.389 s/Schritt
+Schritt 16500  Stufe 6x6 d<=6  Loss 0.5649  Train-Acc 0.701  0.389 s/Schritt
+== Eval 4x4 Schritt 16500: Acc 0.840 | d1:0.84 d2:0.88 d3:0.84 d4:0.88 d5:0.77 d6:0.71
+== Eval 6x6 Schritt 16500: Acc 0.654 | d1:0.65 d2:0.70 d3:0.69 d4:0.71 d5:0.73 d6:0.65 d7:0.68 d8:0.59 d9:0.50 d10:0.56
+Schritt 16550  Stufe 6x6 d<=6  Loss 0.5622  Train-Acc 0.698  0.484 s/Schritt
+Schritt 16600  Stufe 6x6 d<=6  Loss 0.5644  Train-Acc 0.707  0.399 s/Schritt
+Schritt 16650  Stufe 6x6 d<=6  Loss 0.5506  Train-Acc 0.709  0.399 s/Schritt
+Schritt 16700  Stufe 6x6 d<=6  Loss 0.5665  Train-Acc 0.695  0.399 s/Schritt
+Schritt 16750  Stufe 6x6 d<=6  Loss 0.5538  Train-Acc 0.706  0.389 s/Schritt
+Schritt 16800  Stufe 6x6 d<=6  Loss 0.5251  Train-Acc 0.730  0.374 s/Schritt
+Schritt 16850  Stufe 6x6 d<=6  Loss 0.5665  Train-Acc 0.703  0.404 s/Schritt
+Schritt 16900  Stufe 6x6 d<=6  Loss 0.5447  Train-Acc 0.710  0.385 s/Schritt
+Schritt 16950  Stufe 6x6 d<=6  Loss 0.5518  Train-Acc 0.713  0.399 s/Schritt
+Schritt 17000  Stufe 6x6 d<=6  Loss 0.5691  Train-Acc 0.683  0.404 s/Schritt
+== Eval 4x4 Schritt 17000: Acc 0.852 | d1:0.84 d2:0.88 d3:0.86 d4:0.87 d5:0.79 d6:0.78
+== Eval 6x6 Schritt 17000: Acc 0.646 | d1:0.65 d2:0.68 d3:0.66 d4:0.70 d5:0.73 d6:0.68 d7:0.68 d8:0.56 d9:0.52 d10:0.50
+Schritt 17050  Stufe 6x6 d<=6  Loss 0.5259  Train-Acc 0.730  0.450 s/Schritt
+Schritt 17100  Stufe 6x6 d<=6  Loss 0.5508  Train-Acc 0.716  0.384 s/Schritt
+Schritt 17150  Stufe 6x6 d<=6  Loss 0.5513  Train-Acc 0.708  0.389 s/Schritt
+Schritt 17200  Stufe 6x6 d<=6  Loss 0.5633  Train-Acc 0.696  0.394 s/Schritt
+Schritt 17250  Stufe 6x6 d<=6  Loss 0.5527  Train-Acc 0.711  0.399 s/Schritt
+Schritt 17300  Stufe 6x6 d<=6  Loss 0.5492  Train-Acc 0.709  0.394 s/Schritt
+Schritt 17350  Stufe 6x6 d<=6  Loss 0.5716  Train-Acc 0.697  0.419 s/Schritt
+Schritt 17400  Stufe 6x6 d<=6  Loss 0.5594  Train-Acc 0.713  0.409 s/Schritt
+Schritt 17450  Stufe 6x6 d<=6  Loss 0.5486  Train-Acc 0.710  0.394 s/Schritt
+Schritt 17500  Stufe 6x6 d<=6  Loss 0.5569  Train-Acc 0.703  0.404 s/Schritt
+== Eval 4x4 Schritt 17500: Acc 0.804 | d1:0.78 d2:0.87 d3:0.80 d4:0.83 d5:0.74 d6:0.70
+== Eval 6x6 Schritt 17500: Acc 0.647 | d1:0.65 d2:0.68 d3:0.67 d4:0.74 d5:0.70 d6:0.69 d7:0.66 d8:0.55 d9:0.49 d10:0.57
+Schritt 17550  Stufe 6x6 d<=6  Loss 0.5409  Train-Acc 0.719  0.460 s/Schritt
+Schritt 17600  Stufe 6x6 d<=6  Loss 0.5590  Train-Acc 0.698  0.399 s/Schritt
+Schritt 17650  Stufe 6x6 d<=6  Loss 0.5684  Train-Acc 0.699  0.409 s/Schritt
+Schritt 17700  Stufe 6x6 d<=6  Loss 0.5425  Train-Acc 0.715  0.399 s/Schritt
+Schritt 17750  Stufe 6x6 d<=6  Loss 0.5384  Train-Acc 0.712  0.380 s/Schritt
+Schritt 17800  Stufe 6x6 d<=6  Loss 0.5389  Train-Acc 0.724  0.389 s/Schritt
+Schritt 17850  Stufe 6x6 d<=6  Loss 0.5392  Train-Acc 0.713  0.394 s/Schritt
+Schritt 17900  Stufe 6x6 d<=6  Loss 0.5212  Train-Acc 0.727  0.384 s/Schritt
+Schritt 17950  Stufe 6x6 d<=6  Loss 0.5469  Train-Acc 0.708  0.394 s/Schritt
+Schritt 18000  Stufe 6x6 d<=6  Loss 0.5406  Train-Acc 0.717  0.389 s/Schritt
+== Eval 4x4 Schritt 18000: Acc 0.859 | d1:0.83 d2:0.90 d3:0.87 d4:0.89 d5:0.77 d6:0.80
+== Eval 6x6 Schritt 18000: Acc 0.667 | d1:0.63 d2:0.66 d3:0.66 d4:0.74 d5:0.75 d6:0.71 d7:0.68 d8:0.61 d9:0.56 d10:0.58
+### Schritt 18003: nächste Stufe 6x6, d_max 8 (Höchstdauer)
+Schritt 18050  Stufe 6x6 d<=8  Loss 0.5480  Train-Acc 0.704  0.465 s/Schritt
+Schritt 18100  Stufe 6x6 d<=8  Loss 0.5731  Train-Acc 0.697  0.404 s/Schritt
+Schritt 18150  Stufe 6x6 d<=8  Loss 0.5574  Train-Acc 0.706  0.394 s/Schritt
+Schritt 18200  Stufe 6x6 d<=8  Loss 0.5742  Train-Acc 0.694  0.409 s/Schritt
+Schritt 18250  Stufe 6x6 d<=8  Loss 0.5374  Train-Acc 0.722  0.374 s/Schritt
+Schritt 18300  Stufe 6x6 d<=8  Loss 0.5679  Train-Acc 0.705  0.409 s/Schritt
+Schritt 18350  Stufe 6x6 d<=8  Loss 0.5726  Train-Acc 0.691  0.414 s/Schritt
+Schritt 18400  Stufe 6x6 d<=8  Loss 0.5488  Train-Acc 0.712  0.399 s/Schritt
+Schritt 18450  Stufe 6x6 d<=8  Loss 0.5558  Train-Acc 0.702  0.399 s/Schritt
+Schritt 18500  Stufe 6x6 d<=8  Loss 0.5541  Train-Acc 0.709  0.399 s/Schritt
+== Eval 4x4 Schritt 18500: Acc 0.848 | d1:0.85 d2:0.89 d3:0.84 d4:0.90 d5:0.76 d6:0.73
+== Eval 6x6 Schritt 18500: Acc 0.664 | d1:0.68 d2:0.69 d3:0.66 d4:0.68 d5:0.72 d6:0.70 d7:0.66 d8:0.61 d9:0.61 d10:0.59
+Schritt 18550  Stufe 6x6 d<=8  Loss 0.5698  Train-Acc 0.699  0.500 s/Schritt
+Schritt 18600  Stufe 6x6 d<=8  Loss 0.5650  Train-Acc 0.697  0.399 s/Schritt
+Schritt 18650  Stufe 6x6 d<=8  Loss 0.5745  Train-Acc 0.693  0.404 s/Schritt
+Schritt 18700  Stufe 6x6 d<=8  Loss 0.5347  Train-Acc 0.723  0.374 s/Schritt
+Schritt 18750  Stufe 6x6 d<=8  Loss 0.5631  Train-Acc 0.702  0.389 s/Schritt
+Schritt 18800  Stufe 6x6 d<=8  Loss 0.5565  Train-Acc 0.697  0.399 s/Schritt
+Schritt 18850  Stufe 6x6 d<=8  Loss 0.5438  Train-Acc 0.709  0.394 s/Schritt
+Schritt 18900  Stufe 6x6 d<=8  Loss 0.5462  Train-Acc 0.711  0.384 s/Schritt
+Schritt 18950  Stufe 6x6 d<=8  Loss 0.5631  Train-Acc 0.703  0.414 s/Schritt
+Schritt 19000  Stufe 6x6 d<=8  Loss 0.5453  Train-Acc 0.716  0.394 s/Schritt
+== Eval 4x4 Schritt 19000: Acc 0.852 | d1:0.83 d2:0.89 d3:0.88 d4:0.88 d5:0.74 d6:0.77
+== Eval 6x6 Schritt 19000: Acc 0.662 | d1:0.61 d2:0.71 d3:0.69 d4:0.67 d5:0.72 d6:0.71 d7:0.68 d8:0.58 d9:0.57 d10:0.61
+Schritt 19050  Stufe 6x6 d<=8  Loss 0.5539  Train-Acc 0.705  0.480 s/Schritt
+Schritt 19100  Stufe 6x6 d<=8  Loss 0.5402  Train-Acc 0.716  0.390 s/Schritt
+Schritt 19150  Stufe 6x6 d<=8  Loss 0.5480  Train-Acc 0.715  0.399 s/Schritt
+Schritt 19200  Stufe 6x6 d<=8  Loss 0.5448  Train-Acc 0.709  0.389 s/Schritt
+Schritt 19250  Stufe 6x6 d<=8  Loss 0.5458  Train-Acc 0.710  0.389 s/Schritt
+Schritt 19300  Stufe 6x6 d<=8  Loss 0.5675  Train-Acc 0.694  0.409 s/Schritt
+Schritt 19350  Stufe 6x6 d<=8  Loss 0.5576  Train-Acc 0.704  0.404 s/Schritt
+Schritt 19400  Stufe 6x6 d<=8  Loss 0.5350  Train-Acc 0.718  0.389 s/Schritt
+Schritt 19450  Stufe 6x6 d<=8  Loss 0.5660  Train-Acc 0.698  0.419 s/Schritt
+Schritt 19500  Stufe 6x6 d<=8  Loss 0.5534  Train-Acc 0.707  0.414 s/Schritt
+== Eval 4x4 Schritt 19500: Acc 0.830 | d1:0.83 d2:0.87 d3:0.85 d4:0.86 d5:0.71 d6:0.73
+== Eval 6x6 Schritt 19500: Acc 0.677 | d1:0.67 d2:0.69 d3:0.68 d4:0.67 d5:0.72 d6:0.72 d7:0.73 d8:0.59 d9:0.61 d10:0.63
+Schritt 19550  Stufe 6x6 d<=8  Loss 0.5525  Train-Acc 0.709  0.486 s/Schritt
+Schritt 19600  Stufe 6x6 d<=8  Loss 0.5531  Train-Acc 0.710  0.399 s/Schritt
+Schritt 19650  Stufe 6x6 d<=8  Loss 0.5378  Train-Acc 0.717  0.394 s/Schritt
+Schritt 19700  Stufe 6x6 d<=8  Loss 0.5323  Train-Acc 0.716  0.379 s/Schritt
+Schritt 19750  Stufe 6x6 d<=8  Loss 0.5455  Train-Acc 0.710  0.394 s/Schritt
+Schritt 19800  Stufe 6x6 d<=8  Loss 0.5430  Train-Acc 0.709  0.389 s/Schritt
+Schritt 19850  Stufe 6x6 d<=8  Loss 0.5386  Train-Acc 0.716  0.389 s/Schritt
+Schritt 19900  Stufe 6x6 d<=8  Loss 0.5539  Train-Acc 0.705  0.409 s/Schritt
+Schritt 19950  Stufe 6x6 d<=8  Loss 0.5486  Train-Acc 0.710  0.399 s/Schritt
+Schritt 20000  Stufe 6x6 d<=8  Loss 0.5258  Train-Acc 0.723  0.375 s/Schritt
+== Eval 4x4 Schritt 20000: Acc 0.863 | d1:0.85 d2:0.89 d3:0.88 d4:0.88 d5:0.78 d6:0.81
+== Eval 6x6 Schritt 20000: Acc 0.673 | d1:0.66 d2:0.69 d3:0.66 d4:0.69 d5:0.72 d6:0.70 d7:0.75 d8:0.61 d9:0.58 d10:0.61
+Schritt 20050  Stufe 6x6 d<=8  Loss 0.5365  Train-Acc 0.717  0.485 s/Schritt
+Schritt 20100  Stufe 6x6 d<=8  Loss 0.5344  Train-Acc 0.728  0.404 s/Schritt
+Schritt 20150  Stufe 6x6 d<=8  Loss 0.5591  Train-Acc 0.702  0.399 s/Schritt
+Schritt 20200  Stufe 6x6 d<=8  Loss 0.5408  Train-Acc 0.718  0.394 s/Schritt
+Schritt 20250  Stufe 6x6 d<=8  Loss 0.5147  Train-Acc 0.732  0.369 s/Schritt
+Schritt 20300  Stufe 6x6 d<=8  Loss 0.5457  Train-Acc 0.717  0.399 s/Schritt
+Schritt 20350  Stufe 6x6 d<=8  Loss 0.5250  Train-Acc 0.724  0.379 s/Schritt
+Schritt 20400  Stufe 6x6 d<=8  Loss 0.5475  Train-Acc 0.708  0.399 s/Schritt
+Schritt 20450  Stufe 6x6 d<=8  Loss 0.5503  Train-Acc 0.713  0.400 s/Schritt
+Schritt 20500  Stufe 6x6 d<=8  Loss 0.5652  Train-Acc 0.700  0.414 s/Schritt
+== Eval 4x4 Schritt 20500: Acc 0.822 | d1:0.79 d2:0.86 d3:0.83 d4:0.86 d5:0.75 d6:0.76
+== Eval 6x6 Schritt 20500: Acc 0.691 | d1:0.66 d2:0.69 d3:0.67 d4:0.70 d5:0.77 d6:0.75 d7:0.71 d8:0.64 d9:0.64 d10:0.60
+Schritt 20550  Stufe 6x6 d<=8  Loss 0.5549  Train-Acc 0.714  0.495 s/Schritt
+Schritt 20600  Stufe 6x6 d<=8  Loss 0.5438  Train-Acc 0.717  0.407 s/Schritt
+Schritt 20650  Stufe 6x6 d<=8  Loss 0.5420  Train-Acc 0.720  0.395 s/Schritt
+Schritt 20700  Stufe 6x6 d<=8  Loss 0.5285  Train-Acc 0.720  0.380 s/Schritt
+Schritt 20750  Stufe 6x6 d<=8  Loss 0.5446  Train-Acc 0.717  0.399 s/Schritt
+Schritt 20800  Stufe 6x6 d<=8  Loss 0.5287  Train-Acc 0.729  0.390 s/Schritt
+Schritt 20850  Stufe 6x6 d<=8  Loss 0.5424  Train-Acc 0.716  0.404 s/Schritt
+Schritt 20900  Stufe 6x6 d<=8  Loss 0.5374  Train-Acc 0.724  0.399 s/Schritt
+Schritt 20950  Stufe 6x6 d<=8  Loss 0.5449  Train-Acc 0.719  0.404 s/Schritt
+Schritt 21000  Stufe 6x6 d<=8  Loss 0.5540  Train-Acc 0.713  0.409 s/Schritt
+== Eval 4x4 Schritt 21000: Acc 0.820 | d1:0.83 d2:0.84 d3:0.81 d4:0.86 d5:0.77 d6:0.68
+== Eval 6x6 Schritt 21000: Acc 0.685 | d1:0.63 d2:0.75 d3:0.71 d4:0.66 d5:0.77 d6:0.71 d7:0.68 d8:0.61 d9:0.65 d10:0.60
+Schritt 21050  Stufe 6x6 d<=8  Loss 0.5479  Train-Acc 0.718  0.489 s/Schritt
+Schritt 21100  Stufe 6x6 d<=8  Loss 0.5291  Train-Acc 0.730  0.389 s/Schritt
+Schritt 21150  Stufe 6x6 d<=8  Loss 0.5412  Train-Acc 0.722  0.414 s/Schritt
+Schritt 21200  Stufe 6x6 d<=8  Loss 0.5501  Train-Acc 0.716  0.409 s/Schritt
+Schritt 21250  Stufe 6x6 d<=8  Loss 0.5233  Train-Acc 0.730  0.384 s/Schritt
+Schritt 21300  Stufe 6x6 d<=8  Loss 0.5498  Train-Acc 0.719  0.409 s/Schritt
+Schritt 21350  Stufe 6x6 d<=8  Loss 0.5532  Train-Acc 0.713  0.414 s/Schritt
+Schritt 21400  Stufe 6x6 d<=8  Loss 0.5487  Train-Acc 0.718  0.404 s/Schritt
+Schritt 21450  Stufe 6x6 d<=8  Loss 0.5343  Train-Acc 0.725  0.394 s/Schritt
+Schritt 21500  Stufe 6x6 d<=8  Loss 0.5438  Train-Acc 0.717  0.399 s/Schritt
+== Eval 4x4 Schritt 21500: Acc 0.850 | d1:0.84 d2:0.89 d3:0.86 d4:0.88 d5:0.78 d6:0.72
+== Eval 6x6 Schritt 21500: Acc 0.679 | d1:0.65 d2:0.65 d3:0.66 d4:0.70 d5:0.76 d6:0.68 d7:0.69 d8:0.68 d9:0.65 d10:0.62
+Schritt 21550  Stufe 6x6 d<=8  Loss 0.5142  Train-Acc 0.736  0.465 s/Schritt
+Schritt 21600  Stufe 6x6 d<=8  Loss 0.5345  Train-Acc 0.731  0.399 s/Schritt
+Schritt 21650  Stufe 6x6 d<=8  Loss 0.5477  Train-Acc 0.709  0.409 s/Schritt
+Schritt 21700  Stufe 6x6 d<=8  Loss 0.5291  Train-Acc 0.727  0.399 s/Schritt
+Schritt 21750  Stufe 6x6 d<=8  Loss 0.5469  Train-Acc 0.723  0.414 s/Schritt
+Schritt 21800  Stufe 6x6 d<=8  Loss 0.5409  Train-Acc 0.722  0.409 s/Schritt
+Schritt 21850  Stufe 6x6 d<=8  Loss 0.5194  Train-Acc 0.737  0.404 s/Schritt
+Schritt 21900  Stufe 6x6 d<=8  Loss 0.5402  Train-Acc 0.721  0.400 s/Schritt
+Schritt 21950  Stufe 6x6 d<=8  Loss 0.5351  Train-Acc 0.723  0.409 s/Schritt
+Schritt 22000  Stufe 6x6 d<=8  Loss 0.5378  Train-Acc 0.726  0.409 s/Schritt
+== Eval 4x4 Schritt 22000: Acc 0.843 | d1:0.86 d2:0.91 d3:0.84 d4:0.84 d5:0.75 d6:0.77
+== Eval 6x6 Schritt 22000: Acc 0.694 | d1:0.70 d2:0.72 d3:0.68 d4:0.71 d5:0.76 d6:0.67 d7:0.73 d8:0.66 d9:0.63 d10:0.61
+Schritt 22050  Stufe 6x6 d<=8  Loss 0.5327  Train-Acc 0.726  0.485 s/Schritt
+Schritt 22100  Stufe 6x6 d<=8  Loss 0.5199  Train-Acc 0.737  0.389 s/Schritt
+Schritt 22150  Stufe 6x6 d<=8  Loss 0.5307  Train-Acc 0.730  0.399 s/Schritt
+Schritt 22200  Stufe 6x6 d<=8  Loss 0.5391  Train-Acc 0.717  0.409 s/Schritt
+Schritt 22250  Stufe 6x6 d<=8  Loss 0.5206  Train-Acc 0.731  0.399 s/Schritt
+Schritt 22300  Stufe 6x6 d<=8  Loss 0.5303  Train-Acc 0.723  0.399 s/Schritt
+Schritt 22350  Stufe 6x6 d<=8  Loss 0.5192  Train-Acc 0.735  0.394 s/Schritt
+Schritt 22400  Stufe 6x6 d<=8  Loss 0.5263  Train-Acc 0.731  0.394 s/Schritt
+Schritt 22450  Stufe 6x6 d<=8  Loss 0.5197  Train-Acc 0.737  0.394 s/Schritt
+Schritt 22500  Stufe 6x6 d<=8  Loss 0.5139  Train-Acc 0.741  0.379 s/Schritt
+== Eval 4x4 Schritt 22500: Acc 0.826 | d1:0.84 d2:0.85 d3:0.84 d4:0.86 d5:0.74 d6:0.72
+== Eval 6x6 Schritt 22500: Acc 0.702 | d1:0.64 d2:0.75 d3:0.69 d4:0.73 d5:0.79 d6:0.71 d7:0.72 d8:0.65 d9:0.66 d10:0.58
+Schritt 22550  Stufe 6x6 d<=8  Loss 0.5228  Train-Acc 0.735  0.465 s/Schritt
+Schritt 22600  Stufe 6x6 d<=8  Loss 0.5365  Train-Acc 0.726  0.404 s/Schritt
+Schritt 22650  Stufe 6x6 d<=8  Loss 0.5517  Train-Acc 0.712  0.409 s/Schritt
+Schritt 22700  Stufe 6x6 d<=8  Loss 0.5075  Train-Acc 0.744  0.389 s/Schritt
+Schritt 22750  Stufe 6x6 d<=8  Loss 0.5193  Train-Acc 0.731  0.399 s/Schritt
+Schritt 22800  Stufe 6x6 d<=8  Loss 0.5383  Train-Acc 0.720  0.405 s/Schritt
+Schritt 22850  Stufe 6x6 d<=8  Loss 0.5171  Train-Acc 0.732  0.384 s/Schritt
+Schritt 22900  Stufe 6x6 d<=8  Loss 0.5148  Train-Acc 0.735  0.394 s/Schritt
+Schritt 22950  Stufe 6x6 d<=8  Loss 0.5228  Train-Acc 0.737  0.404 s/Schritt
+Schritt 23000  Stufe 6x6 d<=8  Loss 0.5252  Train-Acc 0.727  0.394 s/Schritt
+== Eval 4x4 Schritt 23000: Acc 0.859 | d1:0.85 d2:0.91 d3:0.87 d4:0.87 d5:0.78 d6:0.78
+== Eval 6x6 Schritt 23000: Acc 0.685 | d1:0.68 d2:0.68 d3:0.67 d4:0.70 d5:0.78 d6:0.70 d7:0.70 d8:0.65 d9:0.64 d10:0.59
+Schritt 23050  Stufe 6x6 d<=8  Loss 0.5169  Train-Acc 0.733  0.479 s/Schritt
+Schritt 23100  Stufe 6x6 d<=8  Loss 0.5271  Train-Acc 0.726  0.399 s/Schritt
+Schritt 23150  Stufe 6x6 d<=8  Loss 0.5074  Train-Acc 0.746  0.374 s/Schritt
+Schritt 23200  Stufe 6x6 d<=8  Loss 0.5295  Train-Acc 0.725  0.404 s/Schritt
+Schritt 23250  Stufe 6x6 d<=8  Loss 0.5241  Train-Acc 0.729  0.399 s/Schritt
+Schritt 23300  Stufe 6x6 d<=8  Loss 0.5280  Train-Acc 0.734  0.394 s/Schritt
+Schritt 23350  Stufe 6x6 d<=8  Loss 0.5182  Train-Acc 0.730  0.389 s/Schritt
+Schritt 23400  Stufe 6x6 d<=8  Loss 0.5326  Train-Acc 0.721  0.399 s/Schritt
+Schritt 23450  Stufe 6x6 d<=8  Loss 0.5271  Train-Acc 0.724  0.399 s/Schritt
+Schritt 23500  Stufe 6x6 d<=8  Loss 0.5149  Train-Acc 0.734  0.384 s/Schritt
+== Eval 4x4 Schritt 23500: Acc 0.835 | d1:0.84 d2:0.88 d3:0.83 d4:0.88 d5:0.77 d6:0.71
+== Eval 6x6 Schritt 23500: Acc 0.703 | d1:0.72 d2:0.72 d3:0.69 d4:0.72 d5:0.77 d6:0.71 d7:0.73 d8:0.68 d9:0.59 d10:0.63
+Schritt 23550  Stufe 6x6 d<=8  Loss 0.5252  Train-Acc 0.725  0.484 s/Schritt
+Schritt 23600  Stufe 6x6 d<=8  Loss 0.5301  Train-Acc 0.722  0.404 s/Schritt
+Schritt 23650  Stufe 6x6 d<=8  Loss 0.5275  Train-Acc 0.732  0.414 s/Schritt
+Schritt 23700  Stufe 6x6 d<=8  Loss 0.5288  Train-Acc 0.731  0.404 s/Schritt
+Schritt 23750  Stufe 6x6 d<=8  Loss 0.5106  Train-Acc 0.740  0.399 s/Schritt
+Schritt 23800  Stufe 6x6 d<=8  Loss 0.5308  Train-Acc 0.728  0.409 s/Schritt
+Schritt 23850  Stufe 6x6 d<=8  Loss 0.5160  Train-Acc 0.737  0.399 s/Schritt
+Schritt 23900  Stufe 6x6 d<=8  Loss 0.5204  Train-Acc 0.731  0.394 s/Schritt
+Schritt 23950  Stufe 6x6 d<=8  Loss 0.5235  Train-Acc 0.732  0.394 s/Schritt
+Schritt 24000  Stufe 6x6 d<=8  Loss 0.5117  Train-Acc 0.733  0.384 s/Schritt
+== Eval 4x4 Schritt 24000: Acc 0.841 | d1:0.83 d2:0.89 d3:0.87 d4:0.86 d5:0.74 d6:0.72
+== Eval 6x6 Schritt 24000: Acc 0.704 | d1:0.74 d2:0.70 d3:0.68 d4:0.75 d5:0.78 d6:0.72 d7:0.70 d8:0.66 d9:0.64 d10:0.63
+Schritt 24050  Stufe 6x6 d<=8  Loss 0.5371  Train-Acc 0.719  0.495 s/Schritt
+Schritt 24100  Stufe 6x6 d<=8  Loss 0.5349  Train-Acc 0.726  0.409 s/Schritt
+Schritt 24150  Stufe 6x6 d<=8  Loss 0.5322  Train-Acc 0.727  0.419 s/Schritt
+Schritt 24200  Stufe 6x6 d<=8  Loss 0.4973  Train-Acc 0.745  0.384 s/Schritt
+Schritt 24250  Stufe 6x6 d<=8  Loss 0.5216  Train-Acc 0.735  0.399 s/Schritt
+Schritt 24300  Stufe 6x6 d<=8  Loss 0.5212  Train-Acc 0.734  0.409 s/Schritt
+Schritt 24350  Stufe 6x6 d<=8  Loss 0.5188  Train-Acc 0.732  0.389 s/Schritt
+Schritt 24400  Stufe 6x6 d<=8  Loss 0.5192  Train-Acc 0.733  0.399 s/Schritt
+Schritt 24450  Stufe 6x6 d<=8  Loss 0.5192  Train-Acc 0.730  0.409 s/Schritt
+Schritt 24500  Stufe 6x6 d<=8  Loss 0.5208  Train-Acc 0.733  0.404 s/Schritt
+== Eval 4x4 Schritt 24500: Acc 0.857 | d1:0.86 d2:0.91 d3:0.87 d4:0.86 d5:0.81 d6:0.69
+== Eval 6x6 Schritt 24500: Acc 0.706 | d1:0.66 d2:0.72 d3:0.71 d4:0.71 d5:0.79 d6:0.71 d7:0.74 d8:0.67 d9:0.66 d10:0.60
+Schritt 24550  Stufe 6x6 d<=8  Loss 0.5261  Train-Acc 0.733  0.494 s/Schritt
+Schritt 24600  Stufe 6x6 d<=8  Loss 0.5160  Train-Acc 0.744  0.404 s/Schritt
+Schritt 24650  Stufe 6x6 d<=8  Loss 0.5225  Train-Acc 0.734  0.404 s/Schritt
+Schritt 24700  Stufe 6x6 d<=8  Loss 0.5106  Train-Acc 0.741  0.389 s/Schritt
+Schritt 24750  Stufe 6x6 d<=8  Loss 0.5235  Train-Acc 0.733  0.394 s/Schritt
+Schritt 24800  Stufe 6x6 d<=8  Loss 0.5265  Train-Acc 0.726  0.409 s/Schritt
+Schritt 24850  Stufe 6x6 d<=8  Loss 0.5273  Train-Acc 0.727  0.414 s/Schritt
+Schritt 24900  Stufe 6x6 d<=8  Loss 0.5190  Train-Acc 0.733  0.404 s/Schritt
+Schritt 24950  Stufe 6x6 d<=8  Loss 0.5137  Train-Acc 0.738  0.404 s/Schritt
+Schritt 25000  Stufe 6x6 d<=8  Loss 0.4951  Train-Acc 0.755  0.384 s/Schritt
+== Eval 4x4 Schritt 25000: Acc 0.848 | d1:0.85 d2:0.90 d3:0.83 d4:0.87 d5:0.80 d6:0.74
+== Eval 6x6 Schritt 25000: Acc 0.711 | d1:0.74 d2:0.77 d3:0.68 d4:0.75 d5:0.76 d6:0.69 d7:0.73 d8:0.67 d9:0.64 d10:0.64
+Schritt 25050  Stufe 6x6 d<=8  Loss 0.5101  Train-Acc 0.736  0.480 s/Schritt
+Schritt 25100  Stufe 6x6 d<=8  Loss 0.5138  Train-Acc 0.744  0.409 s/Schritt
+Schritt 25150  Stufe 6x6 d<=8  Loss 0.5176  Train-Acc 0.740  0.404 s/Schritt
+Schritt 25200  Stufe 6x6 d<=8  Loss 0.5040  Train-Acc 0.750  0.394 s/Schritt
+Schritt 25250  Stufe 6x6 d<=8  Loss 0.5283  Train-Acc 0.735  0.404 s/Schritt
+Schritt 25300  Stufe 6x6 d<=8  Loss 0.5141  Train-Acc 0.739  0.414 s/Schritt
+Schritt 25350  Stufe 6x6 d<=8  Loss 0.5277  Train-Acc 0.723  0.404 s/Schritt
+Schritt 25400  Stufe 6x6 d<=8  Loss 0.5152  Train-Acc 0.737  0.404 s/Schritt
+Schritt 25450  Stufe 6x6 d<=8  Loss 0.5087  Train-Acc 0.744  0.399 s/Schritt
+Schritt 25500  Stufe 6x6 d<=8  Loss 0.5154  Train-Acc 0.738  0.409 s/Schritt
+== Eval 4x4 Schritt 25500: Acc 0.865 | d1:0.86 d2:0.92 d3:0.87 d4:0.88 d5:0.79 d6:0.77
+== Eval 6x6 Schritt 25500: Acc 0.707 | d1:0.72 d2:0.72 d3:0.67 d4:0.71 d5:0.78 d6:0.73 d7:0.72 d8:0.67 d9:0.66 d10:0.63
+Schritt 25550  Stufe 6x6 d<=8  Loss 0.5065  Train-Acc 0.742  0.470 s/Schritt
+Schritt 25600  Stufe 6x6 d<=8  Loss 0.4970  Train-Acc 0.750  0.389 s/Schritt
+Schritt 25650  Stufe 6x6 d<=8  Loss 0.5195  Train-Acc 0.739  0.404 s/Schritt
+Schritt 25700  Stufe 6x6 d<=8  Loss 0.5195  Train-Acc 0.734  0.404 s/Schritt
+Schritt 25750  Stufe 6x6 d<=8  Loss 0.5226  Train-Acc 0.728  0.399 s/Schritt
+Schritt 25800  Stufe 6x6 d<=8  Loss 0.5114  Train-Acc 0.742  0.404 s/Schritt
+Schritt 25850  Stufe 6x6 d<=8  Loss 0.5152  Train-Acc 0.733  0.414 s/Schritt
+Schritt 25900  Stufe 6x6 d<=8  Loss 0.5135  Train-Acc 0.740  0.399 s/Schritt
+Schritt 25950  Stufe 6x6 d<=8  Loss 0.5086  Train-Acc 0.739  0.389 s/Schritt
+Schritt 26000  Stufe 6x6 d<=8  Loss 0.5043  Train-Acc 0.745  0.399 s/Schritt
+== Eval 4x4 Schritt 26000: Acc 0.880 | d1:0.89 d2:0.92 d3:0.88 d4:0.90 d5:0.81 d6:0.80
+== Eval 6x6 Schritt 26000: Acc 0.701 | d1:0.68 d2:0.72 d3:0.66 d4:0.74 d5:0.78 d6:0.70 d7:0.70 d8:0.69 d9:0.66 d10:0.60
+Schritt 26050  Stufe 6x6 d<=8  Loss 0.5279  Train-Acc 0.724  0.485 s/Schritt
+Schritt 26100  Stufe 6x6 d<=8  Loss 0.5052  Train-Acc 0.738  0.389 s/Schritt
+Schritt 26150  Stufe 6x6 d<=8  Loss 0.5227  Train-Acc 0.732  0.409 s/Schritt
+Schritt 26200  Stufe 6x6 d<=8  Loss 0.5115  Train-Acc 0.744  0.399 s/Schritt
+Schritt 26250  Stufe 6x6 d<=8  Loss 0.5246  Train-Acc 0.732  0.409 s/Schritt
+Schritt 26300  Stufe 6x6 d<=8  Loss 0.5151  Train-Acc 0.733  0.399 s/Schritt
+Schritt 26350  Stufe 6x6 d<=8  Loss 0.5013  Train-Acc 0.751  0.404 s/Schritt
+Schritt 26400  Stufe 6x6 d<=8  Loss 0.5272  Train-Acc 0.736  0.419 s/Schritt
+Schritt 26450  Stufe 6x6 d<=8  Loss 0.5222  Train-Acc 0.733  0.409 s/Schritt
+Schritt 26500  Stufe 6x6 d<=8  Loss 0.5307  Train-Acc 0.728  0.409 s/Schritt
+== Eval 4x4 Schritt 26500: Acc 0.845 | d1:0.86 d2:0.86 d3:0.85 d4:0.88 d5:0.79 d6:0.75
+== Eval 6x6 Schritt 26500: Acc 0.709 | d1:0.72 d2:0.73 d3:0.70 d4:0.72 d5:0.75 d6:0.72 d7:0.77 d8:0.66 d9:0.65 d10:0.63
+Schritt 26550  Stufe 6x6 d<=8  Loss 0.5231  Train-Acc 0.732  0.474 s/Schritt
+Schritt 26600  Stufe 6x6 d<=8  Loss 0.5320  Train-Acc 0.729  0.419 s/Schritt
+Schritt 26650  Stufe 6x6 d<=8  Loss 0.5086  Train-Acc 0.736  0.404 s/Schritt
+Schritt 26700  Stufe 6x6 d<=8  Loss 0.5089  Train-Acc 0.743  0.399 s/Schritt
+Schritt 26750  Stufe 6x6 d<=8  Loss 0.5229  Train-Acc 0.735  0.409 s/Schritt
+Schritt 26800  Stufe 6x6 d<=8  Loss 0.4967  Train-Acc 0.748  0.389 s/Schritt
+Schritt 26850  Stufe 6x6 d<=8  Loss 0.5079  Train-Acc 0.742  0.394 s/Schritt
+Schritt 26900  Stufe 6x6 d<=8  Loss 0.4819  Train-Acc 0.757  0.390 s/Schritt
+Schritt 26950  Stufe 6x6 d<=8  Loss 0.5081  Train-Acc 0.738  0.394 s/Schritt
+Schritt 27000  Stufe 6x6 d<=8  Loss 0.5083  Train-Acc 0.750  0.409 s/Schritt
+== Eval 4x4 Schritt 27000: Acc 0.856 | d1:0.87 d2:0.90 d3:0.89 d4:0.86 d5:0.80 d6:0.66
+== Eval 6x6 Schritt 27000: Acc 0.709 | d1:0.71 d2:0.72 d3:0.70 d4:0.75 d5:0.79 d6:0.72 d7:0.72 d8:0.67 d9:0.62 d10:0.60
+Schritt 27050  Stufe 6x6 d<=8  Loss 0.5352  Train-Acc 0.719  0.489 s/Schritt
+Schritt 27100  Stufe 6x6 d<=8  Loss 0.4900  Train-Acc 0.752  0.379 s/Schritt
+Schritt 27150  Stufe 6x6 d<=8  Loss 0.5197  Train-Acc 0.738  0.409 s/Schritt
+Schritt 27200  Stufe 6x6 d<=8  Loss 0.5169  Train-Acc 0.730  0.404 s/Schritt
+Schritt 27250  Stufe 6x6 d<=8  Loss 0.5082  Train-Acc 0.744  0.389 s/Schritt
+Schritt 27300  Stufe 6x6 d<=8  Loss 0.5132  Train-Acc 0.739  0.404 s/Schritt
+Schritt 27350  Stufe 6x6 d<=8  Loss 0.5239  Train-Acc 0.730  0.404 s/Schritt
+Schritt 27400  Stufe 6x6 d<=8  Loss 0.5240  Train-Acc 0.733  0.414 s/Schritt
+Schritt 27450  Stufe 6x6 d<=8  Loss 0.4700  Train-Acc 0.767  0.379 s/Schritt
+Schritt 27500  Stufe 6x6 d<=8  Loss 0.4952  Train-Acc 0.751  0.399 s/Schritt
+== Eval 4x4 Schritt 27500: Acc 0.866 | d1:0.85 d2:0.90 d3:0.88 d4:0.89 d5:0.81 d6:0.79
+== Eval 6x6 Schritt 27500: Acc 0.704 | d1:0.70 d2:0.75 d3:0.69 d4:0.71 d5:0.78 d6:0.68 d7:0.74 d8:0.66 d9:0.65 d10:0.62
+Schritt 27550  Stufe 6x6 d<=8  Loss 0.5072  Train-Acc 0.743  0.469 s/Schritt
+Schritt 27600  Stufe 6x6 d<=8  Loss 0.5025  Train-Acc 0.750  0.399 s/Schritt
+Schritt 27650  Stufe 6x6 d<=8  Loss 0.5015  Train-Acc 0.750  0.389 s/Schritt
+Schritt 27700  Stufe 6x6 d<=8  Loss 0.4917  Train-Acc 0.750  0.389 s/Schritt
+Schritt 27750  Stufe 6x6 d<=8  Loss 0.5115  Train-Acc 0.743  0.394 s/Schritt
+Schritt 27800  Stufe 6x6 d<=8  Loss 0.4875  Train-Acc 0.748  0.374 s/Schritt
+Schritt 27850  Stufe 6x6 d<=8  Loss 0.5083  Train-Acc 0.745  0.389 s/Schritt
+Schritt 27900  Stufe 6x6 d<=8  Loss 0.5119  Train-Acc 0.742  0.399 s/Schritt
+Schritt 27950  Stufe 6x6 d<=8  Loss 0.5080  Train-Acc 0.743  0.389 s/Schritt
+Schritt 28000  Stufe 6x6 d<=8  Loss 0.5091  Train-Acc 0.748  0.404 s/Schritt
+== Eval 4x4 Schritt 28000: Acc 0.863 | d1:0.87 d2:0.91 d3:0.86 d4:0.90 d5:0.81 d6:0.71
+== Eval 6x6 Schritt 28000: Acc 0.709 | d1:0.73 d2:0.73 d3:0.66 d4:0.74 d5:0.79 d6:0.69 d7:0.71 d8:0.69 d9:0.66 d10:0.65
+Schritt 28050  Stufe 6x6 d<=8  Loss 0.5123  Train-Acc 0.739  0.490 s/Schritt
+Schritt 28100  Stufe 6x6 d<=8  Loss 0.5176  Train-Acc 0.734  0.404 s/Schritt
+Schritt 28150  Stufe 6x6 d<=8  Loss 0.5032  Train-Acc 0.745  0.404 s/Schritt
+Schritt 28200  Stufe 6x6 d<=8  Loss 0.5114  Train-Acc 0.742  0.409 s/Schritt
+Schritt 28250  Stufe 6x6 d<=8  Loss 0.4944  Train-Acc 0.746  0.379 s/Schritt
+Schritt 28300  Stufe 6x6 d<=8  Loss 0.5077  Train-Acc 0.740  0.399 s/Schritt
+Schritt 28350  Stufe 6x6 d<=8  Loss 0.5107  Train-Acc 0.740  0.404 s/Schritt
+Schritt 28400  Stufe 6x6 d<=8  Loss 0.5208  Train-Acc 0.735  0.414 s/Schritt
+Schritt 28450  Stufe 6x6 d<=8  Loss 0.5056  Train-Acc 0.738  0.414 s/Schritt
+Schritt 28500  Stufe 6x6 d<=8  Loss 0.4958  Train-Acc 0.748  0.394 s/Schritt
+== Eval 4x4 Schritt 28500: Acc 0.876 | d1:0.87 d2:0.91 d3:0.89 d4:0.92 d5:0.76 d6:0.82
+== Eval 6x6 Schritt 28500: Acc 0.701 | d1:0.70 d2:0.73 d3:0.69 d4:0.68 d5:0.77 d6:0.70 d7:0.71 d8:0.70 d9:0.65 d10:0.63
+Schritt 28550  Stufe 6x6 d<=8  Loss 0.5085  Train-Acc 0.740  0.484 s/Schritt
+Schritt 28600  Stufe 6x6 d<=8  Loss 0.4944  Train-Acc 0.755  0.404 s/Schritt
+Schritt 28650  Stufe 6x6 d<=8  Loss 0.5120  Train-Acc 0.744  0.399 s/Schritt
+Schritt 28700  Stufe 6x6 d<=8  Loss 0.5153  Train-Acc 0.735  0.404 s/Schritt
+Schritt 28750  Stufe 6x6 d<=8  Loss 0.4837  Train-Acc 0.760  0.394 s/Schritt
+Schritt 28800  Stufe 6x6 d<=8  Loss 0.4698  Train-Acc 0.769  0.365 s/Schritt
+Schritt 28850  Stufe 6x6 d<=8  Loss 0.4868  Train-Acc 0.757  0.384 s/Schritt
+Schritt 28900  Stufe 6x6 d<=8  Loss 0.4730  Train-Acc 0.764  0.374 s/Schritt
+Schritt 28950  Stufe 6x6 d<=8  Loss 0.5127  Train-Acc 0.745  0.414 s/Schritt
+Schritt 29000  Stufe 6x6 d<=8  Loss 0.4909  Train-Acc 0.755  0.384 s/Schritt
+== Eval 4x4 Schritt 29000: Acc 0.875 | d1:0.86 d2:0.91 d3:0.89 d4:0.89 d5:0.81 d6:0.78
+== Eval 6x6 Schritt 29000: Acc 0.704 | d1:0.66 d2:0.68 d3:0.71 d4:0.74 d5:0.76 d6:0.70 d7:0.76 d8:0.66 d9:0.66 d10:0.63
+Schritt 29050  Stufe 6x6 d<=8  Loss 0.4984  Train-Acc 0.747  0.479 s/Schritt
+Schritt 29100  Stufe 6x6 d<=8  Loss 0.4959  Train-Acc 0.747  0.404 s/Schritt
+Schritt 29150  Stufe 6x6 d<=8  Loss 0.4990  Train-Acc 0.756  0.404 s/Schritt
+Schritt 29200  Stufe 6x6 d<=8  Loss 0.4786  Train-Acc 0.765  0.389 s/Schritt
+Schritt 29250  Stufe 6x6 d<=8  Loss 0.4892  Train-Acc 0.754  0.389 s/Schritt
+Schritt 29300  Stufe 6x6 d<=8  Loss 0.5041  Train-Acc 0.749  0.404 s/Schritt
+Schritt 29350  Stufe 6x6 d<=8  Loss 0.4922  Train-Acc 0.749  0.400 s/Schritt
+Schritt 29400  Stufe 6x6 d<=8  Loss 0.5023  Train-Acc 0.747  0.400 s/Schritt
+Schritt 29450  Stufe 6x6 d<=8  Loss 0.5060  Train-Acc 0.745  0.399 s/Schritt
+Schritt 29500  Stufe 6x6 d<=8  Loss 0.5003  Train-Acc 0.752  0.409 s/Schritt
+== Eval 4x4 Schritt 29500: Acc 0.853 | d1:0.83 d2:0.89 d3:0.86 d4:0.89 d5:0.78 d6:0.80
+== Eval 6x6 Schritt 29500: Acc 0.707 | d1:0.69 d2:0.72 d3:0.69 d4:0.75 d5:0.77 d6:0.72 d7:0.73 d8:0.67 d9:0.64 d10:0.64
+Schritt 29550  Stufe 6x6 d<=8  Loss 0.4965  Train-Acc 0.750  0.480 s/Schritt
+Schritt 29600  Stufe 6x6 d<=8  Loss 0.5068  Train-Acc 0.747  0.409 s/Schritt
+Schritt 29650  Stufe 6x6 d<=8  Loss 0.4811  Train-Acc 0.758  0.389 s/Schritt
+Schritt 29700  Stufe 6x6 d<=8  Loss 0.4950  Train-Acc 0.754  0.404 s/Schritt
+Schritt 29750  Stufe 6x6 d<=8  Loss 0.4829  Train-Acc 0.761  0.384 s/Schritt
+Schritt 29800  Stufe 6x6 d<=8  Loss 0.5102  Train-Acc 0.743  0.419 s/Schritt
+Schritt 29850  Stufe 6x6 d<=8  Loss 0.4815  Train-Acc 0.759  0.379 s/Schritt
+Schritt 29900  Stufe 6x6 d<=8  Loss 0.5060  Train-Acc 0.743  0.404 s/Schritt
+Schritt 29950  Stufe 6x6 d<=8  Loss 0.4676  Train-Acc 0.769  0.374 s/Schritt
+Schritt 30000  Stufe 6x6 d<=8  Loss 0.5070  Train-Acc 0.743  0.414 s/Schritt
+== Eval 4x4 Schritt 30000: Acc 0.881 | d1:0.87 d2:0.93 d3:0.88 d4:0.91 d5:0.81 d6:0.78
+== Eval 6x6 Schritt 30000: Acc 0.724 | d1:0.72 d2:0.73 d3:0.71 d4:0.77 d5:0.79 d6:0.73 d7:0.73 d8:0.70 d9:0.64 d10:0.66
+wandb: 
+wandb: Run history:
+wandb:             train/acc ▁▅▅▅▅▇▇▇▇▇████▂▁▂▂▃▂▂▁▂▂▂▂▂▃▃▃▃▃▃▃▃▃▄▃▃▄
+wandb:            train/loss ▇█▆▅▄▂▂▂▁▁▇███▇▇▇██▆▇▇▇▇▇▇▇▇▆▇▇▇▆▇▆▆▆▆▆▆
+wandb: train/sek_pro_schritt ▁▁▁▁▁▁▁▁▁▁▃▁▁▁▁▆▇▆▆▅▆█▆▆▆▆▆▆▆▆▆▆▆▆█▆▆▆▆▆
+wandb:           train/stufe ▁▁▁▁▂▂▃▃▃▃▃▃▃▃▃▅▅▅▅▅▅▆▆▆▆▇▇▇▇▇██████████
+wandb:           val/4x4_acc ▁▁▂▂▃▅▆▇▇▇▇██▇▇▇▇▆▄▇▆▇▇▇▆▆▇▇▆▇▇▇▇▇▇▇▇▇▇▇
+wandb:            val/4x4_d1 ▁▁▃▃▅▄▆▆▇▇▇█▇█▇▇▇▆▆▇▆▅▆▆▄▆▆▆▆▇▆▆▇▆▇▇▇▇▇▇
+wandb:            val/4x4_d2 ▁▄▅▆▆▆▆▆▇▇▇▇▆██▆▅▄▆▇▇▂▆▆▆▆▇▆▇▅▆▇▅▇▆▇▇▇▇█
+wandb:            val/4x4_d3 ▂▁▂▂▆▇█████████▆▇▇▇▇▇▆█▇██▇▆▇▇█▇▇▇▇█▇███
+wandb:            val/4x4_d4 ▁▁▂▃▇▇▇▇████▇▇█▇▆▆▇▇▇▆▇▇▆▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+wandb:            val/4x4_d5 ▁▁▂▄▅▇▅████▇▇▆▆▇▇▇▆▅▆▇▆▆▆▆▇▇▆▆▇▆▇▇▇▇▇▇▇▇
+wandb:                   +13 ...
+wandb: 
+wandb: Run summary:
+wandb:             train/acc 0.7425
+wandb:            train/loss 0.50699
+wandb: train/sek_pro_schritt 0.41376
+wandb:           train/stufe 6
+wandb:           val/4x4_acc 0.8815
+wandb:            val/4x4_d1 0.86982
+wandb:            val/4x4_d2 0.93176
+wandb:            val/4x4_d3 0.88406
+wandb:            val/4x4_d4 0.90633
+wandb:            val/4x4_d5 0.81481
+wandb:                   +13 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /Users/paulwarta/Documents/Universität/DeepLearningSeminar.nosync/latent-reasoning/labyrinth/wandb/offline-run-20261201_065118-ohne_v3_s0
+wandb: Find logs at: ./wandb/offline-run-20261201_065118-ohne_v3_s0/logs

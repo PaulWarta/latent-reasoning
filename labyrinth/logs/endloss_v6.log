@@ -1,0 +1,496 @@
+Config: {'name': 'r8_coconut_v6_s1', 'modus': 'coconut', 'n': 8, 'd_max': 10, 'train_anzahl': 2000000, 'val_anzahl': 2000, 'daten_seed': 0, 'seed': 1, 'anytime': False, 'stufen': [[0, 2000], [1, 3000], [2, 3000], [4, 3000], [8, 1]], 'schritte': 20000, 'batch': 256, 'lr': 0.0003, 'warmup': 500, 'weight_decay': 0.01, 'n_layer': 2, 'n_head': 8, 'n_embd': 768, 'log_alle': 100, 'eval_alle': 500, 'save_path': 'laeufe/v6'}
+Daten: 2000000 Train, 2000 Val, Anteil erreichbar 0.50
+Parameter: 14.3 M, Gerät mps
+### Schritt 0: 0 Gedanken
+Schritt 100  C=0  Loss 0.6964  Feld-Acc 0.502  exakt 0.000  0.162 s/Schritt
+Schritt 200  C=0  Loss 0.6674  Feld-Acc 0.570  exakt 0.000  0.156 s/Schritt
+Schritt 300  C=0  Loss 0.6204  Feld-Acc 0.655  exakt 0.000  0.156 s/Schritt
+Schritt 400  C=0  Loss 0.6111  Feld-Acc 0.664  exakt 0.000  0.156 s/Schritt
+Schritt 500  C=0  Loss 0.6053  Feld-Acc 0.668  exakt 0.001  0.156 s/Schritt
+== Eval Schritt 500 C=0: bal:0.66 exakt:0.00 zx:0.69 un:0.71 e1:1.00 e2:0.96 e3-4:0.85 e5-8:0.68 e9-16:0.45 e17-99:0.32
+Schritt 600  C=0  Loss 0.6019  Feld-Acc 0.671  exakt 0.001  0.165 s/Schritt
+Schritt 700  C=0  Loss 0.6005  Feld-Acc 0.672  exakt 0.001  0.156 s/Schritt
+Schritt 800  C=0  Loss 0.5934  Feld-Acc 0.678  exakt 0.001  0.156 s/Schritt
+Schritt 900  C=0  Loss 0.5863  Feld-Acc 0.684  exakt 0.001  0.156 s/Schritt
+Schritt 1000  C=0  Loss 0.5828  Feld-Acc 0.686  exakt 0.001  0.156 s/Schritt
+== Eval Schritt 1000 C=0: bal:0.69 exakt:0.00 zx:0.72 un:0.72 e1:1.00 e2:0.98 e3-4:0.86 e5-8:0.71 e9-16:0.50 e17-99:0.34
+Schritt 1100  C=0  Loss 0.5779  Feld-Acc 0.690  exakt 0.001  0.163 s/Schritt
+Schritt 1200  C=0  Loss 0.5743  Feld-Acc 0.694  exakt 0.001  0.156 s/Schritt
+Schritt 1300  C=0  Loss 0.5682  Feld-Acc 0.697  exakt 0.001  0.156 s/Schritt
+Schritt 1400  C=0  Loss 0.5669  Feld-Acc 0.699  exakt 0.001  0.156 s/Schritt
+Schritt 1500  C=0  Loss 0.5617  Feld-Acc 0.702  exakt 0.001  0.156 s/Schritt
+== Eval Schritt 1500 C=0: bal:0.71 exakt:0.00 zx:0.76 un:0.75 e1:1.00 e2:0.97 e3-4:0.87 e5-8:0.73 e9-16:0.54 e17-99:0.36
+Schritt 1600  C=0  Loss 0.5534  Feld-Acc 0.709  exakt 0.001  0.163 s/Schritt
+Schritt 1700  C=0  Loss 0.5525  Feld-Acc 0.710  exakt 0.001  0.156 s/Schritt
+Schritt 1800  C=0  Loss 0.5499  Feld-Acc 0.711  exakt 0.001  0.156 s/Schritt
+Schritt 1900  C=0  Loss 0.5462  Feld-Acc 0.713  exakt 0.001  0.156 s/Schritt
+Schritt 2000  C=0  Loss 0.5417  Feld-Acc 0.717  exakt 0.001  0.156 s/Schritt
+== Eval Schritt 2000 C=0: bal:0.71 exakt:0.00 zx:0.75 un:0.73 e1:1.00 e2:0.97 e3-4:0.87 e5-8:0.75 e9-16:0.56 e17-99:0.38
+### Schritt 2000: 1 Gedanken
+Schritt 2100  C=1  Loss 0.5716  Feld-Acc 0.696  exakt 0.001  0.176 s/Schritt
+Schritt 2200  C=1  Loss 0.5490  Feld-Acc 0.712  exakt 0.001  0.169 s/Schritt
+Schritt 2300  C=1  Loss 0.5404  Feld-Acc 0.719  exakt 0.002  0.169 s/Schritt
+Schritt 2400  C=1  Loss 0.5359  Feld-Acc 0.722  exakt 0.002  0.169 s/Schritt
+Schritt 2500  C=1  Loss 0.5327  Feld-Acc 0.724  exakt 0.001  0.169 s/Schritt
+== Eval Schritt 2500 C=1: bal:0.73 exakt:0.00 zx:0.80 un:0.77 e1:1.00 e2:0.94 e3-4:0.86 e5-8:0.76 e9-16:0.61 e17-99:0.42
+Schritt 2600  C=1  Loss 0.5272  Feld-Acc 0.729  exakt 0.002  0.176 s/Schritt
+Schritt 2700  C=1  Loss 0.5232  Feld-Acc 0.732  exakt 0.002  0.169 s/Schritt
+Schritt 2800  C=1  Loss 0.5158  Feld-Acc 0.736  exakt 0.002  0.168 s/Schritt
+Schritt 2900  C=1  Loss 0.5077  Feld-Acc 0.742  exakt 0.002  0.169 s/Schritt
+Schritt 3000  C=1  Loss 0.5062  Feld-Acc 0.743  exakt 0.003  0.168 s/Schritt
+== Eval Schritt 3000 C=1: bal:0.75 exakt:0.00 zx:0.83 un:0.78 e1:1.00 e2:0.96 e3-4:0.88 e5-8:0.77 e9-16:0.62 e17-99:0.44
+Schritt 3100  C=1  Loss 0.5015  Feld-Acc 0.746  exakt 0.003  0.176 s/Schritt
+Schritt 3200  C=1  Loss 0.4948  Feld-Acc 0.751  exakt 0.003  0.169 s/Schritt
+Schritt 3300  C=1  Loss 0.4968  Feld-Acc 0.750  exakt 0.003  0.168 s/Schritt
+Schritt 3400  C=1  Loss 0.4905  Feld-Acc 0.755  exakt 0.004  0.169 s/Schritt
+Schritt 3500  C=1  Loss 0.4829  Feld-Acc 0.759  exakt 0.003  0.168 s/Schritt
+== Eval Schritt 3500 C=1: bal:0.77 exakt:0.00 zx:0.83 un:0.78 e1:0.99 e2:0.96 e3-4:0.88 e5-8:0.79 e9-16:0.67 e17-99:0.48
+Schritt 3600  C=1  Loss 0.4808  Feld-Acc 0.760  exakt 0.003  0.176 s/Schritt
+Schritt 3700  C=1  Loss 0.4762  Feld-Acc 0.764  exakt 0.003  0.169 s/Schritt
+Schritt 3800  C=1  Loss 0.4760  Feld-Acc 0.762  exakt 0.004  0.169 s/Schritt
+Schritt 3900  C=1  Loss 0.4682  Feld-Acc 0.768  exakt 0.004  0.169 s/Schritt
+Schritt 4000  C=1  Loss 0.4643  Feld-Acc 0.771  exakt 0.004  0.169 s/Schritt
+== Eval Schritt 4000 C=1: bal:0.78 exakt:0.00 zx:0.85 un:0.80 e1:0.99 e2:0.96 e3-4:0.90 e5-8:0.81 e9-16:0.69 e17-99:0.50
+Schritt 4100  C=1  Loss 0.4627  Feld-Acc 0.772  exakt 0.004  0.176 s/Schritt
+Schritt 4200  C=1  Loss 0.4605  Feld-Acc 0.774  exakt 0.005  0.169 s/Schritt
+Schritt 4300  C=1  Loss 0.4579  Feld-Acc 0.775  exakt 0.004  0.169 s/Schritt
+Schritt 4400  C=1  Loss 0.4478  Feld-Acc 0.782  exakt 0.005  0.170 s/Schritt
+Schritt 4500  C=1  Loss 0.4459  Feld-Acc 0.782  exakt 0.006  0.169 s/Schritt
+== Eval Schritt 4500 C=1: bal:0.78 exakt:0.00 zx:0.86 un:0.80 e1:1.00 e2:0.97 e3-4:0.90 e5-8:0.82 e9-16:0.69 e17-99:0.50
+Schritt 4600  C=1  Loss 0.4397  Feld-Acc 0.786  exakt 0.006  0.177 s/Schritt
+Schritt 4700  C=1  Loss 0.4404  Feld-Acc 0.787  exakt 0.006  0.169 s/Schritt
+Schritt 4800  C=1  Loss 0.4365  Feld-Acc 0.789  exakt 0.006  0.169 s/Schritt
+Schritt 4900  C=1  Loss 0.4342  Feld-Acc 0.789  exakt 0.006  0.169 s/Schritt
+Schritt 5000  C=1  Loss 0.4275  Feld-Acc 0.793  exakt 0.006  0.169 s/Schritt
+== Eval Schritt 5000 C=1: bal:0.80 exakt:0.00 zx:0.88 un:0.82 e1:0.99 e2:0.96 e3-4:0.91 e5-8:0.83 e9-16:0.71 e17-99:0.53
+### Schritt 5000: 2 Gedanken
+Schritt 5100  C=2  Loss 0.4501  Feld-Acc 0.781  exakt 0.005  0.190 s/Schritt
+Schritt 5200  C=2  Loss 0.4310  Feld-Acc 0.793  exakt 0.007  0.182 s/Schritt
+Schritt 5300  C=2  Loss 0.4326  Feld-Acc 0.793  exakt 0.006  0.182 s/Schritt
+Schritt 5400  C=2  Loss 0.4197  Feld-Acc 0.800  exakt 0.007  0.182 s/Schritt
+Schritt 5500  C=2  Loss 0.4113  Feld-Acc 0.805  exakt 0.008  0.182 s/Schritt
+== Eval Schritt 5500 C=2: bal:0.81 exakt:0.01 zx:0.88 un:0.82 e1:0.99 e2:0.96 e3-4:0.91 e5-8:0.84 e9-16:0.73 e17-99:0.57
+Schritt 5600  C=2  Loss 0.4042  Feld-Acc 0.809  exakt 0.007  0.189 s/Schritt
+Schritt 5700  C=2  Loss 0.4010  Feld-Acc 0.810  exakt 0.009  0.182 s/Schritt
+Schritt 5800  C=2  Loss 0.3947  Feld-Acc 0.814  exakt 0.009  0.182 s/Schritt
+Schritt 5900  C=2  Loss 0.3953  Feld-Acc 0.814  exakt 0.009  0.181 s/Schritt
+Schritt 6000  C=2  Loss 0.3907  Feld-Acc 0.816  exakt 0.010  0.181 s/Schritt
+== Eval Schritt 6000 C=2: bal:0.82 exakt:0.01 zx:0.89 un:0.84 e1:0.99 e2:0.97 e3-4:0.91 e5-8:0.84 e9-16:0.74 e17-99:0.58
+Schritt 6100  C=2  Loss 0.3860  Feld-Acc 0.819  exakt 0.009  0.189 s/Schritt
+Schritt 6200  C=2  Loss 0.3854  Feld-Acc 0.819  exakt 0.009  0.181 s/Schritt
+Schritt 6300  C=2  Loss 0.3789  Feld-Acc 0.823  exakt 0.011  0.181 s/Schritt
+Schritt 6400  C=2  Loss 0.3779  Feld-Acc 0.823  exakt 0.011  0.181 s/Schritt
+Schritt 6500  C=2  Loss 0.3686  Feld-Acc 0.829  exakt 0.013  0.181 s/Schritt
+== Eval Schritt 6500 C=2: bal:0.83 exakt:0.01 zx:0.90 un:0.84 e1:0.99 e2:0.95 e3-4:0.90 e5-8:0.85 e9-16:0.77 e17-99:0.63
+Schritt 6600  C=2  Loss 0.3712  Feld-Acc 0.828  exakt 0.013  0.189 s/Schritt
+Schritt 6700  C=2  Loss 0.3599  Feld-Acc 0.834  exakt 0.014  0.181 s/Schritt
+Schritt 6800  C=2  Loss 0.3617  Feld-Acc 0.832  exakt 0.012  0.181 s/Schritt
+Schritt 6900  C=2  Loss 0.3577  Feld-Acc 0.835  exakt 0.013  0.181 s/Schritt
+Schritt 7000  C=2  Loss 0.3574  Feld-Acc 0.835  exakt 0.015  0.181 s/Schritt
+== Eval Schritt 7000 C=2: bal:0.84 exakt:0.01 zx:0.91 un:0.85 e1:0.99 e2:0.96 e3-4:0.92 e5-8:0.86 e9-16:0.78 e17-99:0.63
+Schritt 7100  C=2  Loss 0.3490  Feld-Acc 0.839  exakt 0.016  0.189 s/Schritt
+Schritt 7200  C=2  Loss 0.3495  Feld-Acc 0.840  exakt 0.016  0.181 s/Schritt
+Schritt 7300  C=2  Loss 0.3386  Feld-Acc 0.846  exakt 0.016  0.181 s/Schritt
+Schritt 7400  C=2  Loss 0.3373  Feld-Acc 0.846  exakt 0.017  0.181 s/Schritt
+Schritt 7500  C=2  Loss 0.3384  Feld-Acc 0.846  exakt 0.018  0.181 s/Schritt
+== Eval Schritt 7500 C=2: bal:0.84 exakt:0.02 zx:0.91 un:0.85 e1:0.99 e2:0.97 e3-4:0.92 e5-8:0.86 e9-16:0.78 e17-99:0.65
+Schritt 7600  C=2  Loss 0.3322  Feld-Acc 0.850  exakt 0.019  0.189 s/Schritt
+Schritt 7700  C=2  Loss 0.3351  Feld-Acc 0.848  exakt 0.018  0.181 s/Schritt
+Schritt 7800  C=2  Loss 0.3241  Feld-Acc 0.853  exakt 0.019  0.181 s/Schritt
+Schritt 7900  C=2  Loss 0.3229  Feld-Acc 0.854  exakt 0.021  0.181 s/Schritt
+Schritt 8000  C=2  Loss 0.3172  Feld-Acc 0.857  exakt 0.020  0.181 s/Schritt
+== Eval Schritt 8000 C=2: bal:0.86 exakt:0.02 zx:0.92 un:0.87 e1:0.99 e2:0.96 e3-4:0.92 e5-8:0.87 e9-16:0.81 e17-99:0.67
+### Schritt 8000: 4 Gedanken
+Schritt 8100  C=4  Loss 0.3752  Feld-Acc 0.827  exakt 0.015  0.227 s/Schritt
+Schritt 8200  C=4  Loss 0.3413  Feld-Acc 0.845  exakt 0.019  0.218 s/Schritt
+Schritt 8300  C=4  Loss 0.3321  Feld-Acc 0.851  exakt 0.024  0.217 s/Schritt
+Schritt 8400  C=4  Loss 0.3260  Feld-Acc 0.853  exakt 0.023  0.217 s/Schritt
+Schritt 8500  C=4  Loss 0.3218  Feld-Acc 0.855  exakt 0.023  0.217 s/Schritt
+== Eval Schritt 8500 C=4: bal:0.86 exakt:0.03 zx:0.92 un:0.87 e1:0.99 e2:0.96 e3-4:0.92 e5-8:0.88 e9-16:0.82 e17-99:0.68
+Schritt 8600  C=4  Loss 0.3161  Feld-Acc 0.858  exakt 0.027  0.225 s/Schritt
+Schritt 8700  C=4  Loss 0.3114  Feld-Acc 0.861  exakt 0.026  0.217 s/Schritt
+Schritt 8800  C=4  Loss 0.3104  Feld-Acc 0.862  exakt 0.028  0.217 s/Schritt
+Schritt 8900  C=4  Loss 0.3020  Feld-Acc 0.866  exakt 0.028  0.217 s/Schritt
+Schritt 9000  C=4  Loss 0.3007  Feld-Acc 0.867  exakt 0.028  0.217 s/Schritt
+== Eval Schritt 9000 C=4: bal:0.87 exakt:0.03 zx:0.93 un:0.88 e1:0.99 e2:0.96 e3-4:0.93 e5-8:0.89 e9-16:0.83 e17-99:0.70
+Schritt 9100  C=4  Loss 0.2962  Feld-Acc 0.868  exakt 0.030  0.226 s/Schritt
+Schritt 9200  C=4  Loss 0.2916  Feld-Acc 0.872  exakt 0.033  0.217 s/Schritt
+Schritt 9300  C=4  Loss 0.2895  Feld-Acc 0.873  exakt 0.034  0.217 s/Schritt
+Schritt 9400  C=4  Loss 0.2864  Feld-Acc 0.874  exakt 0.033  0.217 s/Schritt
+Schritt 9500  C=4  Loss 0.2828  Feld-Acc 0.876  exakt 0.036  0.217 s/Schritt
+== Eval Schritt 9500 C=4: bal:0.88 exakt:0.04 zx:0.94 un:0.88 e1:0.99 e2:0.96 e3-4:0.93 e5-8:0.89 e9-16:0.85 e17-99:0.72
+Schritt 9600  C=4  Loss 0.2777  Feld-Acc 0.878  exakt 0.036  0.225 s/Schritt
+Schritt 9700  C=4  Loss 0.2790  Feld-Acc 0.878  exakt 0.036  0.217 s/Schritt
+Schritt 9800  C=4  Loss 0.2776  Feld-Acc 0.878  exakt 0.037  0.217 s/Schritt
+Schritt 9900  C=4  Loss 0.2692  Feld-Acc 0.883  exakt 0.041  0.217 s/Schritt
+Schritt 10000  C=4  Loss 0.2714  Feld-Acc 0.882  exakt 0.039  0.217 s/Schritt
+== Eval Schritt 10000 C=4: bal:0.88 exakt:0.04 zx:0.94 un:0.88 e1:0.99 e2:0.96 e3-4:0.93 e5-8:0.90 e9-16:0.85 e17-99:0.73
+Schritt 10100  C=4  Loss 0.2678  Feld-Acc 0.883  exakt 0.040  0.225 s/Schritt
+Schritt 10200  C=4  Loss 0.2679  Feld-Acc 0.883  exakt 0.044  0.217 s/Schritt
+Schritt 10300  C=4  Loss 0.2638  Feld-Acc 0.885  exakt 0.047  0.217 s/Schritt
+Schritt 10400  C=4  Loss 0.2580  Feld-Acc 0.888  exakt 0.045  0.217 s/Schritt
+Schritt 10500  C=4  Loss 0.2575  Feld-Acc 0.888  exakt 0.047  0.217 s/Schritt
+== Eval Schritt 10500 C=4: bal:0.89 exakt:0.04 zx:0.95 un:0.90 e1:0.99 e2:0.97 e3-4:0.94 e5-8:0.91 e9-16:0.86 e17-99:0.74
+Schritt 10600  C=4  Loss 0.2543  Feld-Acc 0.890  exakt 0.048  0.225 s/Schritt
+Schritt 10700  C=4  Loss 0.2500  Feld-Acc 0.892  exakt 0.049  0.217 s/Schritt
+Schritt 10800  C=4  Loss 0.2583  Feld-Acc 0.889  exakt 0.049  0.217 s/Schritt
+Schritt 10900  C=4  Loss 0.2501  Feld-Acc 0.893  exakt 0.052  0.217 s/Schritt
+Schritt 11000  C=4  Loss 0.2481  Feld-Acc 0.894  exakt 0.053  0.217 s/Schritt
+== Eval Schritt 11000 C=4: bal:0.89 exakt:0.05 zx:0.94 un:0.90 e1:0.99 e2:0.97 e3-4:0.94 e5-8:0.91 e9-16:0.87 e17-99:0.77
+### Schritt 11000: 8 Gedanken
+Schritt 11100  C=8  Loss 0.2701  Feld-Acc 0.883  exakt 0.048  0.338 s/Schritt
+Schritt 11200  C=8  Loss 0.2550  Feld-Acc 0.890  exakt 0.055  0.329 s/Schritt
+Schritt 11300  C=8  Loss 0.2487  Feld-Acc 0.894  exakt 0.057  0.329 s/Schritt
+Schritt 11400  C=8  Loss 0.2531  Feld-Acc 0.891  exakt 0.055  0.329 s/Schritt
+Schritt 11500  C=8  Loss 0.2405  Feld-Acc 0.897  exakt 0.059  0.330 s/Schritt
+== Eval Schritt 11500 C=8: bal:0.89 exakt:0.06 zx:0.95 un:0.90 e1:0.99 e2:0.97 e3-4:0.94 e5-8:0.91 e9-16:0.87 e17-99:0.75
+Schritt 11600  C=8  Loss 0.2432  Feld-Acc 0.896  exakt 0.061  0.341 s/Schritt
+Schritt 11700  C=8  Loss 0.2397  Feld-Acc 0.898  exakt 0.061  0.330 s/Schritt
+Schritt 11800  C=8  Loss 0.2362  Feld-Acc 0.900  exakt 0.065  0.330 s/Schritt
+Schritt 11900  C=8  Loss 0.2348  Feld-Acc 0.900  exakt 0.065  0.331 s/Schritt
+Schritt 12000  C=8  Loss 0.2288  Feld-Acc 0.903  exakt 0.068  0.330 s/Schritt
+== Eval Schritt 12000 C=8: bal:0.90 exakt:0.07 zx:0.95 un:0.91 e1:0.99 e2:0.97 e3-4:0.94 e5-8:0.91 e9-16:0.87 e17-99:0.78
+Schritt 12100  C=8  Loss 0.2303  Feld-Acc 0.902  exakt 0.068  0.341 s/Schritt
+Schritt 12200  C=8  Loss 0.2268  Feld-Acc 0.904  exakt 0.074  0.331 s/Schritt
+Schritt 12300  C=8  Loss 0.2258  Feld-Acc 0.905  exakt 0.072  0.331 s/Schritt
+Schritt 12400  C=8  Loss 0.2254  Feld-Acc 0.905  exakt 0.077  0.330 s/Schritt
+Schritt 12500  C=8  Loss 0.2224  Feld-Acc 0.906  exakt 0.078  0.330 s/Schritt
+== Eval Schritt 12500 C=8: bal:0.90 exakt:0.08 zx:0.95 un:0.91 e1:0.99 e2:0.97 e3-4:0.95 e5-8:0.92 e9-16:0.88 e17-99:0.78
+Schritt 12600  C=8  Loss 0.2163  Feld-Acc 0.909  exakt 0.079  0.340 s/Schritt
+Schritt 12700  C=8  Loss 0.2163  Feld-Acc 0.909  exakt 0.079  0.331 s/Schritt
+Schritt 12800  C=8  Loss 0.2181  Feld-Acc 0.908  exakt 0.080  0.331 s/Schritt
+Schritt 12900  C=8  Loss 0.2192  Feld-Acc 0.908  exakt 0.081  0.331 s/Schritt
+Schritt 13000  C=8  Loss 0.2118  Feld-Acc 0.911  exakt 0.084  0.332 s/Schritt
+== Eval Schritt 13000 C=8: bal:0.91 exakt:0.08 zx:0.96 un:0.92 e1:0.99 e2:0.97 e3-4:0.95 e5-8:0.92 e9-16:0.89 e17-99:0.81
+Schritt 13100  C=8  Loss 0.2110  Feld-Acc 0.912  exakt 0.088  0.340 s/Schritt
+Schritt 13200  C=8  Loss 0.2102  Feld-Acc 0.912  exakt 0.090  0.330 s/Schritt
+Schritt 13300  C=8  Loss 0.2104  Feld-Acc 0.912  exakt 0.091  0.329 s/Schritt
+Schritt 13400  C=8  Loss 0.2056  Feld-Acc 0.914  exakt 0.091  0.329 s/Schritt
+Schritt 13500  C=8  Loss 0.2055  Feld-Acc 0.914  exakt 0.094  0.329 s/Schritt
+== Eval Schritt 13500 C=8: bal:0.91 exakt:0.09 zx:0.96 un:0.92 e1:0.99 e2:0.97 e3-4:0.95 e5-8:0.93 e9-16:0.89 e17-99:0.79
+Schritt 13600  C=8  Loss 0.2021  Feld-Acc 0.915  exakt 0.096  0.339 s/Schritt
+Schritt 13700  C=8  Loss 0.2000  Feld-Acc 0.917  exakt 0.099  0.329 s/Schritt
+Schritt 13800  C=8  Loss 0.2000  Feld-Acc 0.917  exakt 0.101  0.329 s/Schritt
+Schritt 13900  C=8  Loss 0.1964  Feld-Acc 0.918  exakt 0.102  0.329 s/Schritt
+Schritt 14000  C=8  Loss 0.1963  Feld-Acc 0.918  exakt 0.102  0.330 s/Schritt
+== Eval Schritt 14000 C=8: bal:0.92 exakt:0.10 zx:0.97 un:0.92 e1:0.99 e2:0.97 e3-4:0.96 e5-8:0.93 e9-16:0.91 e17-99:0.82
+Schritt 14100  C=8  Loss 0.1923  Feld-Acc 0.920  exakt 0.107  0.339 s/Schritt
+Schritt 14200  C=8  Loss 0.1945  Feld-Acc 0.919  exakt 0.108  0.329 s/Schritt
+Schritt 14300  C=8  Loss 0.1919  Feld-Acc 0.921  exakt 0.112  0.329 s/Schritt
+Schritt 14400  C=8  Loss 0.1932  Feld-Acc 0.920  exakt 0.111  0.329 s/Schritt
+Schritt 14500  C=8  Loss 0.1917  Feld-Acc 0.920  exakt 0.110  0.329 s/Schritt
+== Eval Schritt 14500 C=8: bal:0.92 exakt:0.12 zx:0.96 un:0.92 e1:0.99 e2:0.97 e3-4:0.95 e5-8:0.93 e9-16:0.90 e17-99:0.82
+Schritt 14600  C=8  Loss 0.1882  Feld-Acc 0.923  exakt 0.114  0.340 s/Schritt
+Schritt 14700  C=8  Loss 0.1875  Feld-Acc 0.923  exakt 0.117  0.332 s/Schritt
+Schritt 14800  C=8  Loss 0.1897  Feld-Acc 0.922  exakt 0.120  0.331 s/Schritt
+Schritt 14900  C=8  Loss 0.1843  Feld-Acc 0.924  exakt 0.121  0.330 s/Schritt
+Schritt 15000  C=8  Loss 0.1851  Feld-Acc 0.923  exakt 0.123  0.330 s/Schritt
+== Eval Schritt 15000 C=8: bal:0.92 exakt:0.12 zx:0.97 un:0.93 e1:0.99 e2:0.98 e3-4:0.95 e5-8:0.93 e9-16:0.91 e17-99:0.83
+Schritt 15100  C=8  Loss 0.1823  Feld-Acc 0.925  exakt 0.131  0.341 s/Schritt
+Schritt 15200  C=8  Loss 0.1810  Feld-Acc 0.926  exakt 0.131  0.329 s/Schritt
+Schritt 15300  C=8  Loss 0.1799  Feld-Acc 0.926  exakt 0.127  0.328 s/Schritt
+Schritt 15400  C=8  Loss 0.1760  Feld-Acc 0.928  exakt 0.132  0.330 s/Schritt
+Schritt 15500  C=8  Loss 0.1771  Feld-Acc 0.928  exakt 0.133  0.330 s/Schritt
+== Eval Schritt 15500 C=8: bal:0.93 exakt:0.14 zx:0.97 un:0.93 e1:0.99 e2:0.98 e3-4:0.96 e5-8:0.94 e9-16:0.91 e17-99:0.83
+Schritt 15600  C=8  Loss 0.1747  Feld-Acc 0.928  exakt 0.132  0.338 s/Schritt
+Schritt 15700  C=8  Loss 0.1741  Feld-Acc 0.929  exakt 0.138  0.326 s/Schritt
+Schritt 15800  C=8  Loss 0.1707  Feld-Acc 0.930  exakt 0.143  0.326 s/Schritt
+Schritt 15900  C=8  Loss 0.1740  Feld-Acc 0.929  exakt 0.141  0.325 s/Schritt
+Schritt 16000  C=8  Loss 0.1710  Feld-Acc 0.930  exakt 0.145  0.326 s/Schritt
+== Eval Schritt 16000 C=8: bal:0.94 exakt:0.15 zx:0.98 un:0.94 e1:0.99 e2:0.98 e3-4:0.96 e5-8:0.94 e9-16:0.92 e17-99:0.85
+Schritt 16100  C=8  Loss 0.1665  Feld-Acc 0.932  exakt 0.148  0.337 s/Schritt
+Schritt 16200  C=8  Loss 0.1699  Feld-Acc 0.931  exakt 0.149  0.327 s/Schritt
+Schritt 16300  C=8  Loss 0.1685  Feld-Acc 0.931  exakt 0.148  0.326 s/Schritt
+Schritt 16400  C=8  Loss 0.1677  Feld-Acc 0.931  exakt 0.154  0.326 s/Schritt
+Schritt 16500  C=8  Loss 0.1631  Feld-Acc 0.933  exakt 0.154  0.327 s/Schritt
+== Eval Schritt 16500 C=8: bal:0.94 exakt:0.17 zx:0.98 un:0.94 e1:0.99 e2:0.98 e3-4:0.96 e5-8:0.95 e9-16:0.93 e17-99:0.85
+Schritt 16600  C=8  Loss 0.1662  Feld-Acc 0.933  exakt 0.158  0.336 s/Schritt
+Schritt 16700  C=8  Loss 0.1630  Feld-Acc 0.934  exakt 0.153  0.326 s/Schritt
+Schritt 16800  C=8  Loss 0.1599  Feld-Acc 0.935  exakt 0.164  0.327 s/Schritt
+Schritt 16900  C=8  Loss 0.1623  Feld-Acc 0.934  exakt 0.164  0.326 s/Schritt
+Schritt 17000  C=8  Loss 0.1621  Feld-Acc 0.934  exakt 0.162  0.326 s/Schritt
+== Eval Schritt 17000 C=8: bal:0.94 exakt:0.17 zx:0.98 un:0.94 e1:0.99 e2:0.98 e3-4:0.97 e5-8:0.95 e9-16:0.93 e17-99:0.86
+Schritt 17100  C=8  Loss 0.1553  Feld-Acc 0.938  exakt 0.168  0.335 s/Schritt
+Schritt 17200  C=8  Loss 0.1561  Feld-Acc 0.937  exakt 0.165  0.325 s/Schritt
+Schritt 17300  C=8  Loss 0.1534  Feld-Acc 0.938  exakt 0.173  0.325 s/Schritt
+Schritt 17400  C=8  Loss 0.1544  Feld-Acc 0.938  exakt 0.176  0.326 s/Schritt
+Schritt 17500  C=8  Loss 0.1558  Feld-Acc 0.937  exakt 0.174  0.326 s/Schritt
+== Eval Schritt 17500 C=8: bal:0.94 exakt:0.17 zx:0.97 un:0.94 e1:0.99 e2:0.98 e3-4:0.96 e5-8:0.94 e9-16:0.92 e17-99:0.85
+Schritt 17600  C=8  Loss 0.1520  Feld-Acc 0.939  exakt 0.181  0.335 s/Schritt
+Schritt 17700  C=8  Loss 0.1505  Feld-Acc 0.939  exakt 0.181  0.328 s/Schritt
+Schritt 17800  C=8  Loss 0.1480  Feld-Acc 0.940  exakt 0.185  0.329 s/Schritt
+Schritt 17900  C=8  Loss 0.1480  Feld-Acc 0.941  exakt 0.188  0.329 s/Schritt
+Schritt 18000  C=8  Loss 0.1487  Feld-Acc 0.940  exakt 0.188  0.328 s/Schritt
+== Eval Schritt 18000 C=8: bal:0.94 exakt:0.21 zx:0.98 un:0.95 e1:0.99 e2:0.98 e3-4:0.97 e5-8:0.95 e9-16:0.94 e17-99:0.87
+Schritt 18100  C=8  Loss 0.1449  Feld-Acc 0.942  exakt 0.196  0.339 s/Schritt
+Schritt 18200  C=8  Loss 0.1541  Feld-Acc 0.939  exakt 0.179  0.329 s/Schritt
+Schritt 18300  C=8  Loss 0.1501  Feld-Acc 0.940  exakt 0.187  0.330 s/Schritt
+Schritt 18400  C=8  Loss 0.1423  Feld-Acc 0.943  exakt 0.195  0.330 s/Schritt
+Schritt 18500  C=8  Loss 0.1420  Feld-Acc 0.944  exakt 0.200  0.330 s/Schritt
+== Eval Schritt 18500 C=8: bal:0.94 exakt:0.20 zx:0.98 un:0.95 e1:0.99 e2:0.98 e3-4:0.97 e5-8:0.95 e9-16:0.93 e17-99:0.86
+Schritt 18600  C=8  Loss 0.1457  Feld-Acc 0.942  exakt 0.200  0.340 s/Schritt
+Schritt 18700  C=8  Loss 0.1384  Feld-Acc 0.945  exakt 0.205  0.330 s/Schritt
+Schritt 18800  C=8  Loss 0.1441  Feld-Acc 0.943  exakt 0.203  0.330 s/Schritt
+Schritt 18900  C=8  Loss 0.1424  Feld-Acc 0.943  exakt 0.204  0.330 s/Schritt
+Schritt 19000  C=8  Loss 0.1341  Feld-Acc 0.946  exakt 0.213  0.330 s/Schritt
+== Eval Schritt 19000 C=8: bal:0.94 exakt:0.21 zx:0.98 un:0.95 e1:0.99 e2:0.97 e3-4:0.97 e5-8:0.95 e9-16:0.93 e17-99:0.87
+Schritt 19100  C=8  Loss 0.1370  Feld-Acc 0.945  exakt 0.208  0.339 s/Schritt
+Schritt 19200  C=8  Loss 0.1397  Feld-Acc 0.945  exakt 0.207  0.330 s/Schritt
+Schritt 19300  C=8  Loss 0.1349  Feld-Acc 0.946  exakt 0.213  0.329 s/Schritt
+Schritt 19400  C=8  Loss 0.1351  Feld-Acc 0.946  exakt 0.214  0.330 s/Schritt
+Schritt 19500  C=8  Loss 0.1339  Feld-Acc 0.947  exakt 0.218  0.330 s/Schritt
+== Eval Schritt 19500 C=8: bal:0.95 exakt:0.22 zx:0.98 un:0.95 e1:0.99 e2:0.98 e3-4:0.97 e5-8:0.95 e9-16:0.94 e17-99:0.88
+Schritt 19600  C=8  Loss 0.1340  Feld-Acc 0.947  exakt 0.224  0.339 s/Schritt
+Schritt 19700  C=8  Loss 0.1333  Feld-Acc 0.948  exakt 0.223  0.329 s/Schritt
+Schritt 19800  C=8  Loss 0.1323  Feld-Acc 0.948  exakt 0.227  0.329 s/Schritt
+Schritt 19900  C=8  Loss 0.1289  Feld-Acc 0.949  exakt 0.231  0.329 s/Schritt
+Schritt 20000  C=8  Loss 0.1293  Feld-Acc 0.949  exakt 0.234  0.329 s/Schritt
+== Eval Schritt 20000 C=8: bal:0.95 exakt:0.23 zx:0.99 un:0.95 e1:0.99 e2:0.98 e3-4:0.97 e5-8:0.96 e9-16:0.94 e17-99:0.90
+Config: {'name': 'r8_coconut_v6_s2', 'modus': 'coconut', 'n': 8, 'd_max': 10, 'train_anzahl': 2000000, 'val_anzahl': 2000, 'daten_seed': 0, 'seed': 2, 'anytime': False, 'stufen': [[0, 2000], [1, 3000], [2, 3000], [4, 3000], [8, 1]], 'schritte': 20000, 'batch': 256, 'lr': 0.0003, 'warmup': 500, 'weight_decay': 0.01, 'n_layer': 2, 'n_head': 8, 'n_embd': 768, 'log_alle': 100, 'eval_alle': 500, 'save_path': 'laeufe/v6'}
+Daten: 2000000 Train, 2000 Val, Anteil erreichbar 0.50
+Parameter: 14.3 M, Gerät mps
+### Schritt 0: 0 Gedanken
+Schritt 100  C=0  Loss 0.6971  Feld-Acc 0.501  exakt 0.000  0.161 s/Schritt
+Schritt 200  C=0  Loss 0.6949  Feld-Acc 0.502  exakt 0.000  0.155 s/Schritt
+Schritt 300  C=0  Loss 0.6509  Feld-Acc 0.607  exakt 0.000  0.155 s/Schritt
+Schritt 400  C=0  Loss 0.6181  Feld-Acc 0.657  exakt 0.000  0.155 s/Schritt
+Schritt 500  C=0  Loss 0.6105  Feld-Acc 0.663  exakt 0.000  0.155 s/Schritt
+== Eval Schritt 500 C=0: bal:0.67 exakt:0.00 zx:0.68 un:0.70 e1:1.00 e2:0.99 e3-4:0.89 e5-8:0.71 e9-16:0.44 e17-99:0.31
+Schritt 600  C=0  Loss 0.6095  Feld-Acc 0.664  exakt 0.001  0.164 s/Schritt
+Schritt 700  C=0  Loss 0.6055  Feld-Acc 0.666  exakt 0.001  0.155 s/Schritt
+Schritt 800  C=0  Loss 0.6058  Feld-Acc 0.666  exakt 0.001  0.155 s/Schritt
+Schritt 900  C=0  Loss 0.6025  Feld-Acc 0.669  exakt 0.001  0.156 s/Schritt
+Schritt 1000  C=0  Loss 0.5981  Feld-Acc 0.673  exakt 0.001  0.155 s/Schritt
+== Eval Schritt 1000 C=0: bal:0.67 exakt:0.00 zx:0.70 un:0.72 e1:1.00 e2:0.98 e3-4:0.87 e5-8:0.69 e9-16:0.46 e17-99:0.31
+Schritt 1100  C=0  Loss 0.5931  Feld-Acc 0.677  exakt 0.001  0.163 s/Schritt
+Schritt 1200  C=0  Loss 0.5882  Feld-Acc 0.681  exakt 0.001  0.156 s/Schritt
+Schritt 1300  C=0  Loss 0.5842  Feld-Acc 0.685  exakt 0.001  0.155 s/Schritt
+Schritt 1400  C=0  Loss 0.5846  Feld-Acc 0.683  exakt 0.001  0.156 s/Schritt
+Schritt 1500  C=0  Loss 0.5783  Feld-Acc 0.689  exakt 0.001  0.155 s/Schritt
+== Eval Schritt 1500 C=0: bal:0.69 exakt:0.00 zx:0.73 un:0.72 e1:1.00 e2:0.96 e3-4:0.85 e5-8:0.71 e9-16:0.52 e17-99:0.36
+Schritt 1600  C=0  Loss 0.5749  Feld-Acc 0.692  exakt 0.001  0.162 s/Schritt
+Schritt 1700  C=0  Loss 0.5711  Feld-Acc 0.694  exakt 0.001  0.155 s/Schritt
+Schritt 1800  C=0  Loss 0.5677  Feld-Acc 0.697  exakt 0.001  0.156 s/Schritt
+Schritt 1900  C=0  Loss 0.5625  Feld-Acc 0.700  exakt 0.001  0.155 s/Schritt
+Schritt 2000  C=0  Loss 0.5648  Feld-Acc 0.699  exakt 0.001  0.156 s/Schritt
+== Eval Schritt 2000 C=0: bal:0.71 exakt:0.00 zx:0.77 un:0.75 e1:1.00 e2:0.94 e3-4:0.84 e5-8:0.73 e9-16:0.54 e17-99:0.36
+### Schritt 2000: 1 Gedanken
+Schritt 2100  C=1  Loss 0.6152  Feld-Acc 0.661  exakt 0.000  0.176 s/Schritt
+Schritt 2200  C=1  Loss 0.5856  Feld-Acc 0.684  exakt 0.001  0.168 s/Schritt
+Schritt 2300  C=1  Loss 0.5752  Feld-Acc 0.692  exakt 0.001  0.168 s/Schritt
+Schritt 2400  C=1  Loss 0.5752  Feld-Acc 0.692  exakt 0.001  0.168 s/Schritt
+Schritt 2500  C=1  Loss 0.5732  Feld-Acc 0.694  exakt 0.001  0.168 s/Schritt
+== Eval Schritt 2500 C=1: bal:0.70 exakt:0.00 zx:0.74 un:0.74 e1:1.00 e2:0.96 e3-4:0.86 e5-8:0.73 e9-16:0.54 e17-99:0.38
+Schritt 2600  C=1  Loss 0.5723  Feld-Acc 0.694  exakt 0.001  0.176 s/Schritt
+Schritt 2700  C=1  Loss 0.5661  Feld-Acc 0.699  exakt 0.001  0.169 s/Schritt
+Schritt 2800  C=1  Loss 0.5617  Feld-Acc 0.702  exakt 0.002  0.169 s/Schritt
+Schritt 2900  C=1  Loss 0.5563  Feld-Acc 0.707  exakt 0.001  0.169 s/Schritt
+Schritt 3000  C=1  Loss 0.5526  Feld-Acc 0.708  exakt 0.001  0.169 s/Schritt
+== Eval Schritt 3000 C=1: bal:0.71 exakt:0.00 zx:0.75 un:0.74 e1:1.00 e2:0.97 e3-4:0.86 e5-8:0.74 e9-16:0.55 e17-99:0.37
+Schritt 3100  C=1  Loss 0.5506  Feld-Acc 0.710  exakt 0.002  0.176 s/Schritt
+Schritt 3200  C=1  Loss 0.5487  Feld-Acc 0.712  exakt 0.001  0.169 s/Schritt
+Schritt 3300  C=1  Loss 0.5431  Feld-Acc 0.717  exakt 0.002  0.169 s/Schritt
+Schritt 3400  C=1  Loss 0.5464  Feld-Acc 0.713  exakt 0.002  0.169 s/Schritt
+Schritt 3500  C=1  Loss 0.5433  Feld-Acc 0.716  exakt 0.002  0.168 s/Schritt
+== Eval Schritt 3500 C=1: bal:0.72 exakt:0.00 zx:0.77 un:0.74 e1:1.00 e2:0.98 e3-4:0.89 e5-8:0.76 e9-16:0.57 e17-99:0.38
+Schritt 3600  C=1  Loss 0.5395  Feld-Acc 0.718  exakt 0.002  0.176 s/Schritt
+Schritt 3700  C=1  Loss 0.5342  Feld-Acc 0.722  exakt 0.002  0.168 s/Schritt
+Schritt 3800  C=1  Loss 0.5320  Feld-Acc 0.724  exakt 0.002  0.169 s/Schritt
+Schritt 3900  C=1  Loss 0.5302  Feld-Acc 0.726  exakt 0.002  0.169 s/Schritt
+Schritt 4000  C=1  Loss 0.5309  Feld-Acc 0.725  exakt 0.002  0.168 s/Schritt
+== Eval Schritt 4000 C=1: bal:0.73 exakt:0.00 zx:0.80 un:0.76 e1:0.99 e2:0.96 e3-4:0.87 e5-8:0.76 e9-16:0.59 e17-99:0.41
+Schritt 4100  C=1  Loss 0.5244  Feld-Acc 0.730  exakt 0.002  0.176 s/Schritt
+Schritt 4200  C=1  Loss 0.5250  Feld-Acc 0.729  exakt 0.002  0.168 s/Schritt
+Schritt 4300  C=1  Loss 0.5210  Feld-Acc 0.732  exakt 0.002  0.168 s/Schritt
+Schritt 4400  C=1  Loss 0.5210  Feld-Acc 0.732  exakt 0.003  0.168 s/Schritt
+Schritt 4500  C=1  Loss 0.5166  Feld-Acc 0.734  exakt 0.002  0.168 s/Schritt
+== Eval Schritt 4500 C=1: bal:0.75 exakt:0.00 zx:0.81 un:0.78 e1:1.00 e2:0.97 e3-4:0.88 e5-8:0.77 e9-16:0.61 e17-99:0.43
+Schritt 4600  C=1  Loss 0.5167  Feld-Acc 0.735  exakt 0.002  0.176 s/Schritt
+Schritt 4700  C=1  Loss 0.5173  Feld-Acc 0.734  exakt 0.003  0.168 s/Schritt
+Schritt 4800  C=1  Loss 0.5096  Feld-Acc 0.740  exakt 0.002  0.168 s/Schritt
+Schritt 4900  C=1  Loss 0.5108  Feld-Acc 0.740  exakt 0.003  0.168 s/Schritt
+Schritt 5000  C=1  Loss 0.5062  Feld-Acc 0.741  exakt 0.002  0.168 s/Schritt
+== Eval Schritt 5000 C=1: bal:0.75 exakt:0.00 zx:0.82 un:0.77 e1:1.00 e2:0.96 e3-4:0.89 e5-8:0.78 e9-16:0.63 e17-99:0.44
+### Schritt 5000: 2 Gedanken
+Schritt 5100  C=2  Loss 0.5239  Feld-Acc 0.733  exakt 0.002  0.189 s/Schritt
+Schritt 5200  C=2  Loss 0.5139  Feld-Acc 0.738  exakt 0.003  0.181 s/Schritt
+Schritt 5300  C=2  Loss 0.5102  Feld-Acc 0.741  exakt 0.003  0.181 s/Schritt
+Schritt 5400  C=2  Loss 0.5073  Feld-Acc 0.742  exakt 0.003  0.181 s/Schritt
+Schritt 5500  C=2  Loss 0.5020  Feld-Acc 0.746  exakt 0.003  0.181 s/Schritt
+== Eval Schritt 5500 C=2: bal:0.75 exakt:0.00 zx:0.81 un:0.78 e1:1.00 e2:0.96 e3-4:0.88 e5-8:0.78 e9-16:0.63 e17-99:0.43
+Schritt 5600  C=2  Loss 0.5033  Feld-Acc 0.745  exakt 0.004  0.189 s/Schritt
+Schritt 5700  C=2  Loss 0.4973  Feld-Acc 0.749  exakt 0.003  0.181 s/Schritt
+Schritt 5800  C=2  Loss 0.4979  Feld-Acc 0.748  exakt 0.003  0.181 s/Schritt
+Schritt 5900  C=2  Loss 0.4917  Feld-Acc 0.753  exakt 0.003  0.181 s/Schritt
+Schritt 6000  C=2  Loss 0.4892  Feld-Acc 0.755  exakt 0.004  0.181 s/Schritt
+== Eval Schritt 6000 C=2: bal:0.75 exakt:0.00 zx:0.82 un:0.78 e1:1.00 e2:0.97 e3-4:0.90 e5-8:0.79 e9-16:0.63 e17-99:0.44
+Schritt 6100  C=2  Loss 0.4892  Feld-Acc 0.755  exakt 0.003  0.189 s/Schritt
+Schritt 6200  C=2  Loss 0.4852  Feld-Acc 0.758  exakt 0.004  0.181 s/Schritt
+Schritt 6300  C=2  Loss 0.4790  Feld-Acc 0.761  exakt 0.004  0.181 s/Schritt
+Schritt 6400  C=2  Loss 0.4802  Feld-Acc 0.761  exakt 0.004  0.181 s/Schritt
+Schritt 6500  C=2  Loss 0.4805  Feld-Acc 0.761  exakt 0.004  0.181 s/Schritt
+== Eval Schritt 6500 C=2: bal:0.76 exakt:0.00 zx:0.82 un:0.78 e1:1.00 e2:0.97 e3-4:0.90 e5-8:0.80 e9-16:0.65 e17-99:0.47
+Schritt 6600  C=2  Loss 0.4744  Feld-Acc 0.764  exakt 0.005  0.189 s/Schritt
+Schritt 6700  C=2  Loss 0.4730  Feld-Acc 0.765  exakt 0.005  0.181 s/Schritt
+Schritt 6800  C=2  Loss 0.4698  Feld-Acc 0.767  exakt 0.004  0.181 s/Schritt
+Schritt 6900  C=2  Loss 0.4668  Feld-Acc 0.769  exakt 0.004  0.181 s/Schritt
+Schritt 7000  C=2  Loss 0.4653  Feld-Acc 0.770  exakt 0.005  0.183 s/Schritt
+== Eval Schritt 7000 C=2: bal:0.78 exakt:0.01 zx:0.84 un:0.80 e1:1.00 e2:0.96 e3-4:0.90 e5-8:0.80 e9-16:0.67 e17-99:0.49
+Schritt 7100  C=2  Loss 0.4631  Feld-Acc 0.771  exakt 0.004  0.191 s/Schritt
+Schritt 7200  C=2  Loss 0.4618  Feld-Acc 0.772  exakt 0.004  0.181 s/Schritt
+Schritt 7300  C=2  Loss 0.4572  Feld-Acc 0.775  exakt 0.005  0.181 s/Schritt
+Schritt 7400  C=2  Loss 0.4569  Feld-Acc 0.775  exakt 0.005  0.181 s/Schritt
+Schritt 7500  C=2  Loss 0.4588  Feld-Acc 0.774  exakt 0.005  0.181 s/Schritt
+== Eval Schritt 7500 C=2: bal:0.78 exakt:0.00 zx:0.86 un:0.80 e1:1.00 e2:0.97 e3-4:0.90 e5-8:0.81 e9-16:0.68 e17-99:0.49
+Schritt 7600  C=2  Loss 0.4573  Feld-Acc 0.775  exakt 0.005  0.189 s/Schritt
+Schritt 7700  C=2  Loss 0.4494  Feld-Acc 0.781  exakt 0.005  0.181 s/Schritt
+Schritt 7800  C=2  Loss 0.4435  Feld-Acc 0.784  exakt 0.006  0.181 s/Schritt
+Schritt 7900  C=2  Loss 0.4459  Feld-Acc 0.783  exakt 0.006  0.181 s/Schritt
+Schritt 8000  C=2  Loss 0.4451  Feld-Acc 0.784  exakt 0.006  0.181 s/Schritt
+== Eval Schritt 8000 C=2: bal:0.79 exakt:0.01 zx:0.86 un:0.81 e1:1.00 e2:0.97 e3-4:0.91 e5-8:0.83 e9-16:0.70 e17-99:0.52
+### Schritt 8000: 4 Gedanken
+Schritt 8100  C=4  Loss 0.4747  Feld-Acc 0.765  exakt 0.004  0.231 s/Schritt
+Schritt 8200  C=4  Loss 0.4504  Feld-Acc 0.781  exakt 0.005  0.222 s/Schritt
+Schritt 8300  C=4  Loss 0.4437  Feld-Acc 0.785  exakt 0.005  0.218 s/Schritt
+Schritt 8400  C=4  Loss 0.4412  Feld-Acc 0.786  exakt 0.005  0.218 s/Schritt
+Schritt 8500  C=4  Loss 0.4405  Feld-Acc 0.786  exakt 0.006  0.217 s/Schritt
+== Eval Schritt 8500 C=4: bal:0.79 exakt:0.01 zx:0.86 un:0.81 e1:1.00 e2:0.97 e3-4:0.90 e5-8:0.82 e9-16:0.70 e17-99:0.52
+Schritt 8600  C=4  Loss 0.4326  Feld-Acc 0.791  exakt 0.007  0.227 s/Schritt
+Schritt 8700  C=4  Loss 0.4341  Feld-Acc 0.790  exakt 0.007  0.217 s/Schritt
+Schritt 8800  C=4  Loss 0.4289  Feld-Acc 0.794  exakt 0.006  0.217 s/Schritt
+Schritt 8900  C=4  Loss 0.4263  Feld-Acc 0.795  exakt 0.007  0.217 s/Schritt
+Schritt 9000  C=4  Loss 0.4251  Feld-Acc 0.796  exakt 0.007  0.217 s/Schritt
+== Eval Schritt 9000 C=4: bal:0.80 exakt:0.01 zx:0.87 un:0.82 e1:0.99 e2:0.97 e3-4:0.91 e5-8:0.83 e9-16:0.70 e17-99:0.53
+Schritt 9100  C=4  Loss 0.4193  Feld-Acc 0.799  exakt 0.007  0.225 s/Schritt
+Schritt 9200  C=4  Loss 0.4163  Feld-Acc 0.801  exakt 0.008  0.217 s/Schritt
+Schritt 9300  C=4  Loss 0.4132  Feld-Acc 0.802  exakt 0.008  0.217 s/Schritt
+Schritt 9400  C=4  Loss 0.4111  Feld-Acc 0.804  exakt 0.008  0.216 s/Schritt
+Schritt 9500  C=4  Loss 0.4132  Feld-Acc 0.803  exakt 0.008  0.217 s/Schritt
+== Eval Schritt 9500 C=4: bal:0.81 exakt:0.01 zx:0.88 un:0.83 e1:0.99 e2:0.96 e3-4:0.90 e5-8:0.84 e9-16:0.73 e17-99:0.56
+Schritt 9600  C=4  Loss 0.4007  Feld-Acc 0.810  exakt 0.009  0.225 s/Schritt
+Schritt 9700  C=4  Loss 0.4024  Feld-Acc 0.810  exakt 0.009  0.217 s/Schritt
+Schritt 9800  C=4  Loss 0.4031  Feld-Acc 0.809  exakt 0.008  0.217 s/Schritt
+Schritt 9900  C=4  Loss 0.4016  Feld-Acc 0.810  exakt 0.009  0.217 s/Schritt
+Schritt 10000  C=4  Loss 0.4027  Feld-Acc 0.809  exakt 0.009  0.217 s/Schritt
+== Eval Schritt 10000 C=4: bal:0.81 exakt:0.01 zx:0.88 un:0.83 e1:0.99 e2:0.97 e3-4:0.91 e5-8:0.84 e9-16:0.74 e17-99:0.56
+Schritt 10100  C=4  Loss 0.3980  Feld-Acc 0.811  exakt 0.010  0.225 s/Schritt
+Schritt 10200  C=4  Loss 0.3938  Feld-Acc 0.814  exakt 0.008  0.217 s/Schritt
+Schritt 10300  C=4  Loss 0.3894  Feld-Acc 0.817  exakt 0.010  0.217 s/Schritt
+Schritt 10400  C=4  Loss 0.3870  Feld-Acc 0.818  exakt 0.010  0.217 s/Schritt
+Schritt 10500  C=4  Loss 0.3870  Feld-Acc 0.818  exakt 0.009  0.217 s/Schritt
+== Eval Schritt 10500 C=4: bal:0.81 exakt:0.01 zx:0.88 un:0.82 e1:1.00 e2:0.97 e3-4:0.92 e5-8:0.84 e9-16:0.73 e17-99:0.56
+Schritt 10600  C=4  Loss 0.3832  Feld-Acc 0.820  exakt 0.011  0.225 s/Schritt
+Schritt 10700  C=4  Loss 0.3849  Feld-Acc 0.819  exakt 0.011  0.217 s/Schritt
+Schritt 10800  C=4  Loss 0.3847  Feld-Acc 0.819  exakt 0.011  0.217 s/Schritt
+Schritt 10900  C=4  Loss 0.3760  Feld-Acc 0.825  exakt 0.012  0.217 s/Schritt
+Schritt 11000  C=4  Loss 0.3769  Feld-Acc 0.823  exakt 0.011  0.217 s/Schritt
+== Eval Schritt 11000 C=4: bal:0.83 exakt:0.01 zx:0.89 un:0.84 e1:0.99 e2:0.96 e3-4:0.91 e5-8:0.85 e9-16:0.76 e17-99:0.60
+### Schritt 11000: 8 Gedanken
+Schritt 11100  C=8  Loss 0.4001  Feld-Acc 0.811  exakt 0.010  0.337 s/Schritt
+Schritt 11200  C=8  Loss 0.3799  Feld-Acc 0.822  exakt 0.011  0.329 s/Schritt
+Schritt 11300  C=8  Loss 0.3750  Feld-Acc 0.825  exakt 0.011  0.329 s/Schritt
+Schritt 11400  C=8  Loss 0.3769  Feld-Acc 0.824  exakt 0.013  0.329 s/Schritt
+Schritt 11500  C=8  Loss 0.3718  Feld-Acc 0.826  exakt 0.012  0.329 s/Schritt
+== Eval Schritt 11500 C=8: bal:0.83 exakt:0.01 zx:0.90 un:0.84 e1:0.99 e2:0.97 e3-4:0.91 e5-8:0.85 e9-16:0.76 e17-99:0.62
+Schritt 11600  C=8  Loss 0.3664  Feld-Acc 0.830  exakt 0.013  0.339 s/Schritt
+Schritt 11700  C=8  Loss 0.3653  Feld-Acc 0.831  exakt 0.013  0.331 s/Schritt
+Schritt 11800  C=8  Loss 0.3681  Feld-Acc 0.828  exakt 0.013  0.331 s/Schritt
+Schritt 11900  C=8  Loss 0.3614  Feld-Acc 0.833  exakt 0.013  0.330 s/Schritt
+Schritt 12000  C=8  Loss 0.3585  Feld-Acc 0.833  exakt 0.013  0.331 s/Schritt
+== Eval Schritt 12000 C=8: bal:0.83 exakt:0.01 zx:0.91 un:0.84 e1:0.99 e2:0.96 e3-4:0.92 e5-8:0.85 e9-16:0.76 e17-99:0.59
+Schritt 12100  C=8  Loss 0.3541  Feld-Acc 0.836  exakt 0.014  0.341 s/Schritt
+Schritt 12200  C=8  Loss 0.3550  Feld-Acc 0.836  exakt 0.014  0.331 s/Schritt
+Schritt 12300  C=8  Loss 0.3550  Feld-Acc 0.836  exakt 0.015  0.331 s/Schritt
+Schritt 12400  C=8  Loss 0.3529  Feld-Acc 0.837  exakt 0.015  0.331 s/Schritt
+Schritt 12500  C=8  Loss 0.3493  Feld-Acc 0.839  exakt 0.017  0.331 s/Schritt
+== Eval Schritt 12500 C=8: bal:0.84 exakt:0.02 zx:0.91 un:0.85 e1:0.99 e2:0.96 e3-4:0.92 e5-8:0.86 e9-16:0.79 e17-99:0.64
+Schritt 12600  C=8  Loss 0.3457  Feld-Acc 0.841  exakt 0.017  0.341 s/Schritt
+Schritt 12700  C=8  Loss 0.3462  Feld-Acc 0.841  exakt 0.016  0.331 s/Schritt
+Schritt 12800  C=8  Loss 0.3455  Feld-Acc 0.842  exakt 0.015  0.330 s/Schritt
+Schritt 12900  C=8  Loss 0.3369  Feld-Acc 0.846  exakt 0.017  0.330 s/Schritt
+Schritt 13000  C=8  Loss 0.3403  Feld-Acc 0.844  exakt 0.018  0.328 s/Schritt
+== Eval Schritt 13000 C=8: bal:0.83 exakt:0.01 zx:0.90 un:0.84 e1:0.99 e2:0.96 e3-4:0.92 e5-8:0.85 e9-16:0.77 e17-99:0.61
+Schritt 13100  C=8  Loss 0.3398  Feld-Acc 0.844  exakt 0.018  0.339 s/Schritt
+Schritt 13200  C=8  Loss 0.3379  Feld-Acc 0.846  exakt 0.016  0.329 s/Schritt
+Schritt 13300  C=8  Loss 0.3347  Feld-Acc 0.848  exakt 0.018  0.329 s/Schritt
+Schritt 13400  C=8  Loss 0.3351  Feld-Acc 0.847  exakt 0.018  0.327 s/Schritt
+Schritt 13500  C=8  Loss 0.3303  Feld-Acc 0.849  exakt 0.020  0.329 s/Schritt
+== Eval Schritt 13500 C=8: bal:0.85 exakt:0.03 zx:0.92 un:0.86 e1:0.99 e2:0.96 e3-4:0.92 e5-8:0.87 e9-16:0.80 e17-99:0.65
+Schritt 13600  C=8  Loss 0.3268  Feld-Acc 0.851  exakt 0.019  0.338 s/Schritt
+Schritt 13700  C=8  Loss 0.3276  Feld-Acc 0.851  exakt 0.019  0.327 s/Schritt
+Schritt 13800  C=8  Loss 0.3254  Feld-Acc 0.852  exakt 0.019  0.326 s/Schritt
+Schritt 13900  C=8  Loss 0.3233  Feld-Acc 0.853  exakt 0.020  0.327 s/Schritt
+Schritt 14000  C=8  Loss 0.3247  Feld-Acc 0.852  exakt 0.022  0.328 s/Schritt
+== Eval Schritt 14000 C=8: bal:0.85 exakt:0.02 zx:0.91 un:0.86 e1:0.99 e2:0.96 e3-4:0.92 e5-8:0.87 e9-16:0.81 e17-99:0.65
+Schritt 14100  C=8  Loss 0.3189  Feld-Acc 0.856  exakt 0.022  0.338 s/Schritt
+Schritt 14200  C=8  Loss 0.3183  Feld-Acc 0.856  exakt 0.023  0.328 s/Schritt
+Schritt 14300  C=8  Loss 0.3187  Feld-Acc 0.856  exakt 0.021  0.328 s/Schritt
+Schritt 14400  C=8  Loss 0.3217  Feld-Acc 0.854  exakt 0.022  0.328 s/Schritt
+Schritt 14500  C=8  Loss 0.3161  Feld-Acc 0.857  exakt 0.022  0.327 s/Schritt
+== Eval Schritt 14500 C=8: bal:0.85 exakt:0.02 zx:0.91 un:0.86 e1:0.99 e2:0.97 e3-4:0.93 e5-8:0.87 e9-16:0.80 e17-99:0.65
+Schritt 14600  C=8  Loss 0.3157  Feld-Acc 0.857  exakt 0.025  0.337 s/Schritt
+Schritt 14700  C=8  Loss 0.3148  Feld-Acc 0.858  exakt 0.024  0.328 s/Schritt
+Schritt 14800  C=8  Loss 0.3085  Feld-Acc 0.861  exakt 0.024  0.327 s/Schritt
+Schritt 14900  C=8  Loss 0.3078  Feld-Acc 0.862  exakt 0.025  0.327 s/Schritt
+Schritt 15000  C=8  Loss 0.3040  Feld-Acc 0.864  exakt 0.025  0.328 s/Schritt
+== Eval Schritt 15000 C=8: bal:0.86 exakt:0.02 zx:0.93 un:0.87 e1:0.99 e2:0.96 e3-4:0.92 e5-8:0.87 e9-16:0.81 e17-99:0.67
+Schritt 15100  C=8  Loss 0.3073  Feld-Acc 0.862  exakt 0.026  0.338 s/Schritt
+Schritt 15200  C=8  Loss 0.3047  Feld-Acc 0.863  exakt 0.024  0.328 s/Schritt
+Schritt 15300  C=8  Loss 0.2983  Feld-Acc 0.866  exakt 0.029  0.328 s/Schritt
+Schritt 15400  C=8  Loss 0.3012  Feld-Acc 0.865  exakt 0.026  0.328 s/Schritt
+Schritt 15500  C=8  Loss 0.3011  Feld-Acc 0.865  exakt 0.025  0.327 s/Schritt
+== Eval Schritt 15500 C=8: bal:0.86 exakt:0.03 zx:0.92 un:0.87 e1:0.99 e2:0.97 e3-4:0.93 e5-8:0.88 e9-16:0.82 e17-99:0.69
+Schritt 15600  C=8  Loss 0.3000  Feld-Acc 0.866  exakt 0.026  0.338 s/Schritt
+Schritt 15700  C=8  Loss 0.2961  Feld-Acc 0.867  exakt 0.028  0.328 s/Schritt
+Schritt 15800  C=8  Loss 0.2986  Feld-Acc 0.867  exakt 0.028  0.328 s/Schritt
+Schritt 15900  C=8  Loss 0.2931  Feld-Acc 0.869  exakt 0.031  0.328 s/Schritt
+Schritt 16000  C=8  Loss 0.2923  Feld-Acc 0.870  exakt 0.029  0.328 s/Schritt
+== Eval Schritt 16000 C=8: bal:0.87 exakt:0.03 zx:0.93 un:0.88 e1:0.99 e2:0.96 e3-4:0.93 e5-8:0.89 e9-16:0.83 e17-99:0.70
+Schritt 16100  C=8  Loss 0.2907  Feld-Acc 0.871  exakt 0.030  0.338 s/Schritt
+Schritt 16200  C=8  Loss 0.2927  Feld-Acc 0.870  exakt 0.030  0.329 s/Schritt
+Schritt 16300  C=8  Loss 0.2869  Feld-Acc 0.872  exakt 0.031  0.329 s/Schritt
+Schritt 16400  C=8  Loss 0.2905  Feld-Acc 0.871  exakt 0.030  0.329 s/Schritt
+Schritt 16500  C=8  Loss 0.2821  Feld-Acc 0.874  exakt 0.034  0.327 s/Schritt
+== Eval Schritt 16500 C=8: bal:0.87 exakt:0.03 zx:0.93 un:0.88 e1:0.99 e2:0.96 e3-4:0.93 e5-8:0.89 e9-16:0.83 e17-99:0.70
+Schritt 16600  C=8  Loss 0.2898  Feld-Acc 0.871  exakt 0.030  0.339 s/Schritt
+Schritt 16700  C=8  Loss 0.2844  Feld-Acc 0.873  exakt 0.030  0.328 s/Schritt
+Schritt 16800  C=8  Loss 0.2803  Feld-Acc 0.875  exakt 0.031  0.328 s/Schritt
+Schritt 16900  C=8  Loss 0.2769  Feld-Acc 0.878  exakt 0.034  0.328 s/Schritt
+Schritt 17000  C=8  Loss 0.2776  Feld-Acc 0.877  exakt 0.033  0.328 s/Schritt
+== Eval Schritt 17000 C=8: bal:0.88 exakt:0.03 zx:0.94 un:0.88 e1:0.99 e2:0.97 e3-4:0.94 e5-8:0.90 e9-16:0.85 e17-99:0.71
+Schritt 17100  C=8  Loss 0.2739  Feld-Acc 0.879  exakt 0.036  0.338 s/Schritt
+Schritt 17200  C=8  Loss 0.2742  Feld-Acc 0.879  exakt 0.035  0.329 s/Schritt
+Schritt 17300  C=8  Loss 0.2749  Feld-Acc 0.879  exakt 0.038  0.328 s/Schritt
+Schritt 17400  C=8  Loss 0.2757  Feld-Acc 0.878  exakt 0.036  0.329 s/Schritt
+Schritt 17500  C=8  Loss 0.2691  Feld-Acc 0.882  exakt 0.038  0.328 s/Schritt
+== Eval Schritt 17500 C=8: bal:0.88 exakt:0.04 zx:0.93 un:0.88 e1:0.99 e2:0.97 e3-4:0.93 e5-8:0.90 e9-16:0.85 e17-99:0.71
+Schritt 17600  C=8  Loss 0.2714  Feld-Acc 0.881  exakt 0.038  0.338 s/Schritt
+Schritt 17700  C=8  Loss 0.2703  Feld-Acc 0.882  exakt 0.037  0.329 s/Schritt
+Schritt 17800  C=8  Loss 0.2643  Feld-Acc 0.884  exakt 0.041  0.328 s/Schritt
+Schritt 17900  C=8  Loss 0.2649  Feld-Acc 0.885  exakt 0.040  0.329 s/Schritt
+Schritt 18000  C=8  Loss 0.2661  Feld-Acc 0.883  exakt 0.041  0.329 s/Schritt
+== Eval Schritt 18000 C=8: bal:0.88 exakt:0.04 zx:0.94 un:0.89 e1:0.99 e2:0.96 e3-4:0.93 e5-8:0.90 e9-16:0.85 e17-99:0.73
+Schritt 18100  C=8  Loss 0.2634  Feld-Acc 0.885  exakt 0.041  0.338 s/Schritt
+Schritt 18200  C=8  Loss 0.2674  Feld-Acc 0.883  exakt 0.041  0.329 s/Schritt
+Schritt 18300  C=8  Loss 0.2621  Feld-Acc 0.885  exakt 0.042  0.329 s/Schritt
+Schritt 18400  C=8  Loss 0.2648  Feld-Acc 0.884  exakt 0.040  0.328 s/Schritt
+Schritt 18500  C=8  Loss 0.2589  Feld-Acc 0.887  exakt 0.044  0.328 s/Schritt
+== Eval Schritt 18500 C=8: bal:0.88 exakt:0.04 zx:0.94 un:0.89 e1:0.99 e2:0.97 e3-4:0.94 e5-8:0.90 e9-16:0.85 e17-99:0.72
+Schritt 18600  C=8  Loss 0.2578  Feld-Acc 0.887  exakt 0.043  0.339 s/Schritt
+Schritt 18700  C=8  Loss 0.2560  Feld-Acc 0.889  exakt 0.043  0.329 s/Schritt
+Schritt 18800  C=8  Loss 0.2553  Feld-Acc 0.889  exakt 0.045  0.329 s/Schritt
+Schritt 18900  C=8  Loss 0.2505  Feld-Acc 0.891  exakt 0.048  0.329 s/Schritt
+Schritt 19000  C=8  Loss 0.2537  Feld-Acc 0.890  exakt 0.045  0.329 s/Schritt
+== Eval Schritt 19000 C=8: bal:0.89 exakt:0.04 zx:0.95 un:0.89 e1:0.99 e2:0.97 e3-4:0.94 e5-8:0.90 e9-16:0.86 e17-99:0.74
+Schritt 19100  C=8  Loss 0.2524  Feld-Acc 0.891  exakt 0.045  0.338 s/Schritt
+Schritt 19200  C=8  Loss 0.2534  Feld-Acc 0.890  exakt 0.049  0.328 s/Schritt
+Schritt 19300  C=8  Loss 0.2489  Feld-Acc 0.892  exakt 0.048  0.329 s/Schritt
+Schritt 19400  C=8  Loss 0.2460  Feld-Acc 0.893  exakt 0.048  0.329 s/Schritt
+Schritt 19500  C=8  Loss 0.2439  Feld-Acc 0.894  exakt 0.049  0.329 s/Schritt
+== Eval Schritt 19500 C=8: bal:0.89 exakt:0.05 zx:0.94 un:0.90 e1:0.99 e2:0.96 e3-4:0.94 e5-8:0.90 e9-16:0.86 e17-99:0.75
+Schritt 19600  C=8  Loss 0.2474  Feld-Acc 0.893  exakt 0.051  0.339 s/Schritt
+Schritt 19700  C=8  Loss 0.2457  Feld-Acc 0.893  exakt 0.052  0.334 s/Schritt
+Schritt 19800  C=8  Loss 0.2414  Feld-Acc 0.896  exakt 0.052  0.329 s/Schritt
+Schritt 19900  C=8  Loss 0.2428  Feld-Acc 0.895  exakt 0.051  0.329 s/Schritt
+Schritt 20000  C=8  Loss 0.2409  Feld-Acc 0.896  exakt 0.057  0.329 s/Schritt
+== Eval Schritt 20000 C=8: bal:0.90 exakt:0.05 zx:0.95 un:0.90 e1:0.99 e2:0.97 e3-4:0.95 e5-8:0.91 e9-16:0.87 e17-99:0.76

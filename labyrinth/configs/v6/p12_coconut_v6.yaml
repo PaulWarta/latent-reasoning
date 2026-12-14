@@ -1,0 +1,29 @@
+# Ponder: Modell wählt selbst, nach wie vielen Gedanken (0..12) es antwortet. PonderNet-artig:
+# Loss = sum_k p_k * BCE_k + ponder_preis * E[Gedanken]. Feintuning von v8u_coconut_v6 (fest 8, ohne Uhr).
+# Frage: Denkt es bei kleinen erreichbaren Mengen kürzer, bei großen länger? Wie viel Genauigkeit kostet das?
+name: p12_coconut_v6
+modus: coconut
+init_von: laeufe/v6/v8u_coconut_v6/letzter.pt
+variabel: true
+uhr: false
+ponder: true
+ponder_preis: 0.002
+n: 8
+d_max: 3
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false
+stufen: [[12, 1]]
+schritte: 6000
+batch: 256
+lr: 1.0e-4
+warmup: 200
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6

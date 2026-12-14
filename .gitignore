@@ -1,9 +1,29 @@
-# Checkpoints und grosse Artefakte nicht ins Repo
+# Checkpoints und Modellgewichte (groß, lokal bzw. auf dem Server)
 *.pt
+*.pth
 *.bin
 *.safetensors
+*.ckpt
 checkpoints/
+
+# Erzeugte Trainingsdaten (mit generator.py/raster.py reproduzierbar, ~1 GB)
+labyrinth/data/
+*.npz
+*.npy
+
+# wandb-Offline-Runs (werden mit `wandb sync` hochgeladen, nicht über git)
 wandb/
+
+# Python / Editor / System
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
 .DS_Store
+.vscode/
+.idea/
+
+# Geheimnisse
+.env
+.env.*
+*.key
+.netrc

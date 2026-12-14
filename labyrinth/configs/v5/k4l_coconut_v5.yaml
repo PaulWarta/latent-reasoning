@@ -1,0 +1,40 @@
+# 4x4 lang: wie k4_*, aber Höchstdauer 8000 pro Stufe (k4 schaltete zu früh weiter), 40k Schritte.
+name: k4l_coconut_v5
+modus: coconut
+antwort_token: false     # Antwort an der letzten Position statt an [A]
+gedanken: 4              # nur Fallback; maßgeblich ist die dritte Zahl der Stufen
+loss: zwei              # zwei = Softmax nur über Ziel/Gegen-Ziel | voll = über alle Tokens
+
+groessen:
+  4: {train_anzahl: 3000000, d_train_max: 6, d_test_max: 6}
+  6: {train_anzahl: 200000, d_train_max: 8, d_test_max: 10}
+val_anzahl: 2000
+daten_version: 5
+daten_seed: 0
+seed: 0
+
+# Stufen [Größe, größte Entfernung]; nächste Stufe bei Train-Acc >= 0.9 über 500 Schritte,
+# frühestens nach 500, spätestens nach 3000 Schritten. 20 % der Batches aus früheren Stufen.
+curriculum_stufen: [[4, 1, 0], [4, 2, 0], [4, 4, 1], [4, 6, 2], [4, 6, 4]]   # [Größe, d_max, Gedanken]
+stufe_schwelle: 0.9
+stufe_fenster: 500
+stufe_min_schritte: 500
+stufe_max_schritte: 8000
+alt_anteil: 0.2
+schritte: 40000
+batch: 128
+lr: 3.0e-4
+warmup: 500
+weight_decay: 0.01
+
+n_layer: 2
+n_head: 8
+n_embd: 768
+n_positions: 128        # Positions-Embeddings für 0..127 (6x6: 40 + 8 Gedanken + [A])
+pos_offset: true        # jede Trainings-Batch an zufälliger Startposition
+
+log_alle: 50
+eval_alle: 500
+save_path: laeufe/v5
+wandb: false
+wandb_project: labyrinth-latent

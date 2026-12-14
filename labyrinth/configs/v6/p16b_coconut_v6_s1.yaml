@@ -1,0 +1,31 @@
+# Ponder MIT Uhr (Positions-Embeddings über die Gedanken): Modell wählt selbst 0..16 Gedanken.
+# p16b: wie p16, aber Preis 0,01 (p16 mit 0,002 nutzte immer alle 16 Gedanken; gemessener Gewinn pro Gedanke 0,008-0,1).
+# Seed 1: Selbststopp-Nachtraining vom Hauptmodell-Seed 1 (r8_coconut_v6_s1), sonst wie p16b.
+# Feintuning von r8_coconut_v6 (End-Loss, fest 8, mit Uhr) auf unterschiedlich schweren Labyrinthen.
+# Positions-Embeddings der Gedanken 9..16 werden normal mitgelernt. Loss = sum_k p_k*BCE_k + Preis*E[Gedanken].
+name: p16b_coconut_v6_s1
+modus: coconut
+init_von: laeufe/v6/r8_coconut_v6_s1/letzter.pt
+variabel: true
+uhr: true
+ponder: true
+ponder_preis: 0.01
+n: 8
+d_max: 3
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 1
+anytime: false
+stufen: [[16, 1]]
+schritte: 6000
+batch: 256
+lr: 1.0e-4
+warmup: 200
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6

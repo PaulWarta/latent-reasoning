@@ -1,0 +1,18 @@
+variante,gedanken,genauigkeit
+normal,6,0.98
+K=0,0,0.98
+K=1,1,0.98
+K=2,2,0.98
+K=3,3,0.98
+K=4,4,0.98
+K=5,5,0.98
+null,6,0.984
+rauschen,6,0.978
+mittel,6,0.98
+vertauscht,6,0.98
+nur Gedanke 1 vertauscht,6,0.98
+nur Gedanke 2 vertauscht,6,0.98
+nur Gedanke 3 vertauscht,6,0.98
+nur Gedanke 4 vertauscht,6,0.98
+nur Gedanke 5 vertauscht,6,0.98
+nur Gedanke 6 vertauscht,6,0.98

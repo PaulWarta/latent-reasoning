@@ -1,0 +1,24 @@
+# Verallgemeinerung A, ohne Reasoning: wie r8_ohne_v6 im 12x12-Raster mit 8x8-Labyrinthen.
+name: ga_ohne_v6
+modus: ohne
+labyrinth_n: 8
+n_max: 12
+n: 12
+d_max: 10                # nur für die Z/X-Vergleichsfrage
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false           # true = Loss auch an Q und jedem Gedanken
+stufen: [[0, 2000], [1, 3000], [2, 3000], [4, 3000], [8, 1]]   # [Gedanken, Dauer]; letzte bis Ende
+schritte: 20000
+batch: 256
+lr: 3.0e-4
+warmup: 500
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6

@@ -1,0 +1,26 @@
+# 16x16 mit Größen-Curriculum (von Grund auf auf 16x16 lernte kein Modell, alle ~0,63):
+# Stufe a: 8x8-Labyrinthe im 16x16-Raster, b: 12x12, c: 16x16. Jede Stufe startet vom Checkpoint der vorigen.
+name: g16c_coconut_v6_b
+modus: coconut
+labyrinth_n: 12
+d_max: 20
+stufen: [[8, 2000], [16, 1]]
+schritte: 10000
+lr: 1.0e-4
+n_layer: 2
+init_von: laeufe/v6/g16c_coconut_v6_a/letzter.pt
+n: 16                    # Raster 16x16, kleinere Labyrinthe an zufälliger Stelle, Rest zugemauert
+n_max: 16
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false
+batch: 256
+warmup: 500
+weight_decay: 0.01
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 1000
+save_path: laeufe/v6

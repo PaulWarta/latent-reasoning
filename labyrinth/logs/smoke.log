@@ -1,0 +1,17 @@
+Config: {'name': 'smoke', 'modus': 'coconut', 'gedanken': 4, 'n': 4, 'd_train_max': 4, 'd_test_max': 4, 'train_anzahl': 5000, 'val_anzahl': 500, 'daten_seed': 0, 'seed': 0, 'curriculum': [[0, 2], [100, 4]], 'schritte': 200, 'batch': 32, 'lr': 0.0001, 'weight_decay': 0.01, 'n_layer': 2, 'n_head': 8, 'n_embd': 768, 'log_alle': 20, 'eval_alle': 100, 'save_path': 'laeufe', 'wandb': False, 'wandb_project': 'labyrinth-latent'}
+Gerät: mps
+erzeuge maze4_d1-4_N5000_s0 ...
+erzeuge maze4_d1-4_N500_s123456 ...
+Parameter: 14.3 M
+Schritt 20  d_max 2  Loss 3.1858  Train-Acc 0.069  0.552 s/Schritt
+Schritt 40  d_max 2  Loss 2.8656  Train-Acc 0.089  0.152 s/Schritt
+Schritt 60  d_max 2  Loss 1.7963  Train-Acc 0.448  0.157 s/Schritt
+Schritt 80  d_max 2  Loss 1.3819  Train-Acc 0.502  0.169 s/Schritt
+Schritt 100  d_max 2  Loss 1.1700  Train-Acc 0.573  0.165 s/Schritt
+== Eval Schritt 100: Acc 0.540  Wahl 0.540  |  d1:0.55  d2:0.53  d3:0.56  d4:0.53
+Schritt 120  d_max 4  Loss 1.1782  Train-Acc 0.556  0.228 s/Schritt
+Schritt 140  d_max 4  Loss 1.1447  Train-Acc 0.562  0.156 s/Schritt
+Schritt 160  d_max 4  Loss 1.0250  Train-Acc 0.581  0.164 s/Schritt
+Schritt 180  d_max 4  Loss 1.0959  Train-Acc 0.562  0.154 s/Schritt
+Schritt 200  d_max 4  Loss 1.0944  Train-Acc 0.555  0.152 s/Schritt
+== Eval Schritt 200: Acc 0.514  Wahl 0.514  |  d1:0.51  d2:0.44  d3:0.57  d4:0.55

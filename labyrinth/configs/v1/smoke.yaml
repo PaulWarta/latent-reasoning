@@ -1,0 +1,24 @@
+# Lokaler Schnelltest (Studio, wenige Minuten): läuft alles durch? Ergebnis egal.
+name: smoke
+modus: coconut
+gedanken: 4
+n: 4
+d_train_max: 4
+d_test_max: 4
+train_anzahl: 5000
+val_anzahl: 500
+daten_seed: 0
+seed: 0
+curriculum: [[0, 2], [100, 4]]
+schritte: 200
+batch: 32
+lr: 1.0e-4
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 20
+eval_alle: 100
+save_path: laeufe/v1
+wandb: false
+wandb_project: labyrinth-latent

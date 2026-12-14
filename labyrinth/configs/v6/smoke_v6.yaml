@@ -1,0 +1,22 @@
+# v6: Raster-Eingabe (2D-Positionen, Wand-Bits pro Feld), Ziel = erreichbare Felder (BCE pro Feld).
+name: smoke_v6
+modus: coconut           # coconut | pause | ohne
+n: 4
+d_max: 6                 # nur für die Z/X-Vergleichsfrage
+train_anzahl: 20000
+val_anzahl: 500
+daten_seed: 0
+seed: 0
+anytime: false           # true = Loss auch an Q und jedem Gedanken
+stufen: [[0, 100], [2, 100], [4, 1]]
+schritte: 300
+batch: 256
+lr: 3.0e-4
+warmup: 500
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 50
+eval_alle: 100
+save_path: laeufe/v6

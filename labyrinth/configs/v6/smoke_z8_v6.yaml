@@ -1,0 +1,26 @@
+# v6z: zielgerichtet. Z und X im Raster markiert (gleiche Markierung), Loss NUR "Z erreichbar (1), X nicht (0)",
+# nur End-Loss, 8 Gedanken. Weitertrainiert vom End-Loss-Lauf r8_coconut_v6 (dort sieht man die BFS-Welle).
+# Frage: Richtet sich die Welle zum Ziel aus (Weg S->Z vor Seitenästen gleicher Entfernung)?
+name: smoke_z8_v6
+modus: coconut
+ziele: true
+init_von: laeufe/v6/r8_coconut_v6/letzter.pt
+n: 8
+d_max: 10
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false
+stufen: [[8, 1]]
+schritte: 20
+batch: 32
+lr: 1.0e-4
+warmup: 200
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 10
+eval_alle: 20
+save_path: /private/tmp/claude-501/-Users-paulwarta-Documents-Universit-t-DeepLearningSeminar-nosync-latent-reasoning-labyrinth/229e0e3a-7287-40c4-8dcb-4efdd56c99e2/scratchpad/laeufe

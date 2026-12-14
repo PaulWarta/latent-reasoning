@@ -1,0 +1,26 @@
+# Verallgemeinerung A, ohne Reasoning: Feintuning auf unterschiedlich großen Bereichen (wie ohne_var_v6).
+name: ga_ohne_var_v6
+modus: ohne
+init_von: laeufe/v6/ga_ohne_v6/letzter.pt
+variabel: true
+labyrinth_n: 8
+n_max: 12
+n: 12
+d_max: 3
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false
+stufen: [[0, 1]]
+schritte: 6000
+batch: 256
+lr: 1.0e-4
+warmup: 200
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6

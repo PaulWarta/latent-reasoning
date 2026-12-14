@@ -1,0 +1,22 @@
+# Kontrolle 13.12.: Pause mit fairer Lernrate 1e-4 (r8_pause_v6 lief mit 3e-4), sonst exakt wie r8_coconut_lr1e4_v6.
+name: r8_pause_lr1e4_v6
+modus: pause
+n: 8
+d_max: 10                # nur für die Z/X-Vergleichsfrage
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 0
+anytime: false           # true = Loss auch an Q und jedem Gedanken
+stufen: [[0, 2000], [1, 3000], [2, 3000], [4, 3000], [8, 1]]   # [Gedanken, Dauer]; letzte bis Ende
+schritte: 20000
+batch: 256
+lr: 1.0e-4                # faire Lernrate: Ohne mit 1e-4 (r8_ohne_lr1e4_v6) war viel besser als mit 3e-4
+warmup: 500
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6
