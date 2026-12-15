@@ -1,18 +1,18 @@
 """
-Was "denken" die Gedanken? Für jeden Gedanken h_i: Skalarprodukt mit jedem Symbol-Embedding E[c].
-Weil Eingabe- und Ausgabe-Embeddings geteilt sind, ist <h_i, E[c]> das Logit, das der Gedanke dem Symbol c gibt.
-Ab Daten v4 haben die Felder pro Labyrinth zufällige Namen; über perm[feld] = Symbol wird zurück aufs Raster abgebildet.
+What do the thoughts "think" (edge-list versions v2-v5)? For every thought h_i: dot product with every symbol
+embedding E[c]. Because input and output embeddings are shared, <h_i, E[c]> is the logit the thought gives symbol c.
+From data v4 on the cells have random names per maze; perm[cell] = symbol maps them back onto the grid.
 
-  1. Bild: Heatmap jedes Gedankens über dem Labyrinth (Softmax über die n*n Felder) für mehrere Beispiele
-  2. Gruppen (wie Zhu et al. Tab. 5), mittleres Skalarprodukt pro Gedanke i (verglichen mit Entfernung i):
-       erreicht     = Entfernung <= i (ohne Ziel)
-       Front        = Entfernung == i (ohne Ziel)
-       Weg          = Feld auf dem Weg zum Ziel nach i Schritten (ohne Ziel)
-       später       = erreichbar, aber weiter als i (ohne Ziel)
-       unerreichbar = anderer Bereich (ohne Gegen-Ziel)
-       Ziel / Gegen-Ziel = die beiden Felder aus der Frage (stehen im Prompt, daher getrennt)
+  1. Image: heatmap of every thought over the maze (softmax over the n*n cells) for several examples
+  2. Groups (as in Zhu et al. Tab. 5), mean dot product per thought i (compared with distance i):
+       erreicht     = distance <= i (without target)               ("reached")
+       Front        = distance == i (without target)               ("frontier")
+       Weg          = cell on the path to the target after i steps ("path")
+       später       = reachable, but farther than i                ("later")
+       unerreichbar = other region (without decoy)                 ("unreachable")
+       Ziel / Gegen-Ziel = the two cells from the question (they are in the prompt, so kept separate)
 
-Aufruf (aus labyrinth/):
+Usage (from labyrinth/):
     python heatmap.py laeufe/coconut_v4_s0/letzter.pt --d 4 --gruppen 1000
 """
 import argparse
@@ -21,168 +21,193 @@ import json
 import numpy as np
 import torch
 
-from daten import name_fuer, praefix_laenge
-from generator import feld, pos
-from modell import baue_modell, vorwaerts
+from daten import cache_name, prefix_length
+from generator import cell_id, cell_position
+from modell import build_model, forward_pass
 
-GRUPPEN = ["erreicht", "Front", "Weg", "später", "unerreichbar", "Ziel", "Gegen-Ziel"]
-
-
-def lade_modell(pfad, dev):
-    ck = torch.load(pfad, map_location="cpu", weights_only=False)
-    cfg = ck["cfg"]
-    n_max = max(cfg["groessen"]) if "groessen" in cfg else cfg["n"]
-    n_pos = cfg.get("n_positions", praefix_laenge(n_max, cfg.get("daten_version", 3)) + cfg["gedanken"] + 8)
-    m = baue_modell(cfg["n_layer"], cfg["n_head"], cfg["n_embd"], n_positions=n_pos)
-    m.load_state_dict(ck["model"])
-    cfg = dict(cfg, gedanken=ck.get("gedanken", cfg["gedanken"]))   # Gedanken-Curriculum: C der letzten Stufe
-    return m.to(dev).eval(), cfg, ck["schritt"]
+GROUPS = ["erreicht", "Front", "Weg", "später", "unerreichbar", "Ziel", "Gegen-Ziel"]
 
 
-def lade_val(cfg, n=None):
+def load_model(path, device):
+    ckpt = torch.load(path, map_location="cpu", weights_only=False)
+    cfg = ckpt["cfg"]
+    largest_n = max(cfg["groessen"]) if "groessen" in cfg else cfg["n"]
+    n_positions = cfg.get("n_positions",
+                          prefix_length(largest_n, cfg.get("daten_version", 3)) + cfg["gedanken"] + 8)
+    model = build_model(cfg["n_layer"], cfg["n_head"], cfg["n_embd"], n_positions=n_positions)
+    model.load_state_dict(ckpt["model"])
+    cfg = dict(cfg, gedanken=ckpt.get("gedanken", cfg["gedanken"]))   # thought curriculum: C of the last stage
+    return model.to(device).eval(), cfg, ckpt["schritt"]
+
+
+def load_val(cfg, n=None):
     if "groessen" in cfg:
         n = n or max(cfg["groessen"])
         d_test_max = cfg["groessen"][n]["d_test_max"]
     else:
         n, d_test_max = cfg["n"], cfg["d_test_max"]
     version = cfg.get("daten_version", 3 if "groessen" in cfg else 2)
-    name = "data/" + name_fuer(n, cfg["val_anzahl"], 1, d_test_max, 123456, version)
-    z = np.load(name + ".npz")
-    val = {k: z[k] for k in z.files}
-    bsp = json.load(open(name + ".json"))
+
+    name = "data/" + cache_name(n, cfg["val_anzahl"], 1, d_test_max, 123456, version)
+    cached = np.load(name + ".npz")
+    val = {k: cached[k] for k in cached.files}
+    examples = json.load(open(name + ".json"))
+
     if "perm" not in val:
-        val["perm"] = np.tile(np.arange(64), (len(bsp), 1))
-    for b, p in zip(bsp, val["perm"]):
-        b.setdefault("perm", [int(x) for x in p])
-    return val, bsp
+        val["perm"] = np.tile(np.arange(64), (len(examples), 1))
+    for example, perm in zip(examples, val["perm"]):
+        example.setdefault("perm", [int(x) for x in perm])
+    return val, examples
 
 
 @torch.no_grad()
-def gedanken_scores(model, ids, cfg, dev):
-    """-> scores (B, C, 64) = <h_i, E[symbol]>, Logits der Antwort (B, VOCAB)"""
-    t = torch.from_numpy(ids.astype(np.int64)).to(dev)
-    logits, ged = vorwaerts(model, t, "coconut", cfg["gedanken"], mit_a=cfg.get("antwort_token", True))
+def thought_scores(model, ids, cfg, device):
+    """-> scores (B, C, 64) = <h_i, E[symbol]>, logits of the answer (B, VOCAB)"""
+    ids = torch.from_numpy(ids.astype(np.int64)).to(device)
+    logits, thoughts = forward_pass(model, ids, "coconut", cfg["gedanken"],
+                                    with_answer_token=cfg.get("antwort_token", True))
     E = model.transformer.wte.weight[:64]
-    return (ged @ E.T).float().cpu().numpy(), logits.float().cpu().numpy()
+    return (thoughts @ E.T).float().cpu().numpy(), logits.float().cpu().numpy()
 
 
-def entfernungen(bsp):
-    return {f: int(k) for k, felder in bsp["reachable_k"].items() for f in felder}
+def distances(example):
+    return {cell: int(k) for k, cells in example["reachable_k"].items() for cell in cells}
 
 
-def zeichne_waende(ax, bsp):
-    n = bsp["n"]
-    offen = {tuple(sorted(e)) for e in bsp["edges"]}
-    for z in range(n):
-        for s in range(n):
-            f = feld(z, s)
-            if s + 1 < n and tuple(sorted((f, feld(z, s + 1)))) not in offen:
-                ax.plot([s + .5, s + .5], [z - .5, z + .5], "w", lw=2.5)
-            if z + 1 < n and tuple(sorted((f, feld(z + 1, s)))) not in offen:
-                ax.plot([s - .5, s + .5], [z + .5, z + .5], "w", lw=2.5)
+def draw_walls(ax, example):
+    n = example["n"]
+    open_passages = {tuple(sorted(e)) for e in example["edges"]}
+    for row in range(n):
+        for col in range(n):
+            cell = cell_id(row, col)
+            if col + 1 < n and tuple(sorted((cell, cell_id(row, col + 1)))) not in open_passages:
+                ax.plot([col + .5, col + .5], [row - .5, row + .5], "w", lw=2.5)
+            if row + 1 < n and tuple(sorted((cell, cell_id(row + 1, col)))) not in open_passages:
+                ax.plot([col - .5, col + .5], [row + .5, row + .5], "w", lw=2.5)
 
 
-def richtig(logits_1, bsp):
-    p = bsp["perm"]
-    return logits_1[p[bsp["target"]]] > logits_1[p[bsp["neg_target"]]]
+def is_correct(answer_logits, example):
+    perm = example["perm"]
+    return answer_logits[perm[example["target"]]] > answer_logits[perm[example["neg_target"]]]
 
 
-def bild(liste, cfg, schritt, pfad):
-    """liste = [(scores_1 (C,64), logits_1, bsp), ...] -> eine Zeile pro Beispiel"""
+def draw_image(examples, cfg, step, path):
+    """examples = [(scores (C, 64), answer logits, example), ...] -> one row per example"""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
     C = cfg["gedanken"]
-    fig, axs = plt.subplots(len(liste), C, figsize=(2.2 * C, 2.4 * len(liste)), squeeze=False)
-    for r, (sc, lg, bsp) in enumerate(liste):
-        n, perm = bsp["n"], bsp["perm"]
-        felder = [feld(z, s) for z in range(n) for s in range(n)]
-        dist = entfernungen(bsp)
+    fig, axs = plt.subplots(len(examples), C, figsize=(2.2 * C, 2.4 * len(examples)), squeeze=False)
+    for r, (scores, logits, example) in enumerate(examples):
+        n, perm = example["n"], example["perm"]
+        cells = [cell_id(row, col) for row in range(n) for col in range(n)]
+        dist = distances(example)
+
         for i in range(C):
             ax = axs[r][i]
-            s = sc[i, [perm[f] for f in felder]]
-            p = np.exp(s - s.max()); p /= p.sum()
+            s = scores[i, [perm[c] for c in cells]]
+            p = np.exp(s - s.max())
+            p /= p.sum()
             ax.imshow(p.reshape(n, n), cmap="viridis", vmin=0)
-            zeichne_waende(ax, bsp)
-            for f, d in dist.items():
+            draw_walls(ax, example)
+
+            for cell, d in dist.items():          # orange circle: cells at distance = thought index
                 if d == i + 1:
-                    z, sp = pos(f); ax.plot(sp, z, "o", color="orange", ms=5, mfc="none", mew=1.5)
-            for name, f, c in [("S", bsp["root"], "cyan"), ("Z", bsp["target"], "lime"), ("X", bsp["neg_target"], "red")]:
-                z, sp = pos(f); ax.text(sp, z, name, ha="center", va="center", color=c, fontsize=10, weight="bold")
-            ax.set_xticks([]); ax.set_yticks([])
+                    row, col = cell_position(cell)
+                    ax.plot(col, row, "o", color="orange", ms=5, mfc="none", mew=1.5)
+            for name, cell, color in [("S", example["root"], "cyan"), ("Z", example["target"], "lime"),
+                                      ("X", example["neg_target"], "red")]:
+                row, col = cell_position(cell)
+                ax.text(col, row, name, ha="center", va="center", color=color, fontsize=10, weight="bold")
+
+            ax.set_xticks([])
+            ax.set_yticks([])
             if r == 0:
                 ax.set_title(f"Gedanke {i + 1}", fontsize=9)
-        axs[r][0].set_ylabel(f"d={bsp['dist']}, {'richtig' if richtig(lg, bsp) else 'falsch'}", fontsize=9)
-    fig.suptitle(f"Schritt {schritt} – Softmax über die Felder von <Gedanke, Feld-Embedding>; "
+        axs[r][0].set_ylabel(f"d={example['dist']}, {'richtig' if is_correct(logits, example) else 'falsch'}",
+                             fontsize=9)
+
+    fig.suptitle(f"Schritt {step} – Softmax über die Felder von <Gedanke, Feld-Embedding>; "
                  f"orange = Felder mit Entfernung = Gedankennummer", fontsize=10)
     fig.tight_layout()
-    fig.savefig(pfad, dpi=110)
-    print("Bild ->", pfad)
+    fig.savefig(path, dpi=110)
+    print("Bild ->", path)
 
 
-def gruppen(scores, alle_bsp, cfg):
+def group_means(scores, examples, cfg):
     C = cfg["gedanken"]
-    summe = np.zeros((C, len(GRUPPEN))); anzahl = np.zeros((C, len(GRUPPEN)))
-    for b, bsp in enumerate(alle_bsp):
-        n, perm = bsp["n"], bsp["perm"]
-        dist = entfernungen(bsp)
-        weg = {int(k): v[0] for k, v in bsp["neighbor_k"].items()}
-        Z, X = bsp["target"], bsp["neg_target"]
+    total = np.zeros((C, len(GROUPS)))
+    count = np.zeros((C, len(GROUPS)))
+
+    for b, example in enumerate(examples):
+        n, perm = example["n"], example["perm"]
+        dist = distances(example)
+        path = {int(k): v[0] for k, v in example["neighbor_k"].items()}
+        target, decoy = example["target"], example["neg_target"]
+
         for i in range(C):
             t = i + 1
-            for f in (feld(z, s) for z in range(n) for s in range(n)):
-                d = dist.get(f)
-                if f == Z:
-                    grp = [5]
-                elif f == X:
-                    grp = [6]
+            for cell in (cell_id(row, col) for row in range(n) for col in range(n)):
+                d = dist.get(cell)
+                if cell == target:
+                    groups = [5]
+                elif cell == decoy:
+                    groups = [6]
                 elif d is None:
-                    grp = [4]
+                    groups = [4]
                 else:
-                    grp = ([0] if d <= t else []) + ([1] if d == t else []) + ([3] if d > t else []) \
-                          + ([2] if weg.get(t) == f else [])
-                for g in grp:
-                    summe[i, g] += scores[b, i, perm[f]]; anzahl[i, g] += 1
-    mittel = summe / np.maximum(anzahl, 1)
+                    groups = (([0] if d <= t else []) + ([1] if d == t else []) + ([3] if d > t else [])
+                              + ([2] if path.get(t) == cell else []))
+                for g in groups:
+                    total[i, g] += scores[b, i, perm[cell]]
+                    count[i, g] += 1
+
+    means = total / np.maximum(count, 1)
     print("\nMittleres Skalarprodukt <Gedanke, Feld-Embedding> (wie Zhu et al. Tab. 5)")
-    print("Gedanke " + "".join(f"{nm:>13}" for nm in GRUPPEN))
+    print("Gedanke " + "".join(f"{name:>13}" for name in GROUPS))
     for i in range(C):
-        print(f"{i + 1:>7} " + "".join(f"{mittel[i, g]:>13.2f}" if anzahl[i, g] else f"{'–':>13}" for g in range(len(GRUPPEN))))
-    return mittel
+        print(f"{i + 1:>7} " + "".join(f"{means[i, g]:>13.2f}" if count[i, g] else f"{'–':>13}"
+                                       for g in range(len(GROUPS))))
+    return means
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("checkpoint")
-    ap.add_argument("--n", type=int, default=None, help="Labyrinthgröße (Standard: die größte)")
-    ap.add_argument("--d", type=int, default=4, help="Bilder für Beispiele mit dieser Entfernung")
-    ap.add_argument("--anzahl", type=int, default=4, help="so viele Beispiele im Bild (die ersten richtig beantworteten)")
-    ap.add_argument("--gruppen", type=int, default=1000, help="so viele Val-Beispiele für die Gruppen (0 = aus)")
-    ap.add_argument("--geraet", default="cpu")
-    args = ap.parse_args()
-    dev = torch.device(args.geraet)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("checkpoint")
+    parser.add_argument("--n", type=int, default=None, help="Labyrinthgröße (Standard: die größte)")
+    parser.add_argument("--d", type=int, default=4, help="Bilder für Beispiele mit dieser Entfernung")
+    parser.add_argument("--anzahl", dest="count", type=int, default=4,
+                        help="so viele Beispiele im Bild (die ersten richtig beantworteten)")
+    parser.add_argument("--gruppen", dest="n_group_examples", type=int, default=1000,
+                        help="so viele Val-Beispiele für die Gruppen (0 = aus)")
+    parser.add_argument("--geraet", dest="device", default="cpu")
+    args = parser.parse_args()
+    device = torch.device(args.device)
 
-    model, cfg, schritt = lade_modell(args.checkpoint, dev)
+    model, cfg, step = load_model(args.checkpoint, device)
     assert cfg["modus"] == "coconut", "Heatmaps gibt es nur im Coconut-Modus"
-    val, alle = lade_val(cfg, args.n)
-    ordner = args.checkpoint.rsplit("/", 1)[0]
-    n = alle[0]["n"]
+    val, examples = load_val(cfg, args.n)
+    run_dir = args.checkpoint.rsplit("/", 1)[0]
+    n = examples[0]["n"]
 
-    liste = []
-    for k in [i for i, b in enumerate(alle) if b["dist"] == args.d]:
-        sc, lg = gedanken_scores(model, val["ids"][k:k + 1], cfg, dev)
-        if richtig(lg[0], alle[k]):
-            liste.append((sc[0], lg[0], alle[k]))
-        if len(liste) == args.anzahl:
+    # Image: the first correctly answered examples at distance d
+    chosen = []
+    for k in [i for i, example in enumerate(examples) if example["dist"] == args.d]:
+        scores, logits = thought_scores(model, val["ids"][k:k + 1], cfg, device)
+        if is_correct(logits[0], examples[k]):
+            chosen.append((scores[0], logits[0], examples[k]))
+        if len(chosen) == args.count:
             break
-    if liste:
-        bild(liste, cfg, schritt, f"{ordner}/heatmap_s{schritt}_{n}x{n}_d{args.d}.png")
+    if chosen:
+        draw_image(chosen, cfg, step, f"{run_dir}/heatmap_s{step}_{n}x{n}_d{args.d}.png")
 
-    if args.gruppen:
-        m = min(args.gruppen, len(alle))
-        teile = [gedanken_scores(model, val["ids"][s:min(s + 100, m)], cfg, dev)[0] for s in range(0, m, 100)]
-        mittel = gruppen(np.concatenate(teile), alle[:m], cfg)
-        np.savetxt(f"{ordner}/gruppen_s{schritt}_{n}x{n}.csv", mittel, delimiter=",", header=",".join(GRUPPEN), fmt="%.4f")
+    # Group table
+    if args.n_group_examples:
+        m = min(args.n_group_examples, len(examples))
+        parts = [thought_scores(model, val["ids"][s:min(s + 100, m)], cfg, device)[0] for s in range(0, m, 100)]
+        means = group_means(np.concatenate(parts), examples[:m], cfg)
+        np.savetxt(f"{run_dir}/gruppen_s{step}_{n}x{n}.csv", means, delimiter=",", header=",".join(GROUPS), fmt="%.4f")
 
 
 if __name__ == "__main__":

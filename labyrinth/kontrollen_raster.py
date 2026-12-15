@@ -1,92 +1,101 @@
 """
-v6-Kontrollen: Gibt es eine Abkürzung, mit der man "erreichbar?" ohne Suche beantworten kann?
+v6 controls: is there a shortcut that answers "reachable?" without searching?
 
-1. Überschneidung Train/Val (identische Labyrinthe mit gleichem Start?)
-2. Geometrie-Regel: pro (|dZeile|, |dSpalte|) zu S die häufigste Antwort aus dem Training (bestmögliche Regel,
-   die nur die Lage kennt, nicht die Wände)
-3. Lokale Wand-Regel: pro (Lage, eigene Wand-Bits) die häufigste Antwort (Lage + lokales Aussehen des Feldes)
-4. Exakte Suche über k Schritte: Felder mit Entfernung <= k richtig "erreichbar", alle anderen "unerreichbar"
-   (= was ein Modell schafft, das genau k BFS-Schichten rechnet und sonst nichts weiß)
-5. Z/X nur mit Geometrie: Z und X liegen per Konstruktion gleich zu S -> sollte 0,50 sein
+1. Overlap train/val (identical mazes with the same start?)
+2. Geometry rule: per (|d_row|, |d_col|) to S the most frequent answer in training (best possible rule
+   that knows only the position, not the walls)
+3. Local wall rule: per (position, own wall bits) the most frequent answer (position + local look of the cell)
+4. Exact search over k steps: cells with distance <= k correctly "reachable", all others "unreachable"
+   (= what a model achieves that computes exactly k BFS layers and knows nothing else)
+5. Z/X with geometry only: by construction Z and X lie at the same offset to S -> should be 0.50
 
   python kontrollen_raster.py
 """
 import numpy as np
 
-from raster import lade
-from train_raster import GRUPPEN
+from raster import load
+from train_raster import DIST_GROUPS
 
 
-def bewerte(vorhersage, dist):
-    erreich = dist >= 0
-    richtig = vorhersage == erreich
-    erg = {"bal": 0.5 * (richtig[erreich].mean() + richtig[~erreich].mean())}
-    for a, b in GRUPPEN:
-        m = (dist >= a) & (dist <= b)
-        erg[f"e{a}" if a == b else f"e{a}-{b}"] = richtig[m].mean()
-    erg["un"] = richtig[~erreich].mean()
-    return erg
+def evaluate(prediction, dist):
+    reachable = dist >= 0
+    correct = prediction == reachable
+    result = {"bal": 0.5 * (correct[reachable].mean() + correct[~reachable].mean())}
+    for a, b in DIST_GROUPS:
+        in_group = (dist >= a) & (dist <= b)
+        result[f"e{a}" if a == b else f"e{a}-{b}"] = correct[in_group].mean()
+    result["un"] = correct[~reachable].mean()
+    return result
 
 
-def zeige(name, erg):
-    print(f"{name:<38}" + " ".join(f"{k}:{v:.2f}" for k, v in erg.items()))
+def show(name, result):
+    print(f"{name:<38}" + " ".join(f"{k}:{v:.2f}" for k, v in result.items()))
+
+
+def lookup_table(keys, labels, n_keys):
+    """P(reachable) per key, estimated by counting."""
+    return np.bincount(keys.ravel(), labels.ravel(), n_keys) / np.maximum(np.bincount(keys.ravel(), None, n_keys), 1)
 
 
 def main():
     n = 8
-    tr = lade(n, 2000000, 1, 10, seed=0)
-    va = lade(n, 2000, 1, 10, seed=123456)
+    train = load(n, 2000000, 1, 10, seed=0)
+    val = load(n, 2000, 1, 10, seed=123456)
 
-    # 1. Überschneidung
-    def schluessel(d):
-        return {d["wand"][i].tobytes() + bytes([d["start"][i]]) for i in range(len(d["start"]))}
-    s_va = schluessel(va)
-    s_tr = set()
-    for i in range(len(tr["start"])):
-        k = tr["wand"][i].tobytes() + bytes([tr["start"][i]])
-        if k in s_va:
-            s_tr.add(k)
-    print(f"1. Val-Labyrinthe, die (mit gleichem Start) auch im Training vorkommen: {len(s_tr)} von {len(s_va)}")
+    # 1. Overlap
+    def maze_key(data, i):
+        return data["walls"][i].tobytes() + bytes([data["start"][i]])
 
-    z, s = np.divmod(np.arange(n * n), n)
+    val_keys = {maze_key(val, i) for i in range(len(val["start"]))}
+    overlap = set()
+    for i in range(len(train["start"])):
+        key = maze_key(train, i)
+        if key in val_keys:
+            overlap.add(key)
+    print(f"1. Val-Labyrinthe, die (mit gleichem Start) auch im Training vorkommen: {len(overlap)} von {len(val_keys)}")
 
-    def lage(d):
-        sz, ss = np.divmod(d["start"].astype(np.int64), n)
-        return np.abs(z[None] - sz[:, None]) * n + np.abs(s[None] - ss[:, None])        # (N, 64) Index 0..63
+    rows, cols = np.divmod(np.arange(n * n), n)
 
-    # 2. Geometrie-Regel (gelernt auf 200k Trainings-Labyrinthen)
-    sub = {k: v[:200000] for k, v in tr.items()}
-    L_tr, L_va = lage(sub), lage(va)
-    y_tr = sub["dist_feld"] >= 0
-    p = np.bincount(L_tr.ravel(), y_tr.ravel(), 64) / np.maximum(np.bincount(L_tr.ravel(), None, 64), 1)
-    zeige("2. nur Lage zu S", bewerte(p[L_va] > 0.5, va["dist_feld"]))
+    def offset_to_start(data):
+        start_row, start_col = np.divmod(data["start"].astype(np.int64), n)
+        return np.abs(rows[None] - start_row[:, None]) * n + np.abs(cols[None] - start_col[:, None])   # (N, 64), 0..63
 
-    # 3. Lage + eigene Wand-Bits
-    K_tr = L_tr * 16 + sub["wand"].astype(np.int64)
-    K_va = L_va * 16 + va["wand"].astype(np.int64)
-    p = np.bincount(K_tr.ravel(), y_tr.ravel(), 1024) / np.maximum(np.bincount(K_tr.ravel(), None, 1024), 1)
-    zeige("3. Lage + eigene Wände", bewerte(p[K_va] > 0.5, va["dist_feld"]))
+    # 2. Geometry rule (learned on 200k training mazes)
+    subset = {k: v[:200000] for k, v in train.items()}
+    offset_train, offset_val = offset_to_start(subset), offset_to_start(val)
+    y_train = subset["cell_dist"] >= 0
+    p = lookup_table(offset_train, y_train, 64)
+    show("2. nur Lage zu S", evaluate(p[offset_val] > 0.5, val["cell_dist"]))
 
-    # 4. Exakte Suche über k Schritte
+    # 3. Position + own wall bits
+    key_train = offset_train * 16 + subset["walls"].astype(np.int64)
+    key_val = offset_val * 16 + val["walls"].astype(np.int64)
+    p = lookup_table(key_train, y_train, 1024)
+    show("3. Lage + eigene Wände", evaluate(p[key_val] > 0.5, val["cell_dist"]))
+
+    # 4. Exact search over k steps
     for k in [2, 4, 8, 12, 16]:
-        d = va["dist_feld"]
-        zeige(f"4. exakte BFS bis {k}, sonst 'nein'", bewerte((d >= 0) & (d <= k), d))
+        dist = val["cell_dist"]
+        show(f"4. exakte BFS bis {k}, sonst 'nein'", evaluate((dist >= 0) & (dist <= k), dist))
 
-    # 2b. stärkste reine Positions-Regel: Tabelle (absolute Startposition, absolute Feldposition) -> P(erreichbar)
-    A_tr = sub["start"].astype(np.int64)[:, None] * 64 + np.arange(64)[None]
-    A_va = va["start"].astype(np.int64)[:, None] * 64 + np.arange(64)[None]
-    pa = np.bincount(A_tr.ravel(), y_tr.ravel(), 4096) / np.maximum(np.bincount(A_tr.ravel(), None, 4096), 1)
-    zeige("2b. Tabelle Start x Feld (absolut)", bewerte(pa[A_va] > 0.5, va["dist_feld"]))
+    # 2b. Strongest pure position rule: table (absolute start position, absolute cell position) -> P(reachable)
+    abs_train = subset["start"].astype(np.int64)[:, None] * 64 + np.arange(64)[None]
+    abs_val = val["start"].astype(np.int64)[:, None] * 64 + np.arange(64)[None]
+    p_abs = lookup_table(abs_train, y_train, 4096)
+    show("2b. Tabelle Start x Feld (absolut)", evaluate(p_abs[abs_val] > 0.5, val["cell_dist"]))
 
-    # 5. Z/X nur mit Geometrie
+    # 5. Z/X with geometry only
     i = np.arange(2000)
-    sz, ss = np.divmod(va["start"].astype(np.int64), n)
-    def vz(f):
-        fz, fs = np.divmod(va[f].astype(np.int64), n)
-        return np.sort(np.stack([np.abs(fz - sz), np.abs(fs - ss)], 1), 1)
-    print(f"5. Z und X mit gleichem Abstandspaar zu S: {(vz('ziel') == vz('gegen')).all(1).mean():.3f}")
-    sc_z, sc_x = pa[A_va[i, va["ziel"]]], pa[A_va[i, va["gegen"]]]
-    zx = np.where(sc_z == sc_x, 0.5, (sc_z > sc_x).astype(float)).mean()
+    start_row, start_col = np.divmod(val["start"].astype(np.int64), n)
+
+    def offset_pair(key):
+        cell_row, cell_col = np.divmod(val[key].astype(np.int64), n)
+        return np.sort(np.stack([np.abs(cell_row - start_row), np.abs(cell_col - start_col)], 1), 1)
+
+    same_offset = (offset_pair("target") == offset_pair("decoy")).all(1).mean()
+    print(f"5. Z und X mit gleichem Abstandspaar zu S: {same_offset:.3f}")
+    score_z, score_x = p_abs[abs_val[i, val["target"]]], p_abs[abs_val[i, val["decoy"]]]
+    zx = np.where(score_z == score_x, 0.5, (score_z > score_x).astype(float)).mean()
     print(f"   Z/X mit Tabelle Start x Feld (wählt das Feld mit höherem P(erreichbar)): {zx:.3f}")
 
 

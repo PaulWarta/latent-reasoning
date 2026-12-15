@@ -1,136 +1,155 @@
 """
-Labyrinth-Generator für Aufgabe (b): "Welches von zwei Zielen ist vom Start aus erreichbar?"
+Maze generator for the task "Which of two targets is reachable from the start?"
 
-Ablauf pro Beispiel:
-  1. Perfektes Labyrinth auf einem n x n Raster (zufällige Tiefensuche) -> ein Baum,
-     jedes Feld ist von jedem anderen auf genau einem Weg erreichbar.
-  2. Eine Kante (offener Durchgang) schneiden -> zwei getrennte Bereiche.
-  3. Start im einen Bereich, Ziel im selben Bereich mit BFS-Entfernung d,
-     Gegen-Ziel im anderen Bereich, in gleicher Lage relativ zum Start (gleiche Abstände).
-  4. Export im Format des Superposition-Repos (edges, root, target, neg_target, neighbor_k).
+Per example:
+  1. Perfect maze on an n x n grid (randomized depth-first search) -> a tree,
+     every cell is reachable from every other cell on exactly one path.
+  2. Cut one edge (open passage) -> two separate regions.
+  3. Start in one region, target in the same region at BFS distance d,
+     decoy in the other region, at the same position relative to the start.
+  4. Export in the format of the superposition repo (edges, root, target, neg_target, neighbor_k).
 
-Feldnummer = zeile * N_MAX + spalte, mit N_MAX = 8. So hat jedes Feld in jeder Labyrinthgröße
-dieselbe Nummer (Vokabular 0..63), und die Heatmap lässt sich direkt aufs Raster legen.
+Cell id = row * N_MAX + col with N_MAX = 8. Every cell keeps the same id across maze sizes
+(vocabulary 0..63), so heatmaps can be drawn directly onto the grid.
 
-Aufruf:  python generator.py --n 6 --anzahl 1000 --dmin 1 --dmax 3 --seed 0 --out data/maze_6_d1-3.json
-         python generator.py --bild beispiel.png          (ein Beispiel zeichnen)
+Usage:  python generator.py --n 6 --anzahl 1000 --dmin 1 --dmax 3 --seed 0 --out data/maze_6_d1-3.json
+        python generator.py --bild example.png          (draw one example)
 """
 import argparse
 import json
 import random
 from collections import deque
 
-N_MAX = 8  # größtes Raster; bestimmt das Vokabular (64 Feld-Tokens)
+N_MAX = 8  # largest grid; determines the vocabulary (64 cell tokens). raster.set_id_width() may change it.
 
 
-def feld(zeile, spalte):
-    return zeile * N_MAX + spalte
+def cell_id(row, col):
+    return row * N_MAX + col
 
 
-def pos(f):
-    return divmod(f, N_MAX)  # -> (zeile, spalte)
+def cell_position(cell):
+    return divmod(cell, N_MAX)  # -> (row, col)
 
 
-def rasternachbarn(f, n):
-    z, s = pos(f)
-    for dz, ds in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
-        if 0 <= z + dz < n and 0 <= s + ds < n:
-            yield feld(z + dz, s + ds)
+def grid_neighbors(cell, n):
+    row, col = cell_position(cell)
+    for d_row, d_col in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+        if 0 <= row + d_row < n and 0 <= col + d_col < n:
+            yield cell_id(row + d_row, col + d_col)
 
 
-def perfektes_labyrinth(n, rng):
-    """Zufällige Tiefensuche ('recursive backtracker'): liefert die offenen Durchgänge eines Baums."""
-    start = feld(rng.randrange(n), rng.randrange(n))
-    besucht, stapel, kanten = {start}, [start], []
-    while stapel:
-        aktuell = stapel[-1]
-        frei = [m for m in rasternachbarn(aktuell, n) if m not in besucht]
-        if not frei:
-            stapel.pop()          # Sackgasse -> zurückgehen
+def perfect_maze(n, rng):
+    """Randomized depth-first search ("recursive backtracker"): returns the open passages of a spanning tree."""
+    start = cell_id(rng.randrange(n), rng.randrange(n))
+    visited, stack, edges = {start}, [start], []
+
+    while stack:
+        current = stack[-1]
+        unvisited = [m for m in grid_neighbors(current, n) if m not in visited]
+        if not unvisited:
+            stack.pop()  # dead end -> backtrack
             continue
-        nxt = rng.choice(frei)
-        kanten.append((aktuell, nxt))  # Wand zwischen aktuell und nxt einreißen
-        besucht.add(nxt)
-        stapel.append(nxt)
-    return kanten  # n*n - 1 Kanten
+
+        nxt = rng.choice(unvisited)
+        edges.append((current, nxt))  # knock down the wall between current and nxt
+        visited.add(nxt)
+        stack.append(nxt)
+
+    return edges  # n*n - 1 edges
 
 
-def adjazenz(kanten):
+def adjacency(edges):
     adj = {}
-    for a, b in kanten:
+    for a, b in edges:
         adj.setdefault(a, []).append(b)
         adj.setdefault(b, []).append(a)
     return adj
 
 
 def bfs(adj, start):
-    """Entfernung und Vorgänger jedes erreichbaren Feldes."""
-    dist, vor = {start: 0}, {start: None}
-    q = deque([start])
-    while q:
-        u = q.popleft()
+    """Distance and predecessor of every reachable cell."""
+    dist, parent = {start: 0}, {start: None}
+    queue = deque([start])
+    while queue:
+        u = queue.popleft()
         for v in adj.get(u, []):
             if v not in dist:
-                dist[v], vor[v] = dist[u] + 1, u
-                q.append(v)
-    return dist, vor
+                dist[v], parent[v] = dist[u] + 1, u
+                queue.append(v)
+    return dist, parent
 
 
-def ein_beispiel(n, dmin, dmax, rng, min_anteil=0.3, versuche=500, variabel=False):
-    """variabel=True (v6 Ponder): kleinerer Bereich hat zufällige Größe t (gleichverteilt 4..n*n/2, ±1), Start liegt
-    mit Wahrscheinlichkeit 1/2 im kleinen oder großen Bereich -> erreichbare Menge 4..60 Felder (leichte und schwere
-    Labyrinthe). Sonst wie bisher: beide Bereiche >= min_anteil, Start gleichverteilt über alle Felder."""
-    for _ in range(versuche):
-        baum = perfektes_labyrinth(n, rng)
-        t = rng.randint(4, n * n // 2) if variabel else None
-        # Kante schneiden: nur solche, die zwei ähnlich große Bereiche ergeben (bzw. kleineren Bereich ~ t)
-        rng.shuffle(baum)
-        for i, schnitt in enumerate(baum):
-            rest = baum[:i] + baum[i + 1:]
-            adj = adjazenz(rest)
-            bereich_a, _ = bfs(adj, schnitt[0])
-            klein = min(len(bereich_a), n * n - len(bereich_a))
-            if (abs(klein - t) <= 1) if variabel else (klein >= min_anteil * n * n):
+def offset_pair(a, b):
+    """Unordered pair (|d_row|, |d_col|) between two cells."""
+    (row_a, col_a), (row_b, col_b) = cell_position(a), cell_position(b)
+    return tuple(sorted((abs(row_a - row_b), abs(col_a - col_b))))
+
+
+def make_example(n, d_min, d_max, rng, min_fraction=0.3, attempts=500, variable=False):
+    """variable=True (v6 ponder): the smaller region has a random size t (uniform in 4..n*n/2, +-1), and the start lies
+    in the small or the large region with probability 1/2 each -> reachable set of 4..60 cells (easy and hard mazes).
+    Otherwise: both regions >= min_fraction of the grid, start uniform over all cells."""
+    for _ in range(attempts):
+        tree = perfect_maze(n, rng)
+        small_size = rng.randint(4, n * n // 2) if variable else None
+
+        # Cut an edge: only one that yields two similarly sized regions (or a smaller region of size ~small_size)
+        rng.shuffle(tree)
+        for i, cut in enumerate(tree):
+            remaining = tree[:i] + tree[i + 1:]
+            adj = adjacency(remaining)
+            region_a, _ = bfs(adj, cut[0])
+            smaller = min(len(region_a), n * n - len(region_a))
+            if variable:
+                fits = abs(smaller - small_size) <= 1
+            else:
+                fits = smaller >= min_fraction * n * n
+            if fits:
                 break
         else:
             continue
-        alle = [feld(z, s) for z in range(n) for s in range(n)]
-        for f in alle:
-            adj.setdefault(f, [])
-        if variabel:
-            seite_a = rng.random() < 0.5
-            root = rng.choice([f for f in alle if (f in bereich_a) == seite_a])
+
+        all_cells = [cell_id(row, col) for row in range(n) for col in range(n)]
+        for cell in all_cells:
+            adj.setdefault(cell, [])
+
+        if variable:
+            in_region_a = rng.random() < 0.5
+            root = rng.choice([c for c in all_cells if (c in region_a) == in_region_a])
         else:
-            root = rng.choice(alle)
-        dist, vor = bfs(adj, root)
-        d = rng.randint(dmin, dmax)
-        kandidaten = [f for f, dd in dist.items() if dd == d]
-        if not kandidaten:
+            root = rng.choice(all_cells)
+
+        dist, parent = bfs(adj, root)
+        d = rng.randint(d_min, d_max)
+        candidates = [c for c, dc in dist.items() if dc == d]
+        if not candidates:
             continue
-        target = rng.choice(kandidaten)
-        # Gegen-Ziel: anderer Bereich, GLEICHE Lage relativ zum Start wie das Ziel (gleiches Paar |dZeile|, |dSpalte|).
-        # Dann sind Manhattan-, Luftlinien- und Schachbrett-Abstand identisch -> keine Abkürzung über Geometrie.
-        # (v1 erlaubte Manhattan +-1; das Modell konnte dann oft einfach das nähere Ziel wählen: 89 % bei d=1.)
-        def versatz(a, b):
-            (za, sa), (zb, sb) = pos(a), pos(b)
-            return tuple(sorted((abs(za - zb), abs(sa - sb))))
-        vz = versatz(root, target)
-        neg = [f for f in alle if f not in dist and versatz(root, f) == vz]
-        if not neg:
+        target = rng.choice(candidates)
+
+        # Decoy: other region, SAME position relative to the start as the target (same pair |d_row|, |d_col|).
+        # Then Manhattan, Euclidean and Chebyshev distance are identical -> no geometric shortcut.
+        # (v1 allowed Manhattan +-1; the model could often just pick the closer target: 89 % at d=1.)
+        target_offset = offset_pair(root, target)
+        decoys = [c for c in all_cells if c not in dist and offset_pair(root, c) == target_offset]
+        if not decoys:
             continue
-        neg_target = rng.choice(neg)
-        # eindeutiger kürzester Weg (Baum!) -> neighbor_k wie im Superposition-Repo
-        weg, f = [], target
-        while f is not None:
-            weg.append(f)
-            f = vor[f]
-        weg.reverse()
-        schichten = {}
-        for f, dd in dist.items():
-            schichten.setdefault(dd, []).append(f)
-        # beide Richtungen, weil Durchgänge ungerichtet sind
-        edges = [[a, b] for a, b in rest] + [[b, a] for a, b in rest]
+        neg_target = rng.choice(decoys)
+
+        # Unique shortest path (it is a tree!) -> neighbor_k as in the superposition repo
+        path, cell = [], target
+        while cell is not None:
+            path.append(cell)
+            cell = parent[cell]
+        path.reverse()
+
+        layers = {}
+        for cell, dc in dist.items():
+            layers.setdefault(dc, []).append(cell)
+
+        # Both directions, because passages are undirected
+        edges = [[a, b] for a, b in remaining] + [[b, a] for a, b in remaining]
         rng.shuffle(edges)
+
         return {
             "n": n,
             "edges": edges,
@@ -138,60 +157,74 @@ def ein_beispiel(n, dmin, dmax, rng, min_anteil=0.3, versuche=500, variabel=Fals
             "target": target,
             "neg_target": neg_target,
             "dist": d,
-            "cut": list(schnitt),
-            "neighbor_k": {str(k): [f] for k, f in enumerate(weg)},          # Knoten auf dem Weg
-            "reachable_k": {str(k): sorted(v) for k, v in sorted(schichten.items())},  # BFS-Front
+            "cut": list(cut),
+            "neighbor_k": {str(k): [c] for k, c in enumerate(path)},                  # cells on the path
+            "reachable_k": {str(k): sorted(v) for k, v in sorted(layers.items())},   # BFS frontier per distance
             "idx_to_symbol": [str(i) for i in range(N_MAX * N_MAX)],
         }
-    raise RuntimeError(f"kein Beispiel gefunden für n={n}, d={dmin}-{dmax}")
+
+    raise RuntimeError(f"kein Beispiel gefunden für n={n}, d={d_min}-{d_max}")
 
 
-def zeichne(bsp, pfad):
+def draw(example, path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    n = bsp["n"]
-    offen = {tuple(sorted(e)) for e in bsp["edges"]}
+
+    n = example["n"]
+    open_passages = {tuple(sorted(e)) for e in example["edges"]}
     fig, ax = plt.subplots(figsize=(5, 5))
-    # Wände: zwischen Rasternachbarn ohne offenen Durchgang
-    for z in range(n):
-        for s in range(n):
-            f = feld(z, s)
-            if s + 1 < n and tuple(sorted((f, feld(z, s + 1)))) not in offen:
-                ax.plot([s + 1, s + 1], [z, z + 1], "k", lw=2)
-            if z + 1 < n and tuple(sorted((f, feld(z + 1, s)))) not in offen:
-                ax.plot([s, s + 1], [z + 1, z + 1], "k", lw=2)
+
+    # Walls: between grid neighbours without an open passage
+    for row in range(n):
+        for col in range(n):
+            cell = cell_id(row, col)
+            if col + 1 < n and tuple(sorted((cell, cell_id(row, col + 1)))) not in open_passages:
+                ax.plot([col + 1, col + 1], [row, row + 1], "k", lw=2)
+            if row + 1 < n and tuple(sorted((cell, cell_id(row + 1, col)))) not in open_passages:
+                ax.plot([col, col + 1], [row + 1, row + 1], "k", lw=2)
     ax.plot([0, n, n, 0, 0], [0, 0, n, n, 0], "k", lw=3)
-    a, b = bsp["cut"]
-    (za, sa), (zb, sb) = pos(a), pos(b)
-    ax.plot([sa + .5, sb + .5], [za + .5, zb + .5], "r--", lw=2, label="geschnittene Kante")
-    weg = [bsp["neighbor_k"][str(k)][0] for k in range(len(bsp["neighbor_k"]))]
-    ax.plot([pos(f)[1] + .5 for f in weg], [pos(f)[0] + .5 for f in weg], "g-", lw=3, alpha=.5, label="Weg")
-    for name, f, c in [("S", bsp["root"], "blue"), ("Z", bsp["target"], "green"), ("X", bsp["neg_target"], "red")]:
-        z, s = pos(f)
-        ax.text(s + .5, z + .5, name, ha="center", va="center", fontsize=16, color=c, weight="bold")
-    ax.set_xlim(-.1, n + .1); ax.set_ylim(n + .1, -.1); ax.set_aspect("equal"); ax.axis("off")
+
+    a, b = example["cut"]
+    (row_a, col_a), (row_b, col_b) = cell_position(a), cell_position(b)
+    ax.plot([col_a + .5, col_b + .5], [row_a + .5, row_b + .5], "r--", lw=2, label="geschnittene Kante")
+
+    route = [example["neighbor_k"][str(k)][0] for k in range(len(example["neighbor_k"]))]
+    ax.plot([cell_position(c)[1] + .5 for c in route], [cell_position(c)[0] + .5 for c in route],
+            "g-", lw=3, alpha=.5, label="Weg")
+
+    for name, cell, color in [("S", example["root"], "blue"), ("Z", example["target"], "green"),
+                              ("X", example["neg_target"], "red")]:
+        row, col = cell_position(cell)
+        ax.text(col + .5, row + .5, name, ha="center", va="center", fontsize=16, color=color, weight="bold")
+
+    ax.set_xlim(-.1, n + .1)
+    ax.set_ylim(n + .1, -.1)
+    ax.set_aspect("equal")
+    ax.axis("off")
     ax.legend(loc="upper center", bbox_to_anchor=(.5, 0), ncol=2)
-    ax.set_title(f"{n}x{n}, Entfernung S→Z = {bsp['dist']}  (X nicht erreichbar)")
-    fig.savefig(pfad, dpi=120, bbox_inches="tight")
+    ax.set_title(f"{n}x{n}, Entfernung S→Z = {example['dist']}  (X nicht erreichbar)")
+    fig.savefig(path, dpi=120, bbox_inches="tight")
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("--n", type=int, default=6)
-    p.add_argument("--anzahl", type=int, default=1)
-    p.add_argument("--dmin", type=int, default=1)
-    p.add_argument("--dmax", type=int, default=8)
-    p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--out", default=None)
-    p.add_argument("--bild", default=None)
-    args = p.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--n", type=int, default=6)
+    parser.add_argument("--anzahl", dest="count", type=int, default=1)
+    parser.add_argument("--dmin", dest="d_min", type=int, default=1)
+    parser.add_argument("--dmax", dest="d_max", type=int, default=8)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--out", default=None)
+    parser.add_argument("--bild", dest="image", default=None)
+    args = parser.parse_args()
     assert args.n <= N_MAX
+
     rng = random.Random(args.seed)
-    daten = [ein_beispiel(args.n, args.dmin, args.dmax, rng) for _ in range(args.anzahl)]
+    examples = [make_example(args.n, args.d_min, args.d_max, rng) for _ in range(args.count)]
+
     if args.out:
-        json.dump(daten, open(args.out, "w"))
-        print(f"{len(daten)} Beispiele -> {args.out}")
-    if args.bild:
-        zeichne(daten[0], args.bild)
-        print(f"Bild -> {args.bild}")
+        json.dump(examples, open(args.out, "w"))
+        print(f"{len(examples)} Beispiele -> {args.out}")
+    if args.image:
+        draw(examples[0], args.image)
+        print(f"Bild -> {args.image}")

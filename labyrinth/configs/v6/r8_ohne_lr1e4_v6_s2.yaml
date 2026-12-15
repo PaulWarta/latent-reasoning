@@ -1,0 +1,25 @@
+# Seed 2 des fairen Vergleichs (14.12.), sonst identisch zu r8_ohne_lr1e4_v6.yaml
+# Faire Lernrate: kleines Modell ohne Reasoning mit derselben Lernrate wie die großen (1e-4), sonst wie r8_ohne_v6.
+# 8x8 Hauptvergleich v6: 20k Schritte, 2 Mio. Daten. Ohne vs. Coconut + Anytime-Loss.
+# v6: Raster-Eingabe (2D-Positionen, Wand-Bits pro Feld), Ziel = erreichbare Felder (BCE pro Feld).
+name: r8_ohne_lr1e4_v6_s2
+modus: ohne
+n: 8
+d_max: 10                # nur für die Z/X-Vergleichsfrage
+train_anzahl: 2000000
+val_anzahl: 2000
+daten_seed: 0
+seed: 2
+anytime: false           # true = Loss auch an Q und jedem Gedanken
+stufen: [[0, 2000], [1, 3000], [2, 3000], [4, 3000], [8, 1]]   # [Gedanken, Dauer]; letzte bis Ende
+schritte: 20000
+batch: 256
+lr: 1.0e-4
+warmup: 500
+weight_decay: 0.01
+n_layer: 2
+n_head: 8
+n_embd: 768
+log_alle: 100
+eval_alle: 500
+save_path: laeufe/v6

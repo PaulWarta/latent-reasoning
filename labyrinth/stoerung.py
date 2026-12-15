@@ -1,80 +1,86 @@
 """
-Störungsexperiment: Braucht das Coconut-Modell seine Gedanken?
-Jeder Gedanke wird vor dem Einspeisen ersetzt durch
-  normal     : nichts geändert
-  null       : Nullvektor
-  rauschen   : Zufallsvektor mit gleicher Länge
-  mittel     : Durchschnitt aller Gedanken im Batch an dieser Stelle (beispielspezifische Info weg)
-  vertauscht : Gedanken eines ANDEREN Labyrinths aus dem Batch
-Wenn die Accuracy bei den Störungen kaum fällt, ignoriert das Modell seine Gedanken.
+Perturbation experiment (edge-list versions v2-v5): does the Coconut model need its thoughts?
+Every thought is replaced before it is fed back by
+  normal     : nothing changed
+  null       : zero vector
+  rauschen   : random vector with the same length ("noise")
+  mittel     : mean of all thoughts in the batch at this position (maze-specific information removed)
+  vertauscht : thoughts of ANOTHER maze from the batch ("swapped")
+If the accuracy hardly drops under perturbation, the model ignores its thoughts.
 
-Aufruf (aus labyrinth/):   python stoerung.py laeufe/coconut_v3_s0/letzter.pt
+Usage (from labyrinth/):   python stoerung.py laeufe/coconut_v3_s0/letzter.pt
 """
 import argparse
-import math
 
 import numpy as np
 import torch
 
-from heatmap import lade_modell, lade_val
-from modell import vorwaerts
+from heatmap import load_model, load_val
+from modell import forward_pass
 
 
-def mache_stoerung(art, gen):
-    if art == "normal":
+def make_perturbation(kind, generator):
+    if kind == "normal":
         return None
-    def f(i, h):                                        # h: (B, 1, D)
-        if art == "null":
+
+    def perturb(i, h):                                  # h: (B, 1, D)
+        if kind == "null":
             return torch.zeros_like(h)
-        if art == "rauschen":
-            r = torch.randn(h.shape, generator=gen, device="cpu").to(h.device)
-            return r / r.norm(dim=-1, keepdim=True) * h.norm(dim=-1, keepdim=True)
-        if art == "mittel":
+        if kind == "rauschen":
+            noise = torch.randn(h.shape, generator=generator, device="cpu").to(h.device)
+            return noise / noise.norm(dim=-1, keepdim=True) * h.norm(dim=-1, keepdim=True)
+        if kind == "mittel":
             return h.mean(dim=0, keepdim=True).expand_as(h)
-        if art == "vertauscht":
+        if kind == "vertauscht":
             return torch.roll(h, shifts=1, dims=0)
-        raise ValueError(art)
-    return f
+        raise ValueError(kind)
+
+    return perturb
 
 
 @torch.no_grad()
-def acc_pro_d(model, daten, cfg, dev, stoerung, bs=250):
-    m = len(daten["dist"])
-    richtig = np.zeros(m, dtype=bool)
-    for s in range(0, m, bs):
-        ids = torch.from_numpy(daten["ids"][s:s + bs].astype(np.int64)).to(dev)
-        tgt = torch.from_numpy(daten["target"][s:s + bs]).to(dev)
-        neg = torch.from_numpy(daten["neg"][s:s + bs]).to(dev)
-        logits, _ = vorwaerts(model, ids, "coconut", cfg["gedanken"], stoerung=stoerung,
-                              mit_a=cfg.get("antwort_token", True))
-        richtig[s:s + bs] = (logits.gather(1, tgt[:, None]) > logits.gather(1, neg[:, None])).squeeze(1).cpu().numpy()
-    return richtig.mean(), {int(d): richtig[daten["dist"] == d].mean() for d in np.unique(daten["dist"])}
+def accuracy_by_distance(model, data, cfg, device, perturb, batch_size=250):
+    count = len(data["dist"])
+    correct = np.zeros(count, dtype=bool)
+    for s in range(0, count, batch_size):
+        ids = torch.from_numpy(data["ids"][s:s + batch_size].astype(np.int64)).to(device)
+        target = torch.from_numpy(data["target"][s:s + batch_size]).to(device)
+        neg = torch.from_numpy(data["neg"][s:s + batch_size]).to(device)
+        logits, _ = forward_pass(model, ids, "coconut", cfg["gedanken"], perturb=perturb,
+                                 with_answer_token=cfg.get("antwort_token", True))
+        is_correct = logits.gather(1, target[:, None]) > logits.gather(1, neg[:, None])
+        correct[s:s + batch_size] = is_correct.squeeze(1).cpu().numpy()
+    return correct.mean(), {int(d): correct[data["dist"] == d].mean() for d in np.unique(data["dist"])}
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("checkpoint")
-    ap.add_argument("--geraet", default="cpu")
-    args = ap.parse_args()
-    dev = torch.device(args.geraet)
-    model, cfg, schritt = lade_modell(args.checkpoint, dev)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("checkpoint")
+    parser.add_argument("--geraet", dest="device", default="cpu")
+    args = parser.parse_args()
+    device = torch.device(args.device)
+
+    model, cfg, step = load_model(args.checkpoint, device)
     assert cfg["modus"] == "coconut"
-    gen = torch.Generator().manual_seed(0)
-    ordner = args.checkpoint.rsplit("/", 1)[0]
-    zeilen = []
+    generator = torch.Generator().manual_seed(0)
+    run_dir = args.checkpoint.rsplit("/", 1)[0]
+
+    rows = []
     for n in sorted(cfg["groessen"]):
-        val, _ = lade_val(cfg, n)
-        print(f"\n{n}x{n} (Schritt {schritt}), Accuracy pro Entfernung:")
-        ds = sorted(np.unique(val["dist"]))
-        print(f"{'Störung':<11} {'gesamt':>7} " + " ".join(f"{'d' + str(d):>5}" for d in ds))
-        for art in ["normal", "null", "rauschen", "mittel", "vertauscht"]:
-            ges, pro = acc_pro_d(model, val, cfg, dev, mache_stoerung(art, gen))
-            print(f"{art:<11} {ges:>7.3f} " + " ".join(f"{pro[d]:>5.2f}" for d in ds), flush=True)
-            zeilen.append([n, art, ges] + [pro[d] for d in ds])
-    with open(f"{ordner}/stoerung_s{schritt}.csv", "w") as f:
-        for z in zeilen:
-            f.write(",".join(str(x) for x in z) + "\n")
-    print(f"\n-> {ordner}/stoerung_s{schritt}.csv")
+        val, _ = load_val(cfg, n)
+        print(f"\n{n}x{n} (Schritt {step}), Accuracy pro Entfernung:")
+        dists = sorted(np.unique(val["dist"]))
+        print(f"{'Störung':<11} {'gesamt':>7} " + " ".join(f"{'d' + str(d):>5}" for d in dists))
+
+        for kind in ["normal", "null", "rauschen", "mittel", "vertauscht"]:
+            overall, per_dist = accuracy_by_distance(model, val, cfg, device, make_perturbation(kind, generator))
+            print(f"{kind:<11} {overall:>7.3f} " + " ".join(f"{per_dist[d]:>5.2f}" for d in dists), flush=True)
+            rows.append([n, kind, overall] + [per_dist[d] for d in dists])
+
+    with open(f"{run_dir}/stoerung_s{step}.csv", "w") as f:
+        for row in rows:
+            f.write(",".join(str(x) for x in row) + "\n")
+    print(f"\n-> {run_dir}/stoerung_s{step}.csv")
 
 
 if __name__ == "__main__":

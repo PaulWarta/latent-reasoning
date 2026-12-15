@@ -1,92 +1,96 @@
 """
-v6-Störungstest: Benutzt Coconut seine Gedanken? Ausgelesen wird an der letzten Position (nach Gedanke C).
+v6 perturbation test: does Coconut use its thoughts? Read out at the last position (after thought C).
 
-Arten (betreffen ALLE Gedanken, bevor sie eingespeist werden):
-  normal      keine Störung
-  null        Gedanke = 0 (nur noch Schritt-Embedding)
-  rauschen    Zufallsvektor mit gleicher Norm
-  mittel      Mittelwert der Gedanken über alle Labyrinthe (je Gedanken-Nummer) -> "typischer" Gedanke ohne Bezug
-  vertauscht  saubere Gedanken eines ANDEREN Labyrinths (sauberster Test: echte Gedanken, falscher Inhalt)
-Zusätzlich "nur_Gk": nur Gedanke k vertauscht, alle anderen echt -> welcher Gedanke trägt?
-Referenz "Q": Auslesen an Q (vor allen Gedanken).
+Kinds (applied to ALL thoughts before they are fed back):
+  normal      no perturbation
+  null        thought = 0 (only the step embedding remains)
+  rauschen    random vector with the same norm ("noise")
+  mittel      mean of the thoughts over all mazes (per thought index) -> "typical" thought without content
+  vertauscht  clean thoughts of ANOTHER maze ("swapped"; cleanest test: real thoughts, wrong content)
+Additionally "nur_Gk": only thought k swapped, all others real -> which thought carries the answer?
+Reference "Q": readout at Q (before all thoughts).
 
   python stoerung_raster.py laeufe/v6/r8_coconut_any_v6/letzter.pt [--C 8]
-Schreibt stoerung.csv in den Lauf-Ordner.
+Writes stoerung.csv into the run folder.
 """
 import argparse
 import csv
 import os
 
-import numpy as np
 import torch
 
-from modell_raster import RasterModell
-from raster import lade
-from train import geraet
-from train_raster import kennzahlen, zu_torch, ziele_torch
+from modell_raster import load_grid_model
+from train import get_device
+from train_raster import load_like_training, metrics, targets_to_torch, to_torch
 
 
 @torch.no_grad()
-def lauf(m, val, n, C, dev, art, bs=500, k_einzeln=None, ziele=False):
-    g = torch.Generator().manual_seed(0)
-    teile = []
-    for s in range(0, len(val["start"]), bs):
-        wand, start, _ = zu_torch(val, dev, slice(s, s + bs))
-        B = wand.shape[0]
-        zg = ziele_torch(val, dev, slice(s, s + bs)) if ziele else None
-        _, sauber = m(wand, start, n, "coconut", C, ziele=zg)                  # (B, C, D) echte Gedanken
-        perm = (torch.arange(B) + 1) % B                             # Labyrinth i bekommt Gedanken von i+1
-        mittel = sauber.mean(0, keepdim=True)
+def run_perturbed(model, val, n, C, device, kind, batch_size=500, single_k=None, targets=False):
+    generator = torch.Generator().manual_seed(0)
+    parts = []
+    for s in range(0, len(val["start"]), batch_size):
+        walls, start, _ = to_torch(val, device, slice(s, s + batch_size))
+        B = walls.shape[0]
+        target_pairs = targets_to_torch(val, device, slice(s, s + batch_size)) if targets else None
 
-        def stoer(k, h):
-            if art == "null":
+        _, clean = model(walls, start, n, "coconut", C, targets=target_pairs)   # (B, C, D) real thoughts
+        other_maze = (torch.arange(B) + 1) % B                                 # maze i gets the thoughts of i+1
+        mean_thought = clean.mean(0, keepdim=True)
+
+        def perturb(k, h):
+            if kind == "null":
                 return torch.zeros_like(h)
-            if art == "rauschen":
-                r = torch.randn(h.shape, generator=g).to(dev)
-                return r / r.norm(dim=-1, keepdim=True) * h.norm(dim=-1, keepdim=True)
-            if art == "mittel":
-                return mittel[:, k:k + 1].expand_as(h)
-            if art == "vertauscht" or (art == "einzeln" and k == k_einzeln):
-                return sauber[perm, k:k + 1]
+            if kind == "rauschen":
+                noise = torch.randn(h.shape, generator=generator).to(device)
+                return noise / noise.norm(dim=-1, keepdim=True) * h.norm(dim=-1, keepdim=True)
+            if kind == "mittel":
+                return mean_thought[:, k:k + 1].expand_as(h)
+            if kind == "vertauscht" or (kind == "einzeln" and k == single_k):
+                return clean[other_maze, k:k + 1]
             return h
 
-        lg, _ = m(wand, start, n, "coconut", C, stoerung=None if art == "normal" else stoer, ziele=zg)
-        teile.append(lg.float().cpu())
-    return torch.cat(teile)
+        logits, _ = model(walls, start, n, "coconut", C, perturb=None if kind == "normal" else perturb,
+                          targets=target_pairs)
+        parts.append(logits.float().cpu())
+    return torch.cat(parts)
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("ckpt")
-    p.add_argument("--C", type=int, default=None)
-    a = p.parse_args()
-    dev = geraet()
-    ck = torch.load(a.ckpt, map_location="cpu", weights_only=False)
-    cfg = ck["cfg"]
-    assert cfg["modus"] == "coconut"
-    n, C = cfg["n"], (a.C if a.C is not None else ck.get("gedanken", 0))
-    m = RasterModell(cfg["n_layer"], cfg["n_head"], cfg["n_embd"], n_max=cfg.get("n_max", 8))
-    m.load_state_dict(ck["model"], strict=False)
-    m.to(dev).eval()
-    val = lade(cfg.get("labyrinth_n", n), 2000, cfg.get("d_min", 1), cfg["d_max"], seed=123456, variabel=cfg.get("variabel", False), rahmen=n)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("ckpt")
+    parser.add_argument("--C", type=int, default=None)
+    args = parser.parse_args()
 
-    zl = cfg.get("ziele", False)
-    zeilen = []
-    normal = lauf(m, val, n, C, dev, "normal", ziele=zl)
-    for name, lg in [("Q (vor Gedanken)", normal[:, 0]), ("normal", normal[:, -1])]:
-        zeilen.append({"art": name, **kennzahlen(lg, val)})
-    for art in ["null", "rauschen", "mittel", "vertauscht"]:
-        zeilen.append({"art": art, **kennzahlen(lauf(m, val, n, C, dev, art, ziele=zl)[:, -1], val)})
+    device = get_device()
+    model, ckpt, cfg = load_grid_model(args.ckpt)
+    assert cfg["modus"] == "coconut"
+    model.to(device).eval()
+    n, C = cfg["n"], (args.C if args.C is not None else ckpt.get("gedanken", 0))
+    val = load_like_training(cfg, 2000)
+    targets = cfg.get("ziele", False)
+
+    rows = []
+    normal = run_perturbed(model, val, n, C, device, "normal", targets=targets)
+    for name, logits in [("Q (vor Gedanken)", normal[:, 0]), ("normal", normal[:, -1])]:
+        rows.append({"art": name, **metrics(logits, val)})
+
+    for kind in ["null", "rauschen", "mittel", "vertauscht"]:
+        logits = run_perturbed(model, val, n, C, device, kind, targets=targets)[:, -1]
+        rows.append({"art": kind, **metrics(logits, val)})
+
     for k in range(C):
-        zeilen.append({"art": f"nur_G{k + 1}", **kennzahlen(lauf(m, val, n, C, dev, "einzeln", k_einzeln=k, ziele=zl)[:, -1], val)})
-    for z in zeilen:
-        print(f"{z['art']:>17}  " + " ".join(f"{x}:{v:.2f}" for x, v in z.items() if x != "art"), flush=True)
-    pfad = os.path.join(os.path.dirname(a.ckpt), "stoerung.csv")
-    with open(pfad, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(zeilen[0].keys()))
-        w.writeheader()
-        w.writerows(zeilen)
-    print("->", pfad)
+        logits = run_perturbed(model, val, n, C, device, "einzeln", single_k=k, targets=targets)[:, -1]
+        rows.append({"art": f"nur_G{k + 1}", **metrics(logits, val)})
+
+    for row in rows:
+        print(f"{row['art']:>17}  " + " ".join(f"{x}:{v:.2f}" for x, v in row.items() if x != "art"), flush=True)
+
+    path = os.path.join(os.path.dirname(args.ckpt), "stoerung.csv")
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+    print("->", path)
 
 
 if __name__ == "__main__":

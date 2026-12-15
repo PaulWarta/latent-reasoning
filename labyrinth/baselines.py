@@ -1,63 +1,69 @@
 """
-Kontroll-Strategien ohne neuronales Netz, auf denselben Validierungsdaten wie die Modelle.
+Control strategies without a neural network, on the same validation data as the models (edge-list versions).
 
-  tokens  : kennt NUR die Tokens von Start und den zwei Zielen, keine einzige Kante. Für jede Kombination
-            wird in den Trainingsdaten gezählt, welches Ziel häufiger erreichbar war (Bayes-optimal geschätzt).
-            Misst, wie viel die Namen allein verraten (v3: Feldnummer = Lage -> Geometrie-Leck; v4 sollte 50 % sein).
-  k-Hop   : schlägt Wege bis Länge 2k exakt nach, sonst Raten (was ein flaches Modell mit wenigen Schritten schafft).
+  tokens  : knows ONLY the tokens of the start and the two targets, not a single edge. For every combination
+            it counts in the training data which target was reachable more often (Bayes-optimal estimate).
+            Measures how much the names alone reveal (v3: cell number = position -> geometry leak; v4 should be 50 %).
+  k-hop   : looks up paths up to length 2k exactly, otherwise guesses (what a shallow model with few steps achieves).
 
-Aufruf:  python baselines.py --version 4
+Usage:  python baselines.py --version 4
 """
 import argparse
 import collections
-import json
 
 import numpy as np
 
-from daten import lade, name_fuer
+from daten import load
 
 
-def einzel(ids):
-    return ids[..., 0] if ids.ndim == 3 else ids     # v5: Spalte 0 = Token
+def token_column(ids):
+    return ids[..., 0] if ids.ndim == 3 else ids     # v5: column 0 = token
 
 
 def token_baseline(train, val):
-    zaehler = collections.defaultdict(lambda: [0, 0])
-    ti, vi = einzel(train["ids"]), einzel(val["ids"])
-    s, a, b = ti[:, -1], ti[:, -4], ti[:, -3]
-    for si, ai, bi, t in zip(s, a, b, train["target"]):
-        lo, hi = min(ai, bi), max(ai, bi)
-        zaehler[(si, lo, hi)][int(t == lo)] += 1
-    s, a, b = vi[:, -1], vi[:, -4], vi[:, -3]
-    r = []
-    for si, ai, bi, t in zip(s, a, b, val["target"]):
-        lo, hi = min(ai, bi), max(ai, bi)
-        c = zaehler.get((si, lo, hi))
+    """Per (start, smaller target, larger target): which of the two was reachable more often in training?"""
+    counts = collections.defaultdict(lambda: [0, 0])
+    train_ids, val_ids = token_column(train["ids"]), token_column(val["ids"])
+
+    # The question is at the end of the prefix: ... [Q] target1 target2 [R] start
+    starts, first, second = train_ids[:, -1], train_ids[:, -4], train_ids[:, -3]
+    for s, a, b, target in zip(starts, first, second, train["target"]):
+        low, high = min(a, b), max(a, b)
+        counts[(s, low, high)][int(target == low)] += 1
+
+    starts, first, second = val_ids[:, -1], val_ids[:, -4], val_ids[:, -3]
+    results = []
+    for s, a, b, target in zip(starts, first, second, val["target"]):
+        low, high = min(a, b), max(a, b)
+        c = counts.get((s, low, high))
         if c is None or c[0] == c[1]:
-            r.append(0.5)
+            results.append(0.5)
         else:
-            r.append(float((c[1] > c[0]) == (t == lo)))
-    return np.array(r)
+            results.append(float((c[1] > c[0]) == (target == low)))
+    return np.array(results)
 
 
-def pro_d(r, dist):
-    return " ".join(f"d{d}:{r[dist == d].mean():.2f}" for d in np.unique(dist))
+def by_distance(results, dist):
+    return " ".join(f"d{d}:{results[dist == d].mean():.2f}" for d in np.unique(dist))
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--version", type=int, default=5)
-    args = ap.parse_args()
-    v = args.version
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--version", type=int, default=5)
+    args = parser.parse_args()
+    version = args.version
+
     for n, d_train, d_test, n_train in [(4, 6, 6, 100000), (6, 8, 10, 200000)]:
-        train = lade(n, n_train, 1, d_train, 0, version=v)
-        val = lade(n, 2000, 1, d_test, 123456, version=v)
-        print(f"\n== {n}x{n}, Daten v{v}")
-        r = token_baseline(train, val)
-        print(f"nur Tokens (keine Kanten): {r.mean():.3f} | {pro_d(r, val['dist'])}")
+        train = load(n, n_train, 1, d_train, 0, version=version)
+        val = load(n, 2000, 1, d_test, 123456, version=version)
+        print(f"\n== {n}x{n}, Daten v{version}")
+
+        results = token_baseline(train, val)
+        print(f"nur Tokens (keine Kanten): {results.mean():.3f} | {by_distance(results, val['dist'])}")
+
         for k in [1, 2, 3]:
-            r = np.where(val["dist"] <= 2 * k, 1.0, 0.5)
-            print(f"Wege bis {2 * k} exakt, sonst raten: {r.mean():.3f} | {pro_d(r, val['dist'])}")
+            results = np.where(val["dist"] <= 2 * k, 1.0, 0.5)
+            print(f"Wege bis {2 * k} exakt, sonst raten: {results.mean():.3f} | {by_distance(results, val['dist'])}")
 
 
 if __name__ == "__main__":

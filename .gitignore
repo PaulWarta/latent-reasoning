@@ -1,3 +1,5 @@
+/educational
+
 # Checkpoints und Modellgewichte (groß, lokal bzw. auf dem Server)
 *.pt
 *.pth
